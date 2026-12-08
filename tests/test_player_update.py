@@ -70,7 +70,8 @@ class Upgrade(unittest.TestCase):
     def test_update_reuses_matching_files_and_can_roll_back(self):
         install=self.root/'installed';install.mkdir()
         old={'LordOfApocalypse.exe':b'launcher one','tools/keep.py':b'unchanged','tools/retired.py':b'retired'}
-        new={'LordOfApocalypse.exe':b'launcher two','tools/keep.py':b'unchanged','tools/added.py':b'new'}
+        new={'LordOfApocalypse.exe':b'launcher two','tools/keep.py':b'unchanged','tools/added.py':b'new',
+             'recomplauncher.json':b'{"format":1}'}
         self.fixture(install,'0.9.0-beta.1',old)
         persistent=('private/memstick/save.dat','private/settings/settings.json','private/hd-remaster-pack/owner.json',
                     'private/native-release/lordofapocalypse/lordofapocalypse.exe','private/distribution/local-image.json')
@@ -90,10 +91,12 @@ class Upgrade(unittest.TestCase):
         self.assertEqual((install/'LordOfApocalypse.exe').read_bytes(),old['LordOfApocalypse.exe'])
         self.assertEqual(json.loads((install/'PACKAGE-MANIFEST.json').read_text())['version'],'0.9.0-beta.1')
         self.assertFalse((install/'tools/added.py').exists())
+        self.assertFalse((install/'recomplauncher.json').exists())
         updated=subprocess.run([*args,'upgrade'],capture_output=True,text=True,timeout=30)
         self.assertEqual(updated.returncode,0,updated.stdout)
         self.assertEqual((install/'LordOfApocalypse.exe').read_bytes(),new['LordOfApocalypse.exe'])
         self.assertEqual((install/'tools/added.py').read_bytes(),new['tools/added.py'])
+        self.assertEqual((install/'recomplauncher.json').read_bytes(),new['recomplauncher.json'])
         self.assertFalse((install/'tools/retired.py').exists())
         self.assertEqual((install/'tools/keep.py').stat().st_mtime_ns,stamp)
         self.assertEqual(json.loads((install/'PACKAGE-MANIFEST.json').read_text())['version'],'0.9.0-beta.2')

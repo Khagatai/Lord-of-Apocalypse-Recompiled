@@ -17,6 +17,10 @@ def render(source):
     change('#define FB_W 512', '''#include "mip_chain.c"
 static int s_loa_mips;
 static int s_loa_original_ui;
+static int loa_live_mips_request,loa_live_pack_enabled=1;
+static int loa_live_scale,loa_live_colour=-1,loa_live_ssaa;
+static NkTexRepl *loa_live_held_pack;
+#include "live_settings.h"
 static uint64_t s_loa_ui_original_binds;
 #include "sampler_pack.c"
 static uint64_t s_loa_mip_queued, s_loa_mip_uploaded, s_loa_mip_levels_uploaded;
@@ -106,6 +110,29 @@ static VkDescriptorSet tex_get(void) {''')
             (unsigned long long)s_loa_mip_levels_uploaded,(unsigned long long)s_loa_mip_bound,
             (unsigned long long)s_loa_mip_failed,(unsigned long long)s_loa_repl_queued,(unsigned long long)s_loa_repl_rejected);
     tex_repl_shutdown();   /* the exit line,''')
+    change('if (!g_ace_on || !ace_effective()->mips) return;',
+           'if (!loa_live_mips_request && (!g_ace_on || !ace_effective()->mips)) return;')
+    change('const int found = loa_sampler_lookup(s_repl, &id, hit, s_ge->tex_wrap);',
+           'const int found = loa_live_pack_enabled ? loa_sampler_lookup(s_repl, &id, hit, s_ge->tex_wrap) : 0;')
+    change('const uint32_t tex_sets = MAX_TEX * per_entry;',
+           'const uint32_t tex_sets = MAX_TEX * (per_entry < 6u ? 6u : per_entry); /* Capacity for live AF, xBRZ and mipmaps. */')
+    change('#define MAX_SCALE 4','#define MAX_SCALE 8')
+    # Original 2D UI remains at its supported glyph factors. 8x extends the 3D
+    # renderer, not the optional upstream glyph reconstruction algorithm.
+    change('#include "glyph_gpu.inc"','#undef MAX_SCALE\n#define MAX_SCALE 4\n#include "glyph_gpu.inc"\n#undef MAX_SCALE\n#define MAX_SCALE 8')
+    change('s_glyphs = gl->on && s_scale >= NK_GLYPH_MIN_FACTOR && s_scale <= MAX_SCALE;',
+           's_glyphs = gl->on && s_scale >= NK_GLYPH_MIN_FACTOR && s_scale <= NK_GLYPH_MAX_FACTOR;')
+    change('s_scale = sr_parse_render_scale(getenv("SR_GPU_SCALE"),',
+           's_scale = loa_live_scale>0 ? loa_live_scale : sr_parse_render_scale(getenv("SR_GPU_SCALE"),')
+    change('twin_req = twin_mode_parse(tc);','twin_req = loa_live_colour>=0 ? loa_live_colour : twin_mode_parse(tc);')
+    change('if (!(tc && tc[0]) && s_twin_from_key) twin_req = 1;',
+           'if (loa_live_colour<0 && !(tc && tc[0]) && s_twin_from_key) twin_req = 1;')
+    change('static void tex_repl_init(int enhanced) {',
+           'static void tex_repl_init(int enhanced) {\n    if (loa_live_held_pack) { s_repl=loa_live_held_pack; loa_live_held_pack=NULL; return; }')
+    change('} else if (twin_req && !g_ace_on) {','} else if (twin_req && !g_ace_on && loa_live_colour<0) {')
+    change('if (g_ace_on && ace_effective()->ssaa > 1) {','if (loa_live_ssaa>1 || (loa_live_ssaa==0 && g_ace_on && ace_effective()->ssaa > 1)) {')
+    change('const int want = ace_effective()->ssaa;','const int want = loa_live_ssaa>0 ? loa_live_ssaa : ace_effective()->ssaa;')
+    text+='\n#include "live_targets.h"\n#include "live_textures.h"\n'
     return text
 
 
@@ -115,7 +142,7 @@ def prepare(framework,output):
     output=Path(output)
     helpers=Path(__file__).resolve().parent
     fingerprints={}
-    for name in ('mip_chain.c','mip_gpu.c','mip_gpu_selftest.c','mip_runtime_patch.py','sampler_pack.c','texture_lookup.h'):
+    for name in ('mip_chain.c','mip_gpu.c','mip_gpu_selftest.c','mip_runtime_patch.py','sampler_pack.c','texture_lookup.h','live_textures.h','live_targets.h','live_settings.h'):
         content=(helpers/name).read_bytes()
         fingerprints[name]=hashlib.sha256(content).hexdigest()
         target=output.parent/name

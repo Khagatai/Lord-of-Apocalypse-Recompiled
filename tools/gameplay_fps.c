@@ -6,7 +6,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-static int initialized, requested, uncertain;
+static int initialized, requested, uncertain,changed_mode;
 static uint32_t contexts[16], players[16];
 static HleFn handlers[5];
 static unsigned long updates, enhanced, media_blocked, wait_checks;
@@ -34,6 +34,19 @@ static int busy(void) {
     for(int i=0;i<16;i++)if(contexts[i] || players[i])return 1;
     return 0;
 }
+int loa_fps_get(void){initialize();return requested;}
+int loa_fps_set(int value) {
+    initialize();if(value!=30&&value!=60)return 0;
+    if(value==requested)return 1;
+    const char *text=value==60?"60":"30";
+#ifdef _WIN32
+    if(_putenv_s("LOA_GAMEPLAY_FPS",text))return 0;
+#else
+    if(setenv("LOA_GAMEPLAY_FPS",text,1))return 0;
+#endif
+    requested=value;changed_mode=1;
+    fprintf(stderr,"LOA_FPS: live gameplay=%d; movie-context protection retained\n",value);return 1;
+}
 static void track(uint32_t *slots,uint32_t key,int add) {
     if(!key){uncertain=1;return;}
     for(int i=0;i<16;i++)if(slots[i]==key){if(!add)slots[i]=0;return;}
@@ -47,10 +60,13 @@ int loa_fps_enabled(void) {
 }
 int loa_fps_movie_restore(void) {
     initialize();
-    return requested==60 && busy();
+    return (requested==60 && busy()) || (changed_mode && requested==30);
 }
 int loa_fps_update(CpuState *s,uint32_t object,uint32_t delta_bits) {
     initialize();
+    /* F1 can interrupt an update after its old floor was calculated. Restore
+     * the original floor at this measured boundary before selecting 30/60. */
+    if(changed_mode){s->fi[22]=0x40000000u;changed_mode=0;}
     uint32_t v=sr_display_vcount();
     if(!updates)first_v=v;
     float delta;memcpy(&delta,&delta_bits,sizeof delta);

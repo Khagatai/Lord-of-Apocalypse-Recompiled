@@ -6,150 +6,126 @@ A native port of the japanese game Lord Of Apocalypse which was never brought to
 
 ## Project Status
 
-**Experimental Windows x64 port — current local candidate: v0.9.0-beta.1.**
-Boot, menus and selected gameplay routes have been tested. A complete campaign
-playthrough, wider hardware testing and release acceptance are still in progress.
-This is not a finished V1.0 release.
+**v1.1.0 — experimental Windows x64 recompilation.**
+Boot, menus and selected gameplay routes have been tested. Players have reported
+completing a co-op mission. Full campaign, wider hardware, audio and multiplayer
+acceptance remain in progress; the version number does not imply complete coverage.
 
 | What | Status |
 | --- | --- |
-| Native Windows startup, first frame and menus | ✅  |
-| Keyboard and controller input | ✅  |
-| Launcher and F1 settings | ✅  |
-| Save/load | ✅ |
-| Solo gameplay | ✅  |
-| Online co-op | ⚠️ Only one mission completed together. Need more testing. |
-| 30 / 60 FPS gameplay | ⚠️ Both modes are implemented. Can interchange and shouldn't be an issue but needs more testing. |
-| Audio and movies | ⚠️ Available, with intermittent distortion reported during bosses, movies and quest completion in solo and co-op. |
-| English text | ⚠️ Expanded English WIP is the default. Japanese is selectable; editorial and campaign layout review remain. Japanese audio is unchanged. |
-| HD visuals | ⚠️ World and character textures are available. Original model geometry, 2D UI artwork and dialogue portraits are preserved; campaign visual review remains. |
+| Native Windows startup, first frame and menus | Tested in bounded native runs. PPSSPP is a development reference, not the player runtime. |
+| Keyboard, mouse and controllers | Xbox/PlayStation support; separate Controller and Mouse/Keyboard binding pages, two slots per action, mouse side buttons and smooth mouse camera. Physical hardware coverage remains limited. |
+| Launcher and F1 settings | Saved preferences, modern menu, selectors and binding descriptions. F1 keeps the game running and captures menu input. |
+| Live graphics | Internal resolution through 8x (3840 x 2176, preserving PSP aspect), full colour, supersampling, window size and gameplay FPS can change without restarting on Vulkan. GPU changes may briefly stall. |
+| Save/load | Tutorial and selected saves tested. Broader campaign and co-op save/reload checks remain. |
+| Solo gameplay | Tutorial and selected routes tested; full campaign coverage remains. |
+| Online co-op | Steam development integration is available. Remote mission loading and 60 FPS synchronization need more testing. Use matching FPS before readying; try 30 FPS if unstable. |
+| 30 / 60 FPS | Implemented and locally tested. Movies retain original timing. Mid-session remote co-op FPS changes are not accepted as stable. |
+| Audio and movies | Japanese audio retained. Intermittent distortion and reported voice changes still need investigation/testing. |
+| English text | Expanded English WIP is the default. Japanese remains selectable; wording and layout review continue. |
+| Optional HD textures | Environments and character textures are generated locally. Original geometry, 2D UI artwork and dialogue portraits are preserved. Original textures are the default. |
+| Other platforms | Windows x64 only; no Linux/macOS release is provided. |
+
+See [release notes](docs/RELEASE_NOTES.md) and
+[distribution details](docs/DISTRIBUTION.md) for validation scope and known limits.
 
 ## How to build
 
-This is the **developer build workflow**. Cloning this repository and supplying
-an ISO is not yet a complete automated setup for the current English/HD build.
-Private translation authoring inputs, generated textures and captured validation
-data are not included in Git.
+### Player installation
 
-### Requirements
+1. Download **Setup.exe** from the matching [GitHub release](https://github.com/Khagatai/Lord-of-Apocalypse-Recompiled/releases).
+2. Choose a writable, short ASCII installation path, such as `C:\Games\LordOfApocalypse-Recomp`.
+3. Open **LordOfApocalypse.exe**, select your own unmodified Japanese PSP ISO and click Play.
+4. Allow the initial native build, English text and subtitle generation to finish. CPU concurrency and memory controls are available; completed stages are retained for retries.
 
-- Windows x64, Git and a Vulkan-capable graphics driver for the current player runtime.
-- Your own unmodified Japanese PSP dump: **NPJH50503**, disc **1.01**, app **01.00**.
-- Portable **Python 3.14.0**, extracted to `private/tools/python314/`.
-- The pinned framework's local GCC/Make/SDL/Vulkan toolchain.
-- Visual Studio 2022 C++ Build Tools for the local module-decryption helper.
-- The additional pinned tools and measured boot-prefix input described in the
-  [reproduction guide](docs/REPRODUCTION.md).
+Python and the compiler are bundled with the release tools. No separate emulator,
+Git installation or manual PowerShell policy change is required for player setup.
+Use a Vulkan-capable graphics driver and allow about 18 GB free for installation,
+compilation and optional full HD generation. The optional HD build can take hours.
 
-Required ISO size: **1,068,498,944 bytes**. Required SHA256:
+RecompLauncher users can use the matching **Windows-x64.zip**. Its manifest is
+included next to the launcher. ISO, CSO and DVD-layout CHD are supported by the
+input adapter; compressed images are expanded and verified locally. Actual
+real-game CSO/CHD and RecompLauncher cloud-save round trips need more testing.
+
+Required source disc: **NPJH50503**, Japan, disc **1.01**, app **01.00**.
+Required ISO size: **1,068,498,944 bytes**. SHA256:
 
 ```text
 3a4d63713880dfb67ade00b6a912ac4975847cec06b1ab341b65963f328e1c93
 ```
 
-Use a short ASCII-only project path, such as `C:\Games\Lord-of-Apocalypse-Recompiled`.
-Keep the original ISO outside the repository. The commands below expect it in
-the parent directory, named `Lord of Apocalypse (Japan).iso`.
+No ISO, prepared game executable, generated game C, decrypted module, game texture,
+subtitle bitmap, save or personal preference is included in the public package.
+The launcher requires your own dump and prepares those outputs on your PC.
 
-### Get the source and dependencies
+### Build from the source repository
+
+Install Windows x64 Git and Python 3.14, then clone with the exact submodule pins:
 
 ```powershell
 git clone --recurse-submodules https://github.com/Khagatai/Lord-of-Apocalypse-Recompiled.git
 cd Lord-of-Apocalypse-Recompiled
+py -3.14 tools/import-release-tools.py
+private/tools/python314/python.exe tools/local_player_setup.py --image "C:/Games/MyOriginalDump.iso"
+private/tools/python314/python.exe tools/build-windows-launcher.py
 ```
 
-Download the official [portable Python archive](https://www.python.org/ftp/python/3.14.0/python-3.14.0-embed-amd64.zip)
-and verify its SHA256 before extracting it to `private/tools/python314/`:
+The importer downloads the matching release's hash-pinned public dependencies
+and generation recipes. For an existing download, append
+`--archive "C:/Downloads/Lord-of-Apocalypse-Recompiled-v1.1.0-Windows-x64.zip"`.
+Use a fresh source checkout when importing a different
+release; differing existing dependencies are refused. The original ISO is unchanged.
 
-```text
-8d4d3590c10449d78aa4375f534e6d5f3027d67fdc362dd1a882279db6f90fdf
-```
+The native game is built under `private/native-release/lordofapocalypse/`.
+The GUI launcher is `LordOfApocalypse.exe` in the project root. The active
+[Nakagawa Recomp](https://github.com/Jstar269/Nakagawa-Recomp) framework is pinned
+to `8704fba98007fff6d6f930365f2b2142af1bfbba`; do not substitute a different revision.
 
-From the project root in PowerShell:
+After initial preparation, individual native generation/build stages are available:
 
 ```powershell
-./private/tools/python314/python.exe tools/install-toolchain.py --mirror accum
-
-git clone https://github.com/John-K/pspdecrypt.git private/tools/pspdecrypt
-git -C private/tools/pspdecrypt checkout c156627db7634d395c380c0a9589130f603307fc
-./tools/build-decryptor.ps1
-```
-
-The active framework is **Nakagawa Recomp**, pinned to
-`8704fba98007fff6d6f930365f2b2142af1bfbba`. Do not replace the pinned checkout
-with the latest upstream revision while reproducing this build.
-
-### Prepare modules, generate and compile
-
-```powershell
-./private/tools/python314/python.exe tools/survey-disc.py '../Lord of Apocalypse (Japan).iso'
-./private/tools/python314/python.exe tools/decrypt-module.py private/disc/PSP_GAME/SYSDIR/EBOOT.BIN private/modules/EBOOT.elf
-./private/tools/python314/python.exe tools/decrypt-module.py private/disc/PSP_GAME/USRDIR/UPDATA/MODULE/LIBFONT.PRX private/modules/LIBFONT.elf
-
-./private/tools/python314/python.exe tools/title.py generate --profile release
-./private/tools/python314/python.exe tools/title.py build --profile release --jobs 4
-./private/tools/python314/python.exe tools/build-windows-launcher.py
-```
-
-The native game output is under `private/native-release/lordofapocalypse/`.
-The separate front end is `LordOfApocalypse.exe` in the project root. A compiled
-EXE alone is not a complete playable installation: prepare the measured boot
-prefix and required runtime inputs using the reproduction guide. The WIP English
-image, subtitle bundle and HD pack require their separate private build inputs.
-
-To run the source checks:
-
-```powershell
-./private/tools/python314/python.exe -m unittest discover -s tests -p 'test_*.py'
+private/tools/python314/python.exe tools/title.py generate --profile release
+private/tools/python314/python.exe tools/title.py build --profile release --jobs 4
+private/tools/python314/python.exe -m unittest discover -s tests -p "test_*.py"
 git diff --check
 ```
 
-The reproduction guide also contains historical diagnostic commands. Current
-player launch uses **LordOfApocalypse.exe**; the old command-file shortcuts are
-retired. Existing prepared test installations can use the launcher and **F1** or
-**Escape** for settings. Networking and tester support are in the in-game menu.
+See [ISO setup](docs/ISO_BUILD.md), [controls](docs/CONTROLS.md) and
+[graphics](docs/GRAPHICS.md). Some native tests require the local Windows toolchain,
+Vulkan and prepared private test inputs. Test counts alone do not prove playability.
 
 ## How it works
 
-1. **Identify the game.** Local tools verify the disc metadata and hashes before
-   extracting and decrypting the required modules. The original ISO stays unchanged.
-2. **Translate the code.** The pinned framework translates the PSP's Allegrex MIPS
-   code into C, which is compiled into a Windows x64 executable. Title configuration
-   records the measured memory base, entry point and module identities.
-3. **Provide PSP services.** A native runtime supplies the required threading,
-   filesystem, graphics, audio and input support. The current graphics path uses
-   Vulkan. Unsupported behavior must produce an explicit error, not fake success.
-4. **Load local content.** The runtime reads the selected local game image. Optional
-   English text and HD texture replacements are prepared separately. Japanese voices,
-   music and sound effects remain unchanged.
-5. **Check against a reference.** PPSSPP is used during development for traces and
-   visual comparisons. It is not the emulator running the player executable.
+1. Local tools verify the dump and required module identities, then prepare measured boot inputs.
+2. The pinned framework translates PSP Allegrex code into C and compiles a native Windows x64 executable.
+3. A native runtime provides PSP threading, filesystem, graphics, audio and input services. The renderer uses Vulkan; unsupported operations must fail explicitly.
+4. English text, subtitles and optional HD replacements are generated from the player's local ISO and the supplied recipes. Japanese audio stays unchanged.
+5. PPSSPP traces and captures are used as development references. The released native executable runs without the PPSSPP emulator.
 
-The launcher and F1 menu read the same saved preferences. Generated game code,
-images, modules, textures, captures and saves stay outside the source repository.
+The launcher and F1 share saved settings. Most graphics/input changes are live;
+language changes and first HD preparation still need setup/restart. F1 captures
+input while gameplay continues, so your character can still be attacked.
+
+In-place Setup updates preserve saves, settings, ISO selection and verified HD
+work. v1.1.0 changes native code, so an existing installation needs a native
+rebuild. Unchanged English/caption/HD inputs are reused after verification;
+keep the installation's `private` folder and HD completion records.
 
 ## Want to help
 
-Testing on more PCs and playing through later quests are especially useful.
-Help is welcome with English proofreading, text layout, graphics comparisons,
-audio diagnostics, controller behavior, save/load and multiplayer at 30 and 60 FPS.
+Test later quests, different hardware, controller USB/Bluetooth connections,
+save/load, English layouts, audio and multiplayer. [Open an issue](https://github.com/Khagatai/Lord-of-Apocalypse-Recompiled/issues)
+with your version, Windows/CPU/GPU/driver details, reproduction steps, location,
+solo/co-op mode, FPS choice and the result you expected. For co-op, include every
+player's version and FPS mode.
 
-[Open an issue](https://github.com/Khagatai/Lord-of-Apocalypse-Recompiled/issues)
-with:
+**F1 > Help** can export a local diagnostic report; nothing is uploaded
+automatically. Review attachments for personal information. Do not attach ISOs,
+extracted game files, generated game code, assets, saves or credentials.
 
-- Your build/version, Windows version, CPU, GPU and graphics driver.
-- The quest, location or menu, with steps to reproduce the problem.
-- Your frame-rate mode and graphics preset, and whether you were playing solo or co-op.
-- What you expected and what happened. For co-op, include the build and FPS mode on both PCs.
-
-**F1 → Tester support** can export a local diagnostic report; it does not upload
-anything automatically. Review attachments before sharing. Do not attach ISOs,
-modules, generated game code, assets, saves or credentials.
-
-For code contributions, keep changes focused, preserve the framework pins and
-run the relevant checks. Keep game content and private development outputs out
-of commits. Translation changes should preserve the original font style, colours
-and layout wherever possible.
+Keep contributions focused, retain framework pins and run the relevant checks.
+Translation work should preserve the original fonts, colours and layout.
 
 ## Credits
 

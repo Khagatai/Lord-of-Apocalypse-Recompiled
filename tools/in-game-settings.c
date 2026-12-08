@@ -12,6 +12,7 @@
 #include "online_runtime.h"
 #include "nk_ui_theme.h"
 #include "title_settings_menu.h"
+#include "host_audio.h"
 
 /* Apply the title palette through the public getter, without changing upstream. */
 const NkUiTheme *__real_nk_ui_theme_n1(void);
@@ -44,18 +45,26 @@ NkUiTextStyle __wrap_nk_ui_type(NkUiTypeRole role,uint32_t rgba){
 #define lengths loa_setting_lengths
 #define labels loa_setting_labels
 #define values loa_setting_values
-static int choices[COUNT], saved[COUNT], initial[COUNT], initialized, tab, pending, restart, confirmation, live_apply;
+static int choices[COUNT], saved[COUNT], initial[COUNT], initialized, pending, restart, confirmation, live_apply;
+static int active[COUNT],live_failed[COUNT];
+extern unsigned loa_live_capabilities(void) __attribute__((weak));
+extern int loa_live_apply(int,int,char *,size_t) __attribute__((weak));
+static int setting_live(int index) {
+    return index==2||index==4||index==6||(loa_live_capabilities&&(loa_live_capabilities()&(1u<<index)));
+}
 static unsigned sequence;
 static ULONGLONG deadline;
-static char notice[200]="Choose a setting with Left / Right or Confirm.";
+static char notice[200]="Changes are saved automatically.";
 static wchar_t folder[32768];
 /* A title-owned subpage of the pause menu keeps the framework ABI/pin intact. */
 static int networking_page;
-static char join_code[6]="00000",network_notice[200];
+static char network_notice[200];
 static NkJsonNode *network_status;
 static ULONGLONG network_polled;
 #define NETWORK_BUTTON ID(400)
 static void initialize(void);
+static int menu_due(void);
+static int menu_action(NkUi *,NkUiId,const char *,uint32_t);
 static int write_message(const wchar_t *name,const char *data);
 static int support_page,support_pending;
 static unsigned support_sequence;
@@ -91,7 +100,7 @@ static void support_poll(void) {
         CloseHandle(file);
     }
     if(support_pending && GetTickCount64()>support_deadline) {
-        support_pending=0;strcpy(support_notice,"No response. Start through Start-Game.cmd to use tester support.");
+        support_pending=0;strcpy(support_notice,"No response. Start through LordOfApocalypse.exe to use tester support.");
     }
 }
 static void support_menu(NkUi *ui) {
@@ -99,10 +108,10 @@ static void support_menu(NkUi *ui) {
     const NkUiTheme *theme=nk_ui_theme(ui);
     NkUiTextStyle foot=nk_ui_type(NK_UI_TYPE_FOOTNOTE,theme->muted);foot.wrap=true;
     unsigned flags=NK_UI_BUTTON_SMALL|NK_UI_BUTTON_GROW|(!folder[0]?NK_UI_BUTTON_DISABLED:0);
-    if(nk_ui_button(ui,ID(501),"Export bug report",flags) && !support_pending)support_send("export");
-    if(nk_ui_button(ui,ID(502),"Mark audio problem",flags) && !support_pending)support_send("mark-audio");
-    if(nk_ui_button(ui,ID(503),"Open report folder",flags) && !support_pending)support_send("open-reports");
-    if(nk_ui_button(ui,ID(504),"Open save folder",flags) && !support_pending)support_send("open-saves");
+    if(menu_action(ui,ID(501),"Export bug report",flags) && !support_pending)support_send("export");
+    if(menu_action(ui,ID(502),"Mark audio problem",flags) && !support_pending)support_send("mark-audio");
+    if(menu_action(ui,ID(503),"Open report folder",flags) && !support_pending)support_send("open-reports");
+    if(menu_action(ui,ID(504),"Open save folder",flags) && !support_pending)support_send("open-saves");
     nk_ui_text(ui,ID(505),"Reports include build/settings and numeric audio diagnostics. Saves, game files, screenshots, audio recordings and network identities are excluded.",&foot);
     nk_ui_text(ui,ID(506),"Before play, up to five different save snapshots are kept per language. Unchanged saves are not duplicated. Backups do not include unsaved progress.",&foot);
     nk_ui_text(ui,ID(507),support_notice,&foot);
@@ -113,37 +122,37 @@ static const char *network_string(const char *key) {
 static void network_send(const char *fields) {
     NkJsonNode *result=loa_online_request(fields);
     const char *error=nk_json_get_string(nk_json_obj_get(result,"error"));
-    snprintf(network_notice,sizeof network_notice,"%s",error?error:loa_online_result(result)==0?"":"The online helper is unavailable. Start through Start-Game.cmd.");
+    snprintf(network_notice,sizeof network_notice,"%s",error?error:loa_online_result(result)==0?"":"The online helper is unavailable. Start through LordOfApocalypse.exe.");
     nk_json_free(result);network_polled=0;
 }
 static void network_command(const char *op) {
-    char fields[160];snprintf(fields,sizeof fields,"\"op\":\"%s\",\"code\":\"%s\"",op,join_code);network_send(fields);
+    char fields[160];snprintf(fields,sizeof fields,"\"op\":\"%s\"",op);network_send(fields);
 }
 static void steam_networking(NkUi *ui,bool configured,const char *state) {
     const NkUiTheme *theme=nk_ui_theme(ui);NkUiTextStyle foot=nk_ui_type(NK_UI_TYPE_FOOTNOTE,theme->muted);foot.wrap=true;
     const char *lobby=network_string("lobby");int in_room=*lobby!=0,busy=!strcmp(state,"creating") || !strcmp(state,"joining");
     nk_ui_text_role(ui,ID(403),!configured?"Steam test connection unavailable":busy?"Waiting for Steam...":in_room?"Steam lobby open":"Steam friends - Spacewar development test",NK_UI_TYPE_BODY,theme->paper);
     if(!configured) {
-        if(nk_ui_button(ui,ID(404),"Retry Steam connection",NK_UI_BUTTON_SMALL|NK_UI_BUTTON_GROW))network_send("\"op\":\"backend\",\"backend\":\"steam\"");
+        if(menu_action(ui,ID(404),"Retry Steam connection",NK_UI_BUTTON_SMALL|NK_UI_BUTTON_GROW))network_send("\"op\":\"backend\",\"backend\":\"steam\"");
     } else if(in_room) {
         int64_t players=0,connected=0;char text[140];nk_json_get_int64(nk_json_obj_get(network_status,"players"),&players);nk_json_get_int64(nk_json_obj_get(network_status,"connected"),&connected);
         snprintf(text,sizeof text,"Players: %d / 4    Confirmed peer connections: %d",(int)players,(int)connected);
         nk_ui_text_role(ui,ID(411),text,NK_UI_TYPE_BODY,theme->paper);
         bool overlay=false;nk_json_get_bool(nk_json_obj_get(network_status,"overlay_available"),&overlay);
-        if(nk_ui_button(ui,ID(410),"Invite friends (Steam overlay)",NK_UI_BUTTON_SMALL|NK_UI_BUTTON_GROW|(overlay?0:NK_UI_BUTTON_DISABLED)))network_command("invite");
-        if(nk_ui_button(ui,ID(412),"Leave lobby",NK_UI_BUTTON_SMALL|NK_UI_BUTTON_GROW))network_command("leave");
+        if(menu_action(ui,ID(410),"Invite friends (Steam overlay)",NK_UI_BUTTON_SMALL|NK_UI_BUTTON_GROW|(overlay?0:NK_UI_BUTTON_DISABLED)))network_command("invite");
+        if(menu_action(ui,ID(412),"Leave lobby",NK_UI_BUTTON_SMALL|NK_UI_BUTTON_GROW))network_command("leave");
         nk_ui_text(ui,ID(413),"Friends can join through Steam or refresh their friend lobbies here. Once connected, use Room Select in the game. Shared missions remain experimental.",&foot);
     } else {
         unsigned disabled=busy?NK_UI_BUTTON_DISABLED:0;
-        if(nk_ui_button(ui,ID(404),"Host Steam lobby",NK_UI_BUTTON_SMALL|NK_UI_BUTTON_GROW|disabled))network_command("create");
-        if(nk_ui_button(ui,ID(430),"Refresh friends' lobbies",NK_UI_BUTTON_SMALL|NK_UI_BUTTON_GROW|disabled))network_command("refresh");
+        if(menu_action(ui,ID(404),"Host Steam lobby",NK_UI_BUTTON_SMALL|NK_UI_BUTTON_GROW|disabled))network_command("create");
+        if(menu_action(ui,ID(430),"Refresh friends' lobbies",NK_UI_BUTTON_SMALL|NK_UI_BUTTON_GROW|disabled))network_command("refresh");
         NkJsonNode *rooms=nk_json_obj_get(network_status,"rooms");size_t count=nk_json_array_count(rooms);if(count>16)count=16;
         for(size_t i=0;i<count;i++) {
             NkJsonNode *room=nk_json_array_get(rooms,i);const char *id=nk_json_get_string(nk_json_obj_get(room,"lobby"));
             const char *name=nk_json_get_string(nk_json_obj_get(room,"name"));int64_t players=0;nk_json_get_int64(nk_json_obj_get(room,"players"),&players);
             if(!id || !*id || strlen(id)>20 || strspn(id,"0123456789")!=strlen(id))continue;
             char label[160];snprintf(label,sizeof label,"Join %s (%d / 4)",name?name:"friend",(int)players);
-            if(nk_ui_button(ui,ID(440+i),label,NK_UI_BUTTON_SMALL|NK_UI_BUTTON_GROW|disabled)) {
+            if(menu_action(ui,ID(440+i),label,NK_UI_BUTTON_SMALL|NK_UI_BUTTON_GROW|disabled)) {
                 char fields[100];snprintf(fields,sizeof fields,"\"op\":\"join\",\"lobby\":\"%s\"",id);network_send(fields);
             }
         }
@@ -151,139 +160,21 @@ static void steam_networking(NkUi *ui,bool configured,const char *state) {
     }
     nk_ui_text(ui,ID(432),"Test App ID 480. Steam may show Spacewar as running. No five-digit code or server address is required.",&foot);
 }
-static void networking(NkUi *ui,const NkOverlayModel *model) {
-    (void)model;
-    const NkUiTheme *theme=nk_ui_theme(ui);
-    if(!network_polled || GetTickCount64()-network_polled>500) {
+static void network_poll(void) {
+    if(!network_polled || GetTickCount64()-network_polled>1500) {
         nk_json_free(network_status);network_status=loa_online_request("\"op\":\"status\"");network_polled=GetTickCount64();
     }
+}
+static void networking(NkUi *ui,const NkOverlayModel *model) {
+    (void)model;network_poll();
     bool configured=false;nk_json_get_bool(nk_json_obj_get(network_status,"service_configured"),&configured);
-    const char *state=network_string("state"),*code=network_string("code");
-    int in_room=*code!=0,busy=!strcmp(state,"creating") || !strcmp(state,"joining");
-    NkUiTextStyle body=nk_ui_type(NK_UI_TYPE_BODY,theme->paper);body.wrap=true;
+    steam_networking(ui,configured,network_string("state"));
+    const NkUiTheme *theme=nk_ui_theme(ui);
     NkUiTextStyle foot=nk_ui_type(NK_UI_TYPE_FOOTNOTE,theme->muted);foot.wrap=true;
-    int steam=!strcmp(network_string("backend"),"steam");
-    int switching=in_room || busy || *network_string("lobby");
-    NkUiLayout providers=nk_overlay_layout(NK_UI_LAYOUT_ROW,nk_overlay_grow(),nk_overlay_fit(),8);
-    if(nk_ui_begin_container(ui,ID(460),&providers,NULL)) {
-        if(nk_ui_button(ui,ID(461),"Steam (Spacewar test)",NK_UI_BUTTON_SMALL|NK_UI_BUTTON_GROW|(steam?NK_UI_BUTTON_PRIMARY:0)|(switching?NK_UI_BUTTON_DISABLED:0)))
-            network_send("\"op\":\"backend\",\"backend\":\"steam\"");
-        if(nk_ui_button(ui,ID(462),"Room service",NK_UI_BUTTON_SMALL|NK_UI_BUTTON_GROW|(!steam?NK_UI_BUTTON_PRIMARY:0)|(switching?NK_UI_BUTTON_DISABLED:0)))
-            network_send("\"op\":\"backend\",\"backend\":\"rooms\"");
-        nk_ui_end_container(ui);
-    }
-    if(steam) {
-        steam_networking(ui,configured,state);
-        const char *error=network_string("error");if(*error)nk_ui_text(ui,ID(407),error,&foot);
-        if(*network_notice)nk_ui_text(ui,ID(416),network_notice,&foot);
-        return;
-    }
-    nk_ui_text(ui,ID(403),!configured?"Online room service is not configured.":
-        busy?"Connecting to the room service...":in_room?"Room open - experimental co-op":"Create a room, or enter your friend's five-digit code.",&body);
-    if(in_room) {
-        char text[160];snprintf(text,sizeof text,"Room code: %s",code);nk_ui_text_role(ui,ID(409),text,NK_UI_TYPE_TITLE,theme->paper);
-        if(nk_ui_button(ui,ID(410),"Copy room code",NK_UI_BUTTON_SMALL|NK_UI_BUTTON_GROW)) {
-            if(OpenClipboard(NULL)) {
-                HGLOBAL memory=GlobalAlloc(GMEM_MOVEABLE,6);
-                if(memory) {char *out=GlobalLock(memory);if(out){memcpy(out,code,5);out[5]=0;GlobalUnlock(memory);EmptyClipboard();if(!SetClipboardData(CF_TEXT,memory))GlobalFree(memory);}else GlobalFree(memory);}
-                CloseClipboard();
-            }
-        }
-        int64_t players=0,connected=0;nk_json_get_int64(nk_json_obj_get(network_status,"players"),&players);nk_json_get_int64(nk_json_obj_get(network_status,"connected"),&connected);
-        NkJsonNode *paths=nk_json_obj_get(network_status,"paths");int relayed=0;
-        for(size_t i=0;i<nk_json_array_count(paths);i++){const char *p=nk_json_get_string(nk_json_array_get(paths,i));if(p&&!strcmp(p,"relayed"))relayed=1;}
-        snprintf(text,sizeof text,"Players: %d / 4    Connected peers: %d%s",(int)players,(int)connected,connected?(relayed?" (relay in use)":" (direct)"):" (waiting)");
-        nk_ui_text(ui,ID(411),text,&body);
-        if(nk_ui_button(ui,ID(412),"Leave room",NK_UI_BUTTON_SMALL|NK_UI_BUTTON_GROW))network_command("leave");
-        nk_ui_text(ui,ID(413),"Once everyone is connected, use Room Select in the game. A connected room does not yet guarantee a working mission.",&foot);
-    } else {
-        unsigned disabled=!configured || busy?NK_UI_BUTTON_DISABLED:0;
-        if(nk_ui_button(ui,ID(404),"Create room",NK_UI_BUTTON_SMALL|NK_UI_BUTTON_GROW|disabled))network_command("create");
-        NkUiLayout row=nk_overlay_layout(NK_UI_LAYOUT_ROW,nk_overlay_grow(),nk_overlay_fit(),8);
-        if(nk_ui_begin_container(ui,ID(414),&row,NULL)) {
-            for(int i=0;i<5;i++) {
-                char digit[2]={join_code[i],0};int focused=nk_ui_button_focused(ui,ID(420+i));
-                if(nk_ui_button(ui,ID(420+i),digit,NK_UI_BUTTON_SMALL|NK_UI_BUTTON_GROW|NK_UI_BUTTON_OWNS_HORIZONTAL|disabled))join_code[i]=(char)('0'+(join_code[i]-'0'+1)%10);
-                NkUiNavDir direction=NK_UI_DIR_NONE;
-                if(focused && !disabled && nk_ui_take_event(ui,NK_UI_EV_NAV,&direction)) {
-                    if(direction==NK_UI_DIR_RIGHT)join_code[i]=(char)('0'+(join_code[i]-'0'+1)%10);
-                    if(direction==NK_UI_DIR_LEFT)join_code[i]=(char)('0'+(join_code[i]-'0'+9)%10);
-                }
-            }
-            nk_ui_end_container(ui);
-        }
-        if(nk_ui_button(ui,ID(415),"Paste five-digit code",NK_UI_BUTTON_SMALL|NK_UI_BUTTON_GROW|disabled) && OpenClipboard(NULL)) {
-            HANDLE data=GetClipboardData(CF_TEXT);const char *text=data?GlobalLock(data):NULL;
-            if(text) {if(strlen(text)==5 && strspn(text,"0123456789")==5)memcpy(join_code,text,6);else strcpy(network_notice,"Copy exactly five digits to paste a room code.");GlobalUnlock(data);}CloseClipboard();
-        }
-        if(nk_ui_button(ui,ID(405),"Join room",NK_UI_BUTTON_SMALL|NK_UI_BUTTON_GROW|disabled))network_command("join");
-        nk_ui_text(ui,ID(406),configured?"Select each digit and change it with Left / Right, or paste the code.":"Room-code connections need the online service to be set up before they can be used.",&foot);
-    }
     const char *error=network_string("error");
     if(*error)nk_ui_text(ui,ID(407),error,&foot);
     if(*network_notice)nk_ui_text(ui,ID(416),network_notice,&foot);
 }
-NkOverlayAction __wrap_nk_overlay_page_menu(NkUi *ui, NkOverlayState *state, const NkOverlayModel *model) {
-    initialize();
-    if(support_page && getenv("LOA_SETTINGS_TRACE")) {
-        static NkUiId last_support_focus;
-        for(unsigned i=500;i<520;i++)if(nk_ui_button_focused(ui,ID(i)) && ID(i)!=last_support_focus) {
-            last_support_focus=ID(i);fprintf(stderr,"LOA_SUPPORT: focus=%u\n",i);
-        }
-    }
-    if(networking_page && getenv("LOA_SETTINGS_TRACE")) {
-        static NkUiId last_network_focus;
-        for(unsigned i=400;i<470;i++)if(nk_ui_button_focused(ui,ID(i)) && ID(i)!=last_network_focus) {
-            last_network_focus=ID(i);fprintf(stderr,"LOA_NETWORK: focus=%u\n",i);
-        }
-    }
-    NkOverlayAction action=nk_overlay_action(NK_OVERLAY_ACT_NONE,0);
-    const NkUiTheme *theme=nk_ui_theme(ui);
-    static const NkUiPromptItem prompts[]={ {NK_UI_PROMPT_ACT_MOVE,"Move"},
-        {NK_UI_PROMPT_ACT_CONFIRM,"Select"}, {NK_UI_PROMPT_ACT_BACK,"Back"} };
-    if(nk_overlay_page_begin(ui,model,(networking_page || support_page)?680:480)<=0) return action;
-    nk_overlay_eyebrow(ui,ID(401),NULL,"Lord of Apocalypse / Game paused",theme->accent_dark);
-    nk_ui_text_role(ui,ID(402),support_page?"Tester support":networking_page?"Networking":"Lord of Apocalypse",NK_UI_TYPE_TITLE,theme->paper);
-    if(support_page) {
-        support_menu(ui);
-        if(nk_ui_button(ui,ID(508),"Back",NK_UI_BUTTON_SMALL|NK_UI_BUTTON_GROW) || nk_ui_take_event(ui,NK_UI_EV_BACK,NULL)) {
-            support_page=0;nk_overlay_go(state,NK_OVERLAY_SCREEN_MENU,SUPPORT_BUTTON);
-        }
-    } else if(networking_page) {
-        networking(ui,model);
-        if(nk_ui_button(ui,ID(408),"Back",NK_UI_BUTTON_SMALL|NK_UI_BUTTON_GROW) || nk_ui_take_event(ui,NK_UI_EV_BACK,NULL)) {
-            networking_page=0;
-            nk_overlay_go(state,NK_OVERLAY_SCREEN_MENU,NETWORK_BUTTON);
-        }
-    } else {
-        if(nk_ui_button(ui,NK_OVERLAY_ID_RESUME,"Resume",NK_UI_BUTTON_PRIMARY|NK_UI_BUTTON_SMALL|NK_UI_BUTTON_GROW))
-            action=nk_overlay_action(NK_OVERLAY_ACT_RESUME,0);
-        if(nk_ui_button(ui,NK_OVERLAY_ID_SETTINGS,"Settings",NK_UI_BUTTON_SMALL|NK_UI_BUTTON_GROW))
-            nk_overlay_go(state,NK_OVERLAY_SCREEN_SETTINGS,0);
-        if(nk_ui_button(ui,NETWORK_BUTTON,"Networking",NK_UI_BUTTON_SMALL|NK_UI_BUTTON_GROW)) {
-            networking_page=1;
-            nk_overlay_go(state,NK_OVERLAY_SCREEN_MENU,ID(404));
-            fprintf(stderr,"LOA_MENU: networking opened\n");
-        }
-        if(nk_ui_button(ui,NK_OVERLAY_ID_CONTROLS,"Controls",NK_UI_BUTTON_SMALL|NK_UI_BUTTON_GROW))
-            nk_overlay_go(state,NK_OVERLAY_SCREEN_CONTROLS,0);
-        if(nk_ui_button(ui,SUPPORT_BUTTON,"Tester support",NK_UI_BUTTON_SMALL|NK_UI_BUTTON_GROW)) {
-            support_page=1;nk_overlay_go(state,NK_OVERLAY_SCREEN_MENU,ID(501));
-            fprintf(stderr,"LOA_MENU: tester support opened\n");
-        }
-        if(model->developer && nk_ui_button(ui,NK_OVERLAY_ID_VRAM,"VRAM viewer",NK_UI_BUTTON_SMALL|NK_UI_BUTTON_GROW))
-            nk_overlay_go(state,NK_OVERLAY_SCREEN_VRAM,0);
-        if(model->developer && nk_ui_button(ui,NK_OVERLAY_ID_PROFILE,"Profile",NK_UI_BUTTON_SMALL|NK_UI_BUTTON_GROW))
-            nk_overlay_go(state,NK_OVERLAY_SCREEN_PROFILE,0);
-        if(nk_ui_button(ui,NK_OVERLAY_ID_QUIT,"Quit game",NK_UI_BUTTON_SMALL|NK_UI_BUTTON_GROW))
-            nk_overlay_go(state,NK_OVERLAY_SCREEN_QUIT,0);
-        if(action.kind==NK_OVERLAY_ACT_NONE && nk_ui_take_event(ui,NK_UI_EV_BACK,NULL))
-            action=nk_overlay_action(NK_OVERLAY_ACT_RESUME,0);
-    }
-    nk_overlay_page_end(ui,"",prompts,sizeof prompts/sizeof prompts[0]);
-    return action;
-}
-
 static int path(wchar_t *out, const wchar_t *name) {
     return swprintf(out,32768,L"%ls\\%ls",folder,name)>0;
 }
@@ -301,6 +192,7 @@ static int write_message(const wchar_t *name, const char *data) {
     return 1;
 }
 #include "in-game-controls.h"
+#include "keyboard-settings-menu.h"
 static void initialize(void) {
     if(initialized) return;
     initialized=1; choices[5]=1;
@@ -313,16 +205,17 @@ static void initialize(void) {
         if(valid) memcpy(choices,parsed,sizeof choices);
     }
     memcpy(saved,choices,sizeof choices); memcpy(initial,choices,sizeof choices);
+    memcpy(active,choices,sizeof choices);
     DWORD length=GetEnvironmentVariableW(L"LOA_SETTINGS_DIR",folder,32768);
     if(!length || length>=32768) folder[0]=0;
 }
 static int needs_restart(void) {
-    for(int i=0;i<COUNT;i++) if(i!=2 && i!=4 && i!=6 && choices[i]!=initial[i]) return 1;
+    for(int i=0;i<COUNT;i++) if((setting_live(i)?live_failed[i]&&choices[i]!=active[i]:choices[i]!=initial[i])) return 1;
     return 0;
 }
 static void submit(int want_restart) {
     char data[400];
-    if(!folder[0]) { strcpy(notice,"Start through Start-Game.cmd to save preferences or restart."); return; }
+    if(!folder[0]) { strcpy(notice,"Start through LordOfApocalypse.exe to save preferences or restart."); return; }
     sequence++;
     snprintf(data,sizeof data,"{\"sequence\":%u,\"restart\":%s,\"codes\":[%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d]}",
       sequence,want_restart?"true":"false",choices[0],choices[1],choices[2],choices[3],choices[4],choices[5],
@@ -334,36 +227,29 @@ static void submit(int want_restart) {
 
 bool __real_nk_overlay_host_due(NkOverlayHost *host, double now);
 bool __wrap_nk_overlay_host_due(NkOverlayHost *host, double now) {
+    int was_pending=support_pending||control_pending||key_pending;
     support_poll();
     control_poll();
-    return control_pending || pending || live_apply || networking_page || support_page || support_pending || __real_nk_overlay_host_due(host,now);
+    key_poll();
+    return was_pending || menu_due() || bind_kind || key_pending || control_pending || pending || live_apply || (networking_page && GetTickCount64()-network_polled>1500) || support_pending || __real_nk_overlay_host_due(host,now);
 }
 
-/* Return a stock host action for safe live changes. All other choices are startup-only. */
+/* Stock fallback is retained for legacy diagnostic builds without live seams. */
 static NkOverlayAction changed(int index, const NkOverlayModel *model) {
     confirmation=0;
+    if(loa_live_capabilities&&loa_live_capabilities())return nk_overlay_action(NK_OVERLAY_ACT_NONE,0);
     if(index==2 && model->fullscreen>0) return nk_overlay_action(NK_OVERLAY_ACT_SET_FULLSCREEN,choices[2]);
     if(index==4) return nk_overlay_action(NK_OVERLAY_ACT_SET_SCALING,choices[4]);
     if(index==6) return nk_overlay_action(NK_OVERLAY_ACT_SET_HUD,choices[6]);
     return nk_overlay_action(NK_OVERLAY_ACT_NONE,0);
 }
 
-NkOverlayAction __wrap_nk_overlay_page_settings(NkUi *ui, NkOverlayState *state, const NkOverlayModel *model) {
-    initialize();
-    if(getenv("LOA_SETTINGS_TRACE")) {
-        static NkUiId last;
-        for(unsigned n=0;n<310;n++) if(nk_ui_button_focused(ui,ID(n)) && ID(n)!=last) {
-            last=ID(n); fprintf(stderr,"LOA_SETTINGS: focus=%u tab=%d\n",n,tab);
-        }
-    }
+static NkOverlayAction settings_poll(const NkOverlayModel *model) {
     NkOverlayAction action=nk_overlay_action(NK_OVERLAY_ACT_NONE,0);
-    if(live_apply==3 && model->fullscreen>0) action=nk_overlay_action(NK_OVERLAY_ACT_SET_FULLSCREEN,choices[2]);
-    if(live_apply==2) action=nk_overlay_action(NK_OVERLAY_ACT_SET_SCALING,choices[4]);
-    if(live_apply==1) action=nk_overlay_action(NK_OVERLAY_ACT_SET_HUD,choices[6]);
-    if(live_apply) live_apply--;
-    const NkUiTheme *theme=nk_ui_theme(ui);
-    static const NkUiPromptItem prompts[]={ {NK_UI_PROMPT_ACT_MOVE,"Move"},
-      {NK_UI_PROMPT_ACT_CONFIRM,"Change / choose"}, {NK_UI_PROMPT_ACT_BACK,"Back"} };
+    if(live_apply==3 && model->fullscreen>0)action=nk_overlay_action(NK_OVERLAY_ACT_SET_FULLSCREEN,choices[2]);
+    if(live_apply==2)action=nk_overlay_action(NK_OVERLAY_ACT_SET_SCALING,choices[4]);
+    if(live_apply==1)action=nk_overlay_action(NK_OVERLAY_ACT_SET_HUD,choices[6]);
+    if(live_apply)live_apply--;
     if(pending) {
         wchar_t ack[32768]; path(ack,L"settings-ack.json");
         char text[160]={0}; unsigned seq=0;
@@ -378,8 +264,29 @@ NkOverlayAction __wrap_nk_overlay_page_settings(NkUi *ui, NkOverlayState *state,
         if(sscanf(text,"{\"sequence\": %u",&seq)==1 && seq==sequence) {
             pending=0;
             if(strstr(text,"\"ok\": true")) {
+                int any_failed=0;char failure[180]="";
+                for(int i=0;i<COUNT;i++)if(choices[i]==active[i])live_failed[i]=0;
+                for(int i=0;i<COUNT;i++)if(setting_live(i)&&choices[i]!=active[i]) {
+                    char error[180]="The runtime could not apply this option.";
+                    if(loa_live_apply&&loa_live_capabilities&&loa_live_capabilities()) {
+                        if(loa_live_apply(i,choices[i],error,sizeof error)) {
+                            active[i]=choices[i];live_failed[i]=0;
+                            /* A window size selected in fullscreen takes effect on exit. */
+                            if(i==2&&!choices[2]) {
+                                if(!loa_live_apply(3,choices[3],error,sizeof error)) {
+                                    active[3]=-1;live_failed[3]=1;any_failed=1;snprintf(failure,sizeof failure,"%s",error);
+                                }
+                            }
+                            fprintf(stderr,"LOA_LIVE: applied index=%d choice=%d\n",i,choices[i]);
+                        } else {
+                            live_failed[i]=1;any_failed=1;snprintf(failure,sizeof failure,"%s",error);
+                            fprintf(stderr,"LOA_LIVE: FAILED index=%d choice=%d reason=%s\n",i,choices[i],error);
+                        }
+                    } else active[i]=choices[i];
+                }
                 memcpy(saved,choices,sizeof choices);
                 strcpy(notice,needs_restart()?"Settings saved. Restart to apply pending changes.":"Settings saved.");
+                if(any_failed)snprintf(notice,sizeof notice,"Saved; live change failed: %.140s",failure);
                 fprintf(stderr,"LOA_SETTINGS: saved sequence=%u restart=%d\n",sequence,restart);
                 if(restart && !model->saving) {
                     char ready[80]; snprintf(ready,sizeof ready,"{\"sequence\":%u}",sequence);
@@ -395,76 +302,6 @@ NkOverlayAction __wrap_nk_overlay_page_settings(NkUi *ui, NkOverlayState *state,
             pending=restart=0; strcpy(notice,"Settings supervisor did not respond. Restart was cancelled.");
         }
     }
-    if(nk_overlay_page_begin(ui,model,760)<=0) return action;
-    nk_overlay_eyebrow(ui,ID(1),NULL,"Game paused / Graphics & language",theme->accent_dark);
-    nk_ui_text_role(ui,ID(2),"Settings",NK_UI_TYPE_TITLE,theme->paper);
-    static const char *tabs[]={"Graphics", "Display", "Advanced", "Language"};
-    NkUiLayout row=nk_overlay_layout(NK_UI_LAYOUT_ROW,nk_overlay_grow(),nk_overlay_fit(),8);
-    if(nk_ui_begin_container(ui,ID(3),&row,NULL)) {
-        for(int i=0;i<4;i++) if(nk_ui_button(ui,ID(10+i),tabs[i],NK_UI_BUTTON_SMALL|(tab==i?NK_UI_BUTTON_PRIMARY:0))) { tab=i; confirmation=0; }
-        nk_ui_end_container(ui);
-    }
-    const int graphics[]={1,4,7,8,14}, display[]={2,3,5,6}, advanced[]={9,10,11,12,13}, language[]={0};
-    const int *items=tab==0?graphics:tab==1?display:tab==2?advanced:language;
-    int count=tab==0?5:tab==1?4:tab==2?5:tab==3?1:0;
-    NkUiLayout rows=nk_overlay_layout(NK_UI_LAYOUT_COLUMN,nk_overlay_grow(),nk_overlay_fit(),6);
-    if(nk_ui_begin_container(ui,ID(4),&rows,NULL)) {
-    for(int n=0;n<count;n++) {
-        int i=items[n]; char text[180];
-        snprintf(text,sizeof text,"%s: %s%s",labels[i],values[i][choices[i]],
-          (i!=2 && i!=4 && i!=6 && choices[i]!=initial[i])?" (restart)":"");
-        NkUiId id=ID(100+i);
-        int focused=nk_ui_button_focused(ui,id), next=choices[i];
-        int activated=nk_ui_button(ui,id,text,NK_UI_BUTTON_SMALL|NK_UI_BUTTON_GROW|NK_UI_BUTTON_OWNS_HORIZONTAL);
-        if(activated && !pending) next=(next+1)%lengths[i];
-        NkUiNavDir dir=NK_UI_DIR_NONE;
-        if(focused && !pending && nk_ui_take_event(ui,NK_UI_EV_NAV,&dir)) {
-            if(dir==NK_UI_DIR_RIGHT && next<lengths[i]-1) next++;
-            if(dir==NK_UI_DIR_LEFT && next>0) next--;
-        }
-        if(next!=choices[i]) {
-            choices[i]=next; action=changed(i,model); submit(0);
-            fprintf(stderr,"LOA_SETTINGS: changed index=%d choice=%d live=%d\n",i,next,action.kind!=NK_OVERLAY_ACT_NONE);
-        }
-    }
-    if(tab==1 && model->pacing>0 && nk_ui_button(ui,ID(140),model->pacing==1?
-      "Frame pacing: PSP timing (this run)":"Frame pacing: No extra cap (this run)",NK_UI_BUTTON_SMALL|NK_UI_BUTTON_GROW))
-        action=nk_overlay_action(NK_OVERLAY_ACT_SET_PACING,model->pacing==1?NK_OVERLAY_PACING_UNCAPPED:NK_OVERLAY_PACING_PSP);
-    if(tab==3) {
-        if(nk_ui_button(ui,ID(201),"Original graphics",NK_UI_BUTTON_SMALL|NK_UI_BUTTON_GROW) && !pending) {
-            loa_settings_preset(choices,0);live_apply=3;submit(0);
-        }
-        if(nk_ui_button(ui,ID(202),"Balanced: 2x resolution / 4x filtering",NK_UI_BUTTON_SMALL|NK_UI_BUTTON_GROW) && !pending) {
-            loa_settings_preset(choices,1);live_apply=3;submit(0);
-        }
-        nk_ui_text_role(ui,ID(203),"Versions keep separate saves. WIP English is the default.",NK_UI_TYPE_FOOTNOTE,theme->muted);
-        if(nk_ui_button(ui,ID(205),"High Quality graphics",NK_UI_BUTTON_SMALL|NK_UI_BUTTON_GROW) && !pending) {
-            loa_settings_preset(choices,2);live_apply=3;submit(0);
-        }
-        if(nk_ui_button(ui,ID(204),"Open this run's logs",NK_UI_BUTTON_SMALL|NK_UI_BUTTON_GROW|(folder[0]?0:NK_UI_BUTTON_DISABLED)))
-            ShellExecuteW(NULL,L"open",folder,NULL,NULL,SW_SHOWNORMAL);
-    }
-    nk_ui_end_container(ui);
-    }
-    NkUiTextStyle foot=nk_ui_type(NK_UI_TYPE_FOOTNOTE,theme->muted); foot.wrap=true;
-    nk_ui_text(ui,ID(300),tab==2?"The optional HD pack is built on restart if needed. The first build may take hours.":
-      tab==0?"Movies keep original timing in both modes. Frame-rate changes require a restart.":
-      "Fullscreen, scaling and HUD apply live. Other changes apply after restarting.",&foot);
-    nk_ui_text(ui,ID(301),notice,&foot);
-    int differs=memcmp(choices,initial,sizeof choices)!=0;
-    unsigned disabled=(pending || model->saving || !folder[0])?NK_UI_BUTTON_DISABLED:0;
-    if(differs || confirmation) {
-        if(nk_ui_button(ui,ID(302),confirmation?"Confirm restart - unsaved progress will be lost":"Apply and restart game",
-                         NK_UI_BUTTON_SMALL|NK_UI_BUTTON_GROW|NK_UI_BUTTON_PRIMARY|disabled)) {
-            if(confirmation) submit(1);
-            else { confirmation=1; strcpy(notice,"Save your progress in the game first. Confirm to restart with these settings."); }
-        }
-    }
-    if(model->saving) nk_ui_text_role(ui,ID(303),"Restart unavailable while a save is in progress.",NK_UI_TYPE_FOOTNOTE,theme->muted);
-    if(nk_ui_button(ui,NK_OVERLAY_ID_SETTINGS_BACK,"Back",NK_UI_BUTTON_SMALL|NK_UI_BUTTON_GROW|(pending?NK_UI_BUTTON_DISABLED:0)) ||
-       (!pending && nk_ui_take_event(ui,NK_UI_EV_BACK,NULL))) {
-        confirmation=0; nk_overlay_go(state,NK_OVERLAY_SCREEN_MENU,NK_OVERLAY_ID_SETTINGS);
-    }
-    nk_overlay_page_end(ui,"",prompts,sizeof prompts/sizeof prompts[0]);
     return action;
 }
+#include "in-game-menu.h"

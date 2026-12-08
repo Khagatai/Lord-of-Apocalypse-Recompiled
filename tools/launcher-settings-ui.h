@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later
  * Native launcher settings page. Persistence stays in graphics_settings.py. */
-static const wchar_t *settings_tab_names[]={L"Graphics",L"Display",L"Advanced",L"Language",L"Controls",L"Build",L"Locations"};
+static const wchar_t *settings_tab_names[]={L"Graphics",L"Display",L"Advanced",L"Language",L"Controller",L"Build",L"Locations"};
 static const int settings_tab_items[4][5]={{1,4,7,8,14},{2,3,5,6,-1},{9,10,11,12,13},{0,-1,-1,-1,-1}};
 static const char *build_labels[]={"Compiler jobs","Build memory cap","HD processing"};
 static const int build_lengths[]={17,8,3};
@@ -117,7 +117,7 @@ static void settings_paint(HDC dc,int x,int width){
             label(dc,font,INK,path,paths[i][0]?paths[i]:L"Not selected",DT_SINGLELINE|DT_VCENTER|DT_PATH_ELLIPSIS|DT_NOPREFIX);
         }
     }
-    const wchar_t *notes[]={L"Movies keep their original timing. FPS changes apply on launch.",L"Window resolution is used in windowed mode.",L"The optional HD pack builds on Play and may take hours.",L"Presets keep the selected language.",L"Edit and save your controller's primary and secondary inputs.",L"Setup reports peak committed memory in the launch log.",L"Select existing files. Nothing is moved or copied."};
+    const wchar_t *notes[]={L"FPS can also change live in F1. Movies keep their original timing.",L"Window resolution is used in windowed mode.",L"The optional HD pack builds on Play and may take hours.",L"Presets keep the selected language.",L"F1 also has press-to-bind Controller and Mouse/Keyboard pages.",L"Setup reports peak committed memory in the launch log.",L"Select existing files. Nothing is moved or copied."};
     RECT foot={x,vertical(465),x+width,vertical(483)};label(dc,small_font,MUTED,foot,notes[settings_tab],DT_SINGLELINE|DT_VCENTER);
     RECT hint={x,vertical(534),x+width,vertical(554)};
     label(dc,small_font,MUTED,hint,settings_tab==6?L"The selected game's saves and settings will be used.":settings_tab==5?L"Build choices apply when setup next runs.":L"Graphics and language are also available in the in-game F1 menu.",DT_SINGLELINE|DT_VCENTER);

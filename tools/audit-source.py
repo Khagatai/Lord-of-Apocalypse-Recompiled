@@ -30,7 +30,8 @@ def main():
         issue_template = name.parts[:2] == (".github", "ISSUE_TEMPLATE") and name.suffix.lower() == ".yml"
         if not issue_template and name.suffix.lower() not in {".py", ".md", ".txt", ".toml", ".json", ".ini", ".ps1", ".cpp", ".cs", ".c", ".h", ".manifest", ".mk"} and path not in {"LICENSE", ".gitignore", ".gitmodules", "Start-Game.cmd", "Start-Safe-Graphics.cmd"}:
             raise ValueError(f"Unexpected source file type: {path}")
-        if "_recomp" in name.name.lower():
+        stem = name.stem.lower()
+        if name.suffix.lower() in {".c", ".cpp", ".h"} and (stem.endswith("_recomp") or "_recomp_" in stem):
             raise ValueError(f"Generated game source staged: {path}")
         content = subprocess.check_output(GIT + ["show", f":{path}"])
         if b"\0" in content:

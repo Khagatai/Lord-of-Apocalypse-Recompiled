@@ -58,3 +58,35 @@ or 60-FPS co-op stability. The multiplayer loading crash remains unresolved.
 HD pixel-processing recipes and models are unchanged: verified existing texture
 jobs can be reused when the native runtime updates. No HD inference is required
 because of these runtime optimizations.
+
+## F1 menu software rendering
+
+The host menu renders through SDL's software path, including in borderless
+fullscreen. Large rounded cards and text previously spent most redraw time in
+software triangle rasterisation. The title build now generates an identity-checked
+private copy of `nk_ui_sdlr.c`; the framework revision and checkout stay unchanged.
+Opaque rounded cards use a validated rectangular interior fill, with the original
+triangles retained in disjoint edge strips. Glyphs use texture copies, and other
+geometry submits only the vertex span its indices reference. Unsupported shapes
+and non-software renderers retain the original path. Rendering failures propagate
+to the backend result. `LOA_UI_FAST_RENDER=0` selects the original software path
+for comparisons.
+
+Local measurements on 2026-12-08, using the production fonts and UI host with
+12 redraws per case:
+
+| Menu page and output | Original mean | Optimised mean |
+| --- | ---: | ---: |
+| Graphics, 2560 x 1440 | 85.7 ms | 13.1 ms |
+| Audio, 3840 x 2160 | 190.4 ms | 16.6 ms |
+| Controls, 3840 x 2160 | 195.3 ms | 24.4 ms |
+
+All three original/optimised pixel comparisons were byte-identical. These are
+CPU menu redraw costs, not gameplay frame rates or a guarantee of 60 FPS on every
+page and PC. Layout/input checks cover small windows, DPI scaling, 1440p and 4K,
+including centred values, borderless arrows, selection dots and focus after saves.
+A supervised source-game check at 2560 x 1440 borderless fullscreen verified
+opening F1, selecting Graphics with the mouse, saving a setting, retaining its
+focus, resuming and clean exit. Test saves/preferences were isolated. Controller
+disconnect regressions passed at 30 and 60 FPS; live co-op was not tested by this
+menu change. No guest code or HD texture generation changed.

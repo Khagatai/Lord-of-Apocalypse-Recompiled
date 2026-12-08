@@ -29,6 +29,10 @@ static void w32(uint32_t a,uint32_t v){memcpy(ram+a-0x08800000u,&v,4);}
 #include <assert.h>
 #include <stdlib.h>
 unsigned char ram[0x1800000];uint32_t vcount=100;
+static int mouse_on;static float mouse_x,mouse_y;
+int loa_mouse_enabled(void){return mouse_on;}
+void loa_mouse_take(float *x,float *y){*x=mouse_x;*y=mouse_y;mouse_x=mouse_y=0;}
+int loa_fps_get(void){const char *v=getenv("LOA_GAMEPLAY_FPS");return v&&atoi(v)==60?60:30;}
 void loa_camera_set_options(int,int);
 int loa_camera_free_input(void);
 void loa_camera_update(CpuState *,uint32_t,uint32_t);
@@ -62,6 +66,10 @@ int main(void){
   MEM_R8(manager+0x190)=0;assert(!loa_camera_free_input());unchanged_update(&s);MEM_R8(manager+0x190)=3;
   w32(manager+16,0xffffffffu);assert(!loa_camera_free_input());unchanged_update(&s);w32(manager+16,camera);
   loa_camera_set_options(0,2);assert(!loa_camera_free_input());unchanged_update(&s);
+  mouse_on=1;mouse_x=.25f;mouse_y=.1f;vcount+=fps==30?2:1;
+  uint32_t old_yaw=r32(camera+0x7c);loa_camera_update(&s,camera,player);assert(r32(camera+0x7c)!=old_yaw);
+  w32(camera+0xa4,1);vcount+=fps==30?2:1;unchanged_update(&s); /* Mouse also respects lock-on. */
+  w32(camera+0xa4,0);mouse_on=0;loa_camera_set_options(0,2);
  }
  SDL_CloseGamepad(pad);SDL_DetachVirtualJoystick(id);SDL_Quit();return 0;
 }''')

@@ -35,8 +35,8 @@ class SteamContract(unittest.TestCase):
     def test_provider_selection_roundtrip_and_legacy_config(self):
         folder=ROOT/'private/test-online-config';folder.mkdir(exist_ok=True)
         with tempfile.TemporaryDirectory(dir=folder) as temp:
-            path=Path(temp)/'online.json';self.assertEqual(online_config.load(path),dict(backend='rooms',url=''))
+            path=Path(temp)/'online.json';self.assertEqual(online_config.load(path),dict(backend='steam',url=''))
             online_config.save(dict(backend='steam'),path);self.assertEqual(online_config.load(path),dict(backend='steam',url=''))
-            path.write_text(json.dumps(dict(url='http://127.0.0.1:8741')));self.assertEqual(online_config.load(path)['backend'],'rooms')
+            path.write_text(json.dumps(dict(url='http://127.0.0.1:8741')));self.assertEqual(online_config.load(path)['backend'],'steam')
             with self.assertRaises(ValueError):online_config.save(dict(backend='steam',token='must-not-persist'),path)
 if __name__=='__main__':unittest.main()

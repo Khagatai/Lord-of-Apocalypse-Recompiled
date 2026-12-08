@@ -196,6 +196,9 @@ def main(argv=None):
     env.update(bridge.environment(graphics))
     controls = controller_settings.Bridge(output)
     env.update(controls.environment())
+    import keyboard_settings
+    keyboard=keyboard_settings.Bridge(output)
+    env.update(keyboard.environment())
     record['camera']={'mode':env['LOA_CAMERA_MODE'],'speed_index':int(env['LOA_CAMERA_SPEED'])}
     record['input_profile']=env['NK_INPUT_PROFILE']
     record['input_profile_sha256']=hashlib.sha256(Path(env['NK_INPUT_PROFILE']).read_bytes()).hexdigest()
@@ -239,6 +242,7 @@ def main(argv=None):
             while process.poll() is None:
                 bridge.poll()
                 controls.poll()
+                keyboard.poll()
                 support.poll()
                 try:
                     process.wait(timeout=0.1)

@@ -1,8 +1,10 @@
 # Gameplay frame-rate selection
 
 Open **LordOfApocalypse.exe**, then **F1 â†’ Settings â†’ Graphics â†’ Gameplay frame rate**.
-Choose **Original 30 FPS** or **Upgraded 60 FPS (experimental)**, save game
-progress, then use **Apply and restart game** and its separate confirmation.
+Choose **Original 30 FPS** or **Upgraded 60 FPS (experimental)**. The choice saves
+automatically and applies immediately; restarting is not required. Switch every
+co-op PC to the same rate before readying for a mission. Live transitions passed
+local timing and application checks; remote co-op transitions still need testing.
 The external graphics panel exposes the same choice. Existing profiles migrate
 to 30 without being rewritten; 30 is the default. Balanced/High Quality preserve
 the selected rate. Original graphics restores 30.

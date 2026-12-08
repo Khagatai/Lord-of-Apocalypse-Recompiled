@@ -14,6 +14,7 @@ import mip_runtime_patch
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--include-4k',action='store_true',help='Also draw and verify the extended 8x renderer')
     parser.add_argument('--mutant-base-only',action='store_true',help='Negative test: require the wrong base-only sampler to fail')
     parser.add_argument('--mutant-sampler-namespace',action='store_true',help='Negative test: force the wrong wrap variant and require detection')
     args=parser.parse_args()
@@ -39,7 +40,8 @@ loa-mip-gpu-check: $(RT_GE_O)
         subprocess.run(command,cwd=title.FRAMEWORK,env=env,stdout=log,stderr=subprocess.STDOUT,check=True)
     results=[]
     env['LOA_MIP_TEXTURES']='1'
-    for scale,factor in ((1,2),(4,4)):
+    matrix=((1,2),(4,4),(8,4)) if args.include_4k else ((1,2),(4,4))
+    for scale,factor in matrix:
         command=[str(output/'mip-gpu-check.exe'),'--scale',str(scale),'--tex-scale',str(factor)]
         run=subprocess.run(command,cwd=title.FRAMEWORK,env=env,capture_output=True,text=True,timeout=60)
         log=run.stdout+run.stderr
@@ -55,7 +57,7 @@ loa-mip-gpu-check: $(RT_GE_O)
     report={'scope':'synthetic-authored-mip-vulkan-check','source_patch':patch,
             'negative_control':args.mutant_base_only or args.mutant_sampler_namespace,
             'negative_kind':'sampler-namespace' if args.mutant_sampler_namespace else ('base-only' if args.mutant_base_only else None),
-            'results':results,'passed':len(results)==2 and all(r['passed'] for r in results)}
+            'results':results,'passed':len(results)==len(matrix) and all(r['passed'] for r in results)}
     (output/'result.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2))
     if not report['passed']:raise SystemExit(1)

@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parents[1]
 CONFIG=ROOT/'private/settings/online-service.json'
 def validate(value):
     if not isinstance(value,dict) or set(value)-{'backend','url'}:raise ValueError('Invalid online configuration.')
-    backend=value.get('backend','rooms');url=value.get('url','')
+    backend=value.get('backend','steam');url=value.get('url','')
     if backend not in ('rooms','steam') or not isinstance(url,str):raise ValueError('Unknown online provider.')
     if url:
         from online_agent import service_url

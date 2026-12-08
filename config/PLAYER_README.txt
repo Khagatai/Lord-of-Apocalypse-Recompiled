@@ -1,7 +1,7 @@
 Lord of Apocalypse Recompiled - Windows x64
 
-Beta.8 English main-menu password codes are listed in config\Passwords.txt.
-Smooth 360 camera is available in F1 > Controls > Camera rotation settings.
+V1.1.0 English main-menu password codes are listed in config\Passwords.txt.
+Smooth 360 camera is available in F1 > Controller.
 
 1. Download Setup.exe from the matching GitHub release and run it. It downloads
    verified public build tools and generation instructions, without game files.
@@ -20,7 +20,7 @@ Smooth 360 camera is available in F1 > Controls > Camera rotation settings.
    for normal Windows first setup; the launcher handles its own render scripts.
 4. To enable the optional English HD world/model pack, open Settings > Advanced,
    set Local HD pack (English) to On, save and click Play. You can also change
-   it from F1 > Settings > Advanced and restart. The first HD build may take
+   it from F1 > Graphics and restart. The first HD build may take
    hours and downloads a verified public texture tool. Allow about 18 GB free
    disk space for installation and full HD setup. Completed batches resume.
 
@@ -47,8 +47,8 @@ also requires an ASCII-only original ISO path; English uses the prepared images.
 
 F1 or Escape opens settings, networking, controls and tester support.
 Change gamepad bindings in F1 > Controls or Launcher Settings > Controls.
-Camera rotation settings offer experimental smooth horizontal right-stick
-rotation and adjustable speed. Vertical movement keeps the PSP camera positions.
+Camera rotation settings offer smooth 360-degree horizontal rotation, continuous
+vertical tilt and adjustable speed. Lock-on retains target/weak-point switching.
 Original PSP camera behaviour remains the default. Changes persist locally.
 Launcher Settings > Locations can select a different original ISO or an existing
 game installation folder. It remembers these choices without moving or copying
@@ -69,10 +69,20 @@ WIP English is the default; Japanese audio stays unchanged. For optional Steam
 multiplayer both players need Steam running on separate accounts. Choose Steam
 development test in F1 -> Networking. App ID 480 is a development identity.
 
-This is a beta. Intermittent audio distortion, full campaign review and 60-FPS
-co-op acceptance remain open. F1 -> Tester support can export a local bug report;
+This v1.1.0 release retains known limitations: intermittent audio distortion,
+full campaign review and 60-FPS co-op acceptance remain open. English text is
+still a work in progress. F1 -> Help can export a local bug report;
 nothing is uploaded automatically. Include location, steps and 30/60-FPS choice.
 
 Keep licence notices and the included public framework/build sources with the
 installation. Do not upload the locally generated game executable, modules,
 English ISO, subtitle bitmaps, HD textures, saves or personal settings to GitHub.
+
+V1.1.0: F1 keeps the game running while capturing menu input. Bindings have
+primary/secondary boxes and action descriptions. Controller and Mouse/Keyboard
+are separate pages. Mouse side buttons and smooth mouse camera are supported.
+Internal resolution through 8x, full colour, supersampling, window size and
+gameplay FPS apply live on Vulkan. Use matching FPS before readying in co-op;
+remote live FPS transitions still require testing. Language/first HD setup
+retain restart/setup requirements. Native rebuild required after upgrading;
+unchanged verified English, captions and HD jobs are reused. Keep private data.

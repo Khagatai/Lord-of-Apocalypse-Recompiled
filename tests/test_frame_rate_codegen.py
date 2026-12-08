@@ -1,10 +1,22 @@
 import sys
 from pathlib import Path
 import unittest
+import os,subprocess,tempfile
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
 import frame_rate_codegen as fps
 
 class FrameRateCodegen(unittest.TestCase):
+    @unittest.skipUnless(os.name=='nt','Windows native timing contract')
+    def test_live_transitions_keep_movie_protection(self):
+        import title
+        with tempfile.TemporaryDirectory(dir=title.ROOT/'private') as temp:
+            exe=Path(temp)/'fps.exe'
+            command=[str(title.SDK/'bin/gcc.exe'),'-O2','-I'+str(title.FRAMEWORK/'src/rt'),'-I'+str(title.FRAMEWORK/'src/core'),str(title.ROOT/'tools/gameplay_fps.c'),str(title.ROOT/'tools/gameplay-fps-selftest.c'),'-o',str(exe)]
+            built=subprocess.run(command,env=title.environment(),capture_output=True,text=True,timeout=30);self.assertEqual(built.returncode,0,built.stderr)
+            for rate in (30,60):
+                env=title.environment();env['LOA_GAMEPLAY_FPS']=str(rate)
+                result=subprocess.run([str(exe),str(rate)],env=env,capture_output=True,text=True,timeout=10)
+                self.assertEqual(result.returncode,0,result.stdout+result.stderr)
     def test_original_instruction_and_movie_restore_are_required(self):
         lines=['void synthetic(void) {','  L_08cb3d20: ;',
             'sr_begin(s, 0x08cb3ddcu, 0x00000000u); (void)0; sr_end(s, 0u, 0);','}']

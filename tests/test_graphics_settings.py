@@ -61,12 +61,12 @@ class GraphicsSettings(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder)/'settings.json'
             self.assertEqual(settings.load(path), settings.DEFAULTS)
-            value = dict(settings.DEFAULTS, render_scale=4, anisotropy=16, fullscreen=True)
+            value = dict(settings.DEFAULTS, render_scale=8, anisotropy=16, fullscreen=True)
             settings.save(value, path)
             self.assertEqual(settings.load(path), value)
             before = path.read_bytes()
             with self.assertRaisesRegex(ValueError, 'render_scale'):
-                settings.save(dict(value, render_scale=8), path)
+                settings.save(dict(value, render_scale=9), path)
             self.assertEqual(path.read_bytes(), before)
 
     def test_menu_contract_preserves_every_choice(self):

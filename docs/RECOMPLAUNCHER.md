@@ -87,7 +87,8 @@ commit. The exporter stages files but does not commit, push or publish.
 
 ### Local validation
 
-The integration passed the official JSON Schema check and all 457 project tests.
+The integration and release checks passed the official JSON Schema check and all
+459 project tests, including installer upgrade/rollback and source-audit coverage.
 The Windows x64 launcher was rebuilt and tested with no developer SDK environment:
 unattended preparation and the Play preflight returned zero, and ordinary startup
 opened its normal launcher window. The Play preflight does not establish gameplay

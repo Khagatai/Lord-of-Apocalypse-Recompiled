@@ -153,6 +153,30 @@
           "set": {
             "render_scale": "4"
           }
+        },
+        {
+          "label": "5x (2400 x 1360)",
+          "set": {
+            "render_scale": "5"
+          }
+        },
+        {
+          "label": "6x (2880 x 1632)",
+          "set": {
+            "render_scale": "6"
+          }
+        },
+        {
+          "label": "7x (3360 x 1904)",
+          "set": {
+            "render_scale": "7"
+          }
+        },
+        {
+          "label": "8x (3840 x 2176) - 4K",
+          "set": {
+            "render_scale": "8"
+          }
         }
       ],
       "defaults": {

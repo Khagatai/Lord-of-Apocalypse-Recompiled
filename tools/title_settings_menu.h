@@ -3,13 +3,13 @@
 #ifndef LOA_TITLE_SETTINGS_MENU_H
 #define LOA_TITLE_SETTINGS_MENU_H
 #define LOA_SETTINGS_COUNT 15
-static const int loa_setting_lengths[LOA_SETTINGS_COUNT]={2,4,2,6,3,2,2,2,5,2,2,2,6,2,2};
+static const int loa_setting_lengths[LOA_SETTINGS_COUNT]={2,8,2,6,3,2,2,2,5,2,2,2,6,2,2};
 static const char *loa_setting_labels[LOA_SETTINGS_COUNT]={"Language / version","Internal resolution","Display mode","Window resolution",
  "Image scaling","VSync","Performance HUD","FSR 1 upscaling","Texture filtering","Reduce texture shimmer","Reduce colour banding",
  "Supersampling","3D texture smoothing (xBRZ)","Local HD pack (English)","Gameplay frame rate"};
-static const char *loa_setting_values[LOA_SETTINGS_COUNT][6]={
+static const char *loa_setting_values[LOA_SETTINGS_COUNT][8]={
  {"English WIP","Japanese"},
- {"1x (480 x 272)","2x (960 x 544)","3x (1440 x 816)","4x (1920 x 1088)"},
+ {"1x (480 x 272)","2x (960 x 544)","3x (1440 x 816)","4x (1920 x 1088)","5x (2400 x 1360)","6x (2880 x 1632)","7x (3360 x 1904)","8x (3840 x 2176 - 4K)"},
  {"Windowed","Borderless fullscreen"},
  {"960 x 544","1280 x 720","1600 x 900","1920 x 1080","2560 x 1440","3840 x 2160"},
  {"Sharp","Integer","Smooth"},{"Off","On"},{"Off","On"},{"Off","On"},

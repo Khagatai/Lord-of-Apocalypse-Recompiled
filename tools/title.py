@@ -162,12 +162,19 @@ def build(stage, jobs, profile="diagnostic", *, force=False):
     renderer=None
     media=None
     performance=None
-    extra_make=[]
+    live_runtime=None
+    import controller_notice_patch
+    controller_notice=controller_notice_patch.prepare(FRAMEWORK,destination/'controller-runtime/notice_ui.c')
+    import ui_software_patch
+    menu_renderer=ui_software_patch.prepare(FRAMEWORK,destination/'ui-runtime/nk_ui_sdlr.c')
+    import live_settings_patch
+    live_runtime=live_settings_patch.prepare(FRAMEWORK,destination/'live-runtime')
+    extra_make=['-f','../../tools/controller-notice.mk','-f','../../tools/ui-software.mk','-f','../../tools/live-settings.mk']
     if profile=='release':
         import mip_runtime_patch
         renderer_root=destination/'hd-renderer';renderer_root.mkdir(exist_ok=True)
         renderer=mip_runtime_patch.prepare(FRAMEWORK,renderer_root/'ge_gpu.c')
-        extra_make=['-f','../../tools/renderer-enhancements.mk']
+        extra_make+=['-f','../../tools/renderer-enhancements.mk']
         import media_runtime_patch
         media_root=destination/'media-runtime';media_root.mkdir(exist_ok=True)
         media=media_runtime_patch.prepare(FRAMEWORK,media_root/'mpeg.c')
@@ -238,15 +245,19 @@ def build(stage, jobs, profile="diagnostic", *, force=False):
         if dll.is_file():
             shutil.copy2(dll, destination / dll.name)
         extension = {name: hashlib.sha256((ROOT/'tools'/name).read_bytes()).hexdigest()
-                     for name in ('in-game-settings.c', 'title_settings_menu.h', 'in-game-controls.h', 'controller-settings-contract.h', 'overlay-settings.mk', 'gameplay_fps.c', 'gameplay-fps.mk', 'frame_rate_codegen.py', 'companion_name_codegen.py', 'camera_codegen.py', 'camera_runtime.c', 'camera_input.c', 'camera_motion.h', 'password_codegen.py', 'password_runtime.c', 'password_alias.h',
+                     for name in ('in-game-settings.c', 'in-game-menu.h', 'host_audio.c', 'host_audio.h', 'title_settings_menu.h', 'in-game-controls.h', 'controller-settings-contract.h', 'overlay-settings.mk', 'gameplay_fps.c', 'gameplay-fps.mk', 'frame_rate_codegen.py', 'companion_name_codegen.py', 'camera_codegen.py', 'camera_runtime.c', 'camera_input.c', 'camera_motion.h', 'password_codegen.py', 'password_runtime.c', 'password_alias.h',
                                   'coop-runtime.mk','coop_hle.c','coop_service_wait.h','coop_transport.c','coop_transport.h','online_runtime.c','online_runtime.h','coop_diagnostics.c',
                                   'movie_subtitles.c','movie_caption_format.h','media-runtime.mk','audio_diagnostics.h',
-                                  'scheduler_runtime_patch.py','runtime-performance.mk','texture_lookup.h')}
+                                  'scheduler_runtime_patch.py','runtime-performance.mk','texture_lookup.h',
+                                  'controller_notice.c','controller_notice_state.h','controller_notice_ui.c','controller_notice_ui.h','controller_notice_patch.py','controller-notice.mk',
+                                  'ui_software_fast.h','ui_software_patch.py','ui-software.mk',
+                                  'live_settings.h','live_present.h','live_upscale.h','live_textures.h','live_targets.h','live_settings_patch.py','live-settings.mk',
+                                  'keyboard-settings-menu.h','input_runtime.h','input_runtime.c','live_menu.h')}
         (destination/'host-ui-build.json').write_text(json.dumps({
             'framework_commit': CONFIG['runtime']['commit'], 'host_extension_sha256': extension,
             'executable_sha256': hashlib.sha256(data).hexdigest(),
             'scope': 'title-owned-overlay-renderer-and-optional-timing' if renderer else 'title-owned-overlay-and-optional-timing',
-            'renderer':renderer, 'media_runtime':media, 'performance_runtime':performance, 'guest_code_modified': 'conditional-60fps-timing-bounded-party-name-copy-optional-analog-camera-and-password-aliases', 'guest_image_modified': False,
+            'renderer':renderer, 'media_runtime':media, 'performance_runtime':performance, 'controller_notice':controller_notice, 'menu_renderer':menu_renderer, 'live_settings':live_runtime, 'guest_code_modified': 'conditional-60fps-timing-bounded-party-name-copy-optional-analog-camera-and-password-aliases', 'guest_image_modified': False,
             'flat_image_sha256':hashlib.sha256(flat.read_bytes()).hexdigest()}, indent=2)+'\n')
         if flat_before and hashlib.sha256(flat.read_bytes()).hexdigest()!=flat_before:
             raise RuntimeError('Unexpected guest image change during host-only build')

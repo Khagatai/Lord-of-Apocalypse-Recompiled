@@ -82,11 +82,14 @@ def inventory(work, launcher=None):
     original=dict(size=title.CONFIG['disc']['iso_size'],sha256=title.CONFIG['disc']['iso_sha256'])
     native_tools = set('title.py import_trace_codegen.py frame_rate_codegen.py companion_name_codegen.py camera_codegen.py camera_runtime.c camera_input.c camera_motion.h password_codegen.py password_runtime.c password_alias.h mip_runtime_patch.py media_runtime_patch.py scheduler_runtime_patch.py texture_lookup.h '
                        'iso_local_setup.py survey-disc.py build-prx-helper.py prx-decrypt.cpp'.split())
-    native_tools.update('in-game-settings.c title_settings_menu.h in-game-controls.h controller-settings-contract.h gameplay_fps.c coop_hle.c coop_service_wait.h '
+    native_tools.update('in-game-settings.c in-game-menu.h host_audio.c host_audio.h ui_software_fast.h ui_software_patch.py title_settings_menu.h in-game-controls.h controller-settings-contract.h gameplay_fps.c coop_hle.c coop_service_wait.h '
                         'coop_transport.c coop_transport.h online_runtime.c online_runtime.h coop_diagnostics.c movie_subtitles.c '
-                        'movie_caption_format.h audio_diagnostics.h'.split())
+                        'movie_caption_format.h audio_diagnostics.h controller_notice.c controller_notice_state.h '
+                        'controller_notice_ui.c controller_notice_ui.h controller_notice_patch.py '
+                        'live_settings.h live_present.h live_upscale.h live_textures.h live_targets.h live_settings_patch.py live_menu.h '
+                        'keyboard-settings-menu.h input_runtime.h input_runtime.c'.split())
     native_configs = {'config/lordofapocalypse.toml','config/lordofapocalypse.json','config/startup-registers.json',
-                      'config/local-build-inputs.json','config/local-build-player-framework.json'}
+                      'config/local-build-inputs.json','config/local-build-player-framework.json','config/keyboard-keycodes.json'}
     native_prefixes = ('external/nakagawa-recomp/', 'private/toolchain/prerequisites/msys64/ucrt64/',
                        'private/tools/pspdecrypt/', 'private/tools/python314/')
     def identity(paths):
@@ -121,7 +124,7 @@ def inventory(work, launcher=None):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True)
-    p.add_argument('--version',default='0.9.0-beta.6',help='Version without the leading v used in GitHub tags')
+    p.add_argument('--version',default='1.1.0',help='Version without the leading v used in GitHub tags')
     p.add_argument('--launcher',type=Path,help='Use a launcher built separately for this version')
     p.add_argument('--report',type=Path,help='Write the build report here instead of the default staging path');a=p.parse_args()
     version_key(a.version)

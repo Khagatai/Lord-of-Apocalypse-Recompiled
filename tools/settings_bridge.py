@@ -4,6 +4,7 @@ from pathlib import Path
 import os
 import time
 import graphics_settings as settings
+import audio_settings
 
 
 def atomic_json(path, value):
@@ -26,12 +27,16 @@ class Bridge:
         self.sequence = 0
         self.restart_sequence = None
         self.restart_variant = None
+        self.audio_sequence = 0
+        self.audio_preferences = self.preferences.parent/'audio.json'
 
     def environment(self, graphics):
         return {'LOA_SETTINGS_DIR': str(self.folder),
-                'LOA_SETTINGS_CODES': ' '.join(map(str, settings.menu_codes(graphics)))}
+                'LOA_SETTINGS_CODES': ' '.join(map(str, settings.menu_codes(graphics))),
+                'LOA_MASTER_VOLUME': str(audio_settings.load(self.audio_preferences))}
 
     def poll(self):
+        self.poll_audio()
         path = self.folder/'settings-request.json'
         if not path.exists():
             return
@@ -57,6 +62,21 @@ class Bridge:
             self.restart_sequence = self.restart_variant = None
             atomic_json(self.folder/'settings-ack.json', {'sequence': self.sequence, 'ok': False})
             (self.folder/'settings-error.txt').write_text(str(error)+'\n')
+
+    def poll_audio(self):
+        path=self.folder/'audio-request.json'
+        if not path.exists():return
+        try:
+            value=json.loads(path.read_text());seq=value['sequence']
+            if type(seq) is not int or not 1<=seq<=1000000:raise ValueError('Invalid audio sequence')
+            if seq<=self.audio_sequence:return
+            self.audio_sequence=seq
+            if set(value)!={'sequence','volume'}:raise ValueError('Invalid audio request')
+            audio_settings.save(value['volume'],self.audio_preferences)
+            atomic_json(self.folder/'audio-ack.json',dict(sequence=seq,ok=True))
+        except (OSError,ValueError,KeyError,TypeError) as error:
+            atomic_json(self.folder/'audio-ack.json',dict(sequence=self.audio_sequence,ok=False))
+            (self.folder/'audio-error.txt').write_text(str(error)+'\n')
 
     def restart_after_exit(self, returncode):
         """A saved preference alone never restarts a run: require runtime confirmation."""

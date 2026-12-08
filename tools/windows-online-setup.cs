@@ -143,7 +143,7 @@ public static class SetupEngine {
         string[] allowed={"tools/","config/","licenses/","external/nakagawa-recomp/","private/tools/python314/","private/tools/pspdecrypt/",
             "private/toolchain/prerequisites/msys64/ucrt64/","private/distribution/recipes/","private/steam-test/","private/online-deps/"};
         bool managed=name=="PACKAGE-MANIFEST.json"||name=="private/distribution/release.json"||name=="LordOfApocalypse.exe"||
-            name=="README.md"||name=="READ-ME-FIRST.txt"||name=="LICENSE"||name=="CREDITS.md";
+            name=="README.md"||name=="READ-ME-FIRST.txt"||name=="LICENSE"||name=="CREDITS.md"||name=="recomplauncher.json";
         foreach(var prefix in allowed)if((name??"").StartsWith(prefix,StringComparison.Ordinal))managed=true;
         string path=root;
         foreach(string part in parts){

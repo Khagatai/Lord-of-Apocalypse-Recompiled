@@ -39,7 +39,7 @@ WIP_FOLDER = ROOT / 'private/translation/text-pass-16-image'
 # This ordered contract also drives the native menu's combo-box selections.
 OPTIONS = {
     'variant': ('english-text-test', 'japanese'),
-    'render_scale': (1, 2, 3, 4),
+    'render_scale': (1, 2, 3, 4, 5, 6, 7, 8),
     'fullscreen': (False, True),
     'window_size': ((960, 544), (1280, 720), (1600, 900), (1920, 1080), (2560, 1440), (3840, 2160)),
     'scaling': ('sharp', 'integer', 'bilinear'),

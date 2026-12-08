@@ -69,21 +69,29 @@ def profile(codes=None):
         for j,slot in enumerate(('primary','secondary')):rows[key][slot]=SOURCES[codes[2*i+j]]
     # Keep direction bindings for the game's target / weak-point selection.
     # The title runtime suppresses stick-driven D-pad steps only in free camera.
-    return value
+    import keyboard_settings
+    return keyboard_settings.merge(value)
 
 def save(codes,path=SETTINGS,profile_path=PROFILE,expected=None):
     codes=validate(codes)
     with graphics_settings.preference_lock(path):
         if expected is not None and expected!=fingerprint(path):raise ValueError('Controller settings changed elsewhere. Reload before saving.')
         path.parent.mkdir(parents=True,exist_ok=True);profile_path.parent.mkdir(parents=True,exist_ok=True)
-        atomic_json(profile_path,profile(codes));atomic_json(path,dict(schema=1,codes=codes))
+        with graphics_settings.preference_lock(profile_path):
+            value=profile(codes)
+            if profile_path.exists():
+                previous=json.loads(profile_path.read_text())
+                if previous.get('schema_version')!=6:raise ValueError('Unsupported active input profile')
+                if 'keyboard_bindings' in previous:value['keyboard_bindings']=previous['keyboard_bindings']
+            atomic_json(profile_path,value);atomic_json(path,dict(schema=1,codes=codes))
     return codes
 
 def prepare():
     with graphics_settings.preference_lock(SETTINGS):
-        PROFILE.parent.mkdir(parents=True,exist_ok=True);codes=load()
-        value=profile(codes)
-        if not PROFILE.exists() or json.loads(PROFILE.read_text())!=value:atomic_json(PROFILE,value)
+        with graphics_settings.preference_lock(PROFILE):
+            PROFILE.parent.mkdir(parents=True,exist_ok=True);codes=load()
+            value=profile(codes)
+            if not PROFILE.exists() or json.loads(PROFILE.read_text())!=value:atomic_json(PROFILE,value)
     return codes
 
 def edit():
@@ -134,8 +142,9 @@ class Bridge:
         self.folder=Path(folder);self.sequence=0;self.preferences=preferences;self.profile_path=profile_path
     def environment(self):
         with graphics_settings.preference_lock(self.preferences):
-            codes=load(self.preferences);value=profile(codes);self.profile_path.parent.mkdir(parents=True,exist_ok=True)
-            if not self.profile_path.exists() or json.loads(self.profile_path.read_text())!=value:atomic_json(self.profile_path,value)
+            with graphics_settings.preference_lock(self.profile_path):
+                codes=load(self.preferences);value=profile(codes);self.profile_path.parent.mkdir(parents=True,exist_ok=True)
+                if not self.profile_path.exists() or json.loads(self.profile_path.read_text())!=value:atomic_json(self.profile_path,value)
         return dict(NK_INPUT_PROFILE=str(self.profile_path),LOA_CONTROLLER_CODES=' '.join(map(str,codes)),LOA_CAMERA_MODE='smooth' if codes[BINDING_COUNT] else 'original',LOA_CAMERA_SPEED=str(codes[BINDING_COUNT+1]))
     def poll(self):
         path=self.folder/'controller-request.json'

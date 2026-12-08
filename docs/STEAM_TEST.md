@@ -1,10 +1,12 @@
 # Optional Spacewar Steam test
 
-This is an explicitly selected **development test using App ID 480**. It is not a
+This is a **development test using App ID 480**, now selected for normal player
+launches and the sole provider in F1 > Networking. It is not a
 production Steam release or a proven shared mission. Spacewar is Valve's sample
 application identity; Steam provides lobbies and networking, not a dedicated
 Spacewar server process. No game image, generated guest code, artwork or saves
-are uploaded. The default independent room-service backend remains available.
+are uploaded. Room-service selection and five-digit code entry are removed from
+the player menu. Explicit developer diagnostics are retained independently.
 
 ## What is installed
 
@@ -36,8 +38,9 @@ with networking enabled, but synchronized 60-FPS co-op is not yet validated.
 Change FPS and restart before creating a lobby if needed.
 
 1. Open **LordOfApocalypse.exe**, then **F1 → Networking**.
-2. Select **Steam (Spacewar test)**. Provider selection is saved in
-   `private/settings/online-service.json`; there is no new command launcher.
+2. Steam is selected automatically; there is no provider-selection step or
+   new command launcher. Start Steam first, and use **Retry Steam connection**
+   if the helper reports that Steam is unavailable.
 3. Host chooses **Host Steam lobby**. A successful callback is required before
    the menu reports an open lobby.
 4. Friend chooses **Refresh friends' lobbies**, then **Join [host name]**.

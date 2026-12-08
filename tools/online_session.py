@@ -26,7 +26,10 @@ class Session:
             backend=self.backend or 'rooms'
             if service is None:
                 import online_config
-                config=online_config.load();service=config['url'];backend=self.backend or config['backend']
+                config=online_config.load();service=config['url'];backend=self.backend or 'steam'
+                # Normal player launches now use Steam exclusively. Keep explicit
+                # --service/--backend developer diagnostics separate from the menu.
+                if self.backend is None:service=''
             from online_agent import service_url
             if service:service_url(service)
             identity=self.folder/'online-identity.json';identity.write_text(json.dumps({k:self.identity[k] for k in ('mac','nickname')}))

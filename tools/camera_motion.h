@@ -3,6 +3,12 @@
 #define LOA_CAMERA_MOTION_H
 #include <math.h>
 typedef struct { float yaw,velocity; } LoaCameraMotion;
+typedef struct {float x,y;} LoaMouseMotion;
+static void loa_camera_mouse_filter(LoaMouseMotion *state,float x,float y,float seconds,float *dx,float *dy) {
+    state->x+=x;state->y+=y;
+    float amount=-expm1f(-seconds/.025f);
+    *dx=state->x*amount;*dy=state->y*amount;state->x-=*dx;state->y-=*dy;
+}
 static float loa_camera_axis(int raw){
     float value=raw<0?raw/32768.0f:raw/32767.0f;
     const float deadzone=0.24f;

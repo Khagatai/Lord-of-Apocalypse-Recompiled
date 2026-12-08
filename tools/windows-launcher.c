@@ -190,7 +190,7 @@ static void paint_background(HDC dc){
     int x=content_x(),w=content_width();
     RECT eyebrow={x,vertical(35),x+w,vertical(59)};label(dc,small_font,MUTED,eyebrow,L"G A M E   L A U N C H E R",DT_SINGLELINE|DT_VCENTER);
     RECT badge={x+w-px(91),vertical(33),x+w,vertical(58)};box(dc,badge,PANEL,EDGE,8);
-    label(dc,small_font,GOLD,badge,L"WIP BUILD",DT_CENTER|DT_VCENTER|DT_SINGLELINE);
+    label(dc,small_font,GOLD,badge,L"V1.1.0",DT_CENTER|DT_VCENTER|DT_SINGLELINE);
     if(settings_page){settings_paint(dc,x,w);return;}
     RECT title={x,vertical(94),x+w,vertical(141)};
     label(dc,title_font,INK,title,launch_error?L"Launch needs attention":child?L"Preparing your game":L"Ready to play",DT_SINGLELINE|DT_VCENTER);

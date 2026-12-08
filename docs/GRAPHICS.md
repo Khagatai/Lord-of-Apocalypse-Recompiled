@@ -1,5 +1,62 @@
 # Windows graphics settings
 
+## When settings take effect
+
+Current behaviour (2026-12-08) supersedes the older implementation notes below.
+F1 saves each choice before applying a live update. A GPU/window failure is
+reported and leaves the saved choice pending for restart; it is never reported
+as applied. Live changes retain focus on the edited selector. Launcher settings
+are edited before play and are used on the next launch; use F1 during play.
+
+F1 now draws its GPU overlay over the running game. It claims gameplay input
+without entering the scheduler pause loop; game time, audio and networking keep
+running. Live settings still apply on the guest/GUI thread before UI command
+recording. Resource rebuilds can briefly stall while GPU work is drained.
+
+| Option | F1 application | Reason or limit |
+| --- | --- | --- |
+| Language / version | Restart | Executable text tables, streamed archives and mounted ISO must belong to the same language. |
+| Internal resolution | Live | 1x through 8x. 8x shows 3840 x 2176 pixels, preserving the PSP aspect ratio when fitted to a 4K display. Colour/depth are committed before GPU resources are rebuilt. |
+| Display mode | Live | Switches windowed / borderless fullscreen. |
+| Window resolution | Live | Resizes the window; in fullscreen it is saved and applied when returning to windowed mode. |
+| Image scaling | Live | Changes the presentation filter. |
+| VSync | Live | Waits for presentation users and recreates the swapchain; the GPU may fall back to a supported present mode. |
+| Performance HUD | Live | Toggles the host HUD. |
+| FSR 1 | Live | Creates its pass on demand and retains it while disabled for in-flight resource safety. |
+| Texture filtering | Live | Optional device capability is reserved at startup; unsupported GPU levels are explicitly refused. |
+| Reduce texture shimmer / mipmaps | Live | Finishes pending GE work, rebuilds texture storage and enables/disables the mip builder. |
+| Reduce colour banding / full colour | Live | Rebuilds the host colour twin and render passes while retaining the guest session. |
+| Supersampling | Live | Rebuilds colour/depth storage and checks device limits and memory budgeting. |
+| 3D texture smoothing / xBRZ | Live | Rebuilds affected cached copies; stale worker results cannot attach to new generations. |
+| Local HD pack | Live if loaded | A pack verified and opened at launch can be toggled off/on. First enable still needs preparation, verification and restart; no runtime integrity bypass. |
+| Gameplay frame rate | Live | The measured update boundary restores the original timing floor before selecting 30/60. Movies retain their context protection. Every co-op player should choose the same rate before readying; mid-session co-op transitions still need remote testing. |
+| Graphics preset | Live | Applies graphics choices through the same live paths. Device/resource failures are reported. |
+| Master volume / mute | Live | Includes gameplay and movie host output. |
+| Controller bindings / reset | Live | Select a primary/secondary input, then press the controller input. Escape cancels. Applies after supervisor save acknowledgement. |
+| Keyboard / mouse bindings | Live | Separate Mouse/Keyboard page, including analog movement keys and all five mouse buttons. Press-to-bind, Escape cancel and Clear are supported. Reassigning an input clears its old action. |
+| Mouse camera / sensitivity / invert Y | Live | Mouse movement drives the smooth camera orbit, independently of controller mode; while locked on it selects targets/weak points. Input is released/reset for F1 and focus loss, and disabled in scripted/headless input routes. |
+| Camera mode / rotation speed | Live | Applies after supervisor save acknowledgement. |
+| Steam host / join / leave | Live | Existing networking actions; this change does not alter co-op protocol or timing. |
+| Setup compiler threads / memory cap / HD build profile | Next setup | Controls build processes, not an active game; no rebuild is triggered just by saving these choices. |
+| ISO path / existing game directory | Next launch | Selects existing inputs/installation without moving data or switching files under an active run. |
+
+GPU texture-setting changes drain relevant GE submissions, release affected
+descriptors and images, and preserve source textures and game assets. GPU
+descriptor capacity and available anisotropy support are reserved even when
+starting with Original settings; no quality effect is enabled until selected.
+Original 2D UI and dialogue-portrait policy remains in force.
+
+Render-target changes additionally preserve active colour/depth in guest VRAM,
+wait for GPU users, rebuild the renderer and seed its next targets from that
+state. A failed new configuration attempts to restore the previous renderer;
+failure of that recovery is fatal and logged explicitly. The already verified
+HD pack reader/index is retained, so these changes neither rebuild nor rescan
+the full texture pack. A resource change can briefly stall, and very demanding
+resolution/supersampling combinations can be refused by the GPU.
+
+Validation and its limits are recorded locally in `private/live-settings-review/`.
+No HD textures need rebuilding for this runtime update.
+
 Source-launch repair: an observed launch stopped before opening the runtime
 because the HD validator detected changing file identities. A read-only check
 subsequently verified all 28,189 PNG hashes with stable metadata; the exact

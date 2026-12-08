@@ -6,6 +6,80 @@ The launcher Controls page shows PlayStation and Xbox button names and opens
 a binding editor. F1 or Escape opens the in-game host menu; settings save
 automatically. See [graphics](GRAPHICS.md) for display options.
 
+Opening F1 keeps the game, audio and networking running. The menu captures
+gameplay input until closed, so your character remains vulnerable in a mission.
+Closing the menu suppresses held inputs until they are released. F1 does not
+enter the scheduler pause loop or suspend the other players.
+
+The F1 menu has a separate left navigation card and a right settings card.
+The navigation contains Overview, Graphics, Display, Audio, Controller,
+Mouse/Keyboard, Networking, Language and Help. Category spacing leaves room for
+the focus outline. Each selector centres its value and contains
+plain left/right arrows inside the same outline, without separate arrow borders.
+Left/Right on the selected value also adjusts it. Clicking the value
+itself does not cycle through choices. One dot below each selector represents
+each available option; the gold dot marks the current value from left to right.
+Focus stays on the value while it is saved and when an arrow reaches its limit.
+The menu scales with screen resolution and OS display scaling for readable text
+on larger displays. Long pages scroll with the mouse wheel
+or when keyboard/controller focus moves down the page. Help lists the current
+keyboard and controller bindings and keeps the local bug-report tools.
+
+Fullscreen, window size, image scaling, VSync, HUD, FSR 1, texture filtering,
+mipmaps, xBRZ smoothing, controller bindings, camera preferences and host master
+volume apply without restarting on the Vulkan renderer. A verified pack loaded
+at launch can be disabled and re-enabled live. A window size chosen in fullscreen
+is used when leaving fullscreen. GPU changes can briefly stall while pending work
+finishes and affected texture copies are rebuilt; HD inference is not repeated.
+Internal resolution (up to 8x / 4K), full colour, supersampling and gameplay FPS
+now also change live. GPU resource changes can briefly stall; a rejected
+configuration attempts to restore the previous renderer. Choose the same
+gameplay rate on every co-op PC before readying. Remote co-op transitions still
+need testing. Language and first loading/preparation of an HD pack retain
+restart labels with reasons.
+See [the complete setting audit](GRAPHICS.md#when-settings-take-effect).
+Pending changes remain
+saved until the player explicitly confirms a restart; save progress first.
+Restart and quit are unavailable during an active save.
+
+Audio > Master volume controls the game's host output, including movie sound,
+in addition to the game's own music/effect/voice balances. It is saved in
+`private/settings/audio.json`; changing it does not alter Japanese audio assets.
+Networking now shows Steam only. Existing room-service preferences are ignored
+by normal player launches; explicit developer network diagnostics remain separate.
+
+## Press-to-bind and mouse controls
+
+Open **F1 > Controller** for gamepad bindings or **F1 > Mouse/Keyboard** for
+keyboard keys, mouse buttons and smooth mouse camera settings. Each action has
+two boxes side by side. Empty boxes show Primary or Secondary; populated boxes
+show the assigned input. Select either box and press the desired input. Escape
+cancels the prompt; the row's Clear button unbinds both slots in one saved change.
+An input assigned to a different action moves
+to the new action. F1/Escape and other reserved host keys cannot be rebound.
+Mouse left, middle, right and side buttons X1/X2 are supported.
+
+Each action includes a short description underneath it in both binding pages.
+Empty slot placeholders are darker than assigned inputs. Descriptions refer to
+the PSP action: Cross guards/evades, Circle uses magic/context actions, Square
+attacks and Triangle uses Battle Arts. Interact/menu actions depend on context;
+Start opens the game's own pause menu, while F1 remains the running host menu.
+The action wording was checked against the [PSP control reference](https://gamefaqs.gamespot.com/psp/643394-lord-of-apocalypse/faqs/64252).
+
+Keyboard defaults retain the existing X/Z/A/S, Q/W, arrows, Enter/Shift and
+I/J/K/L movement keys. They can be reassigned, including to WASD. Mouse camera
+is enabled by default in an active player camera, with separate sensitivity
+and invert-Y options. It uses the smooth orbit directly, without converting
+mouse movement into the PSP movement stick. Lock-on retains the original pose
+and mouse movement selects targets/weak points instead. F1 and loss of window
+focus release/reset mouse capture. Scripted/headless routes ignore mouse motion.
+
+Keyboard/mouse preferences are stored in `private/settings/keyboard.json`;
+controller preferences remain in `private/settings/controller.json`. Both are
+merged into the generated `controller-profile.json`, so editing one device does
+not reset the other. The supervisor saves and acknowledges before the native
+runtime reloads bindings. These changes do not modify game saves or Japanese audio.
+
 ## Connect a DualSense
 
 For USB, connect the controller with a USB cable that supports data. For
@@ -14,8 +88,14 @@ PS until the light bar flashes. In Windows Bluetooth settings, add the
 controller. See [Sony's connection guide](https://www.playstation.com/en-us/support/hardware/pair-dualsense-controller-bluetooth/).
 
 Connect or pair before starting your first test. SDL also handles connection
-and removal while the game runs. Controller removal can open the pause menu;
-resume after reconnecting. The runtime selects the first available gamepad,
+and removal while the game runs. Disconnecting the active controller shows a
+bottom-right notification for six seconds and keeps gameplay running, including
+online sessions. Existing keyboard bindings remain active; the mouse can operate
+the F1 menu and any configured mouse-button bindings. Smooth mouse camera is
+configured separately in F1 > Mouse/Keyboard.
+Reconnecting restores controller input automatically and shows a three-second
+notification. F1, Escape and Guide still request the menu; disconnecting while
+that menu is already open does not dismiss it. The runtime selects the first available gamepad,
 so disconnect other gamepads when checking which controller is active.
 
 Direct SDL input does not require a controller remapper. If Steam Input or a
