@@ -43,6 +43,26 @@ class OrbDescriptionLayoutTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             fit_orb_descriptions(Bundle(1, tuple(range(683)), b'', tuple(blocks)).build(), table)
 
+    def test_long_battle_art_wraps_including_single_line_with_colour(self):
+        table = GlyphTable(tuple(range(128)))
+        name = Message((65535, 0, 0, 0), (table.encode('Name') + (65535,),)).build()
+        text = 'A Battle Art that cuts foes repeatedly with dance-like movements.'
+        body = Message((65535, 0, 0, 0), ((0xfffa, 255, 128, 0) + table.encode(text) + (65535,),)).build()
+        blocks = [name] * 683
+        blocks[31] = body
+        blocks[419] = body
+        raw = Bundle(1, tuple(range(683)), b'', tuple(blocks)).build()
+        fixed = fit_orb_descriptions(raw, table)
+        out = Bundle.parse(fixed)
+        lines, commands = message_template(Message.parse(out.blocks[31]), table)
+        self.assertEqual(' '.join(lines), '<cmd:0>' + text)
+        self.assertEqual(list(commands), [(0xfffa, 255, 128, 0)])
+        self.assertTrue(1 < len(lines) <= 6)
+        self.assertLessEqual(max(map(width, lines)), 144)
+        self.assertEqual(out.blocks[419], out.blocks[31])
+        self.assertEqual(out.blocks[:31], tuple(blocks[:31]))
+        self.assertEqual(fit_orb_descriptions(fixed, table), fixed)
+
 
 if __name__ == '__main__':
     unittest.main()

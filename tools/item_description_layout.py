@@ -17,29 +17,31 @@ def width(text):
     if '<cmd:' in TAG.sub('',text):raise ValueError('Malformed command marker')
     return sum(6 if 32<=ord(c)<127 else 12 for c in TAG.sub('',text))
 
-def wrap(lines):
+def wrap(lines, *, max_width=WIDTH, measure=width, normalize_controls=True):
     """Reflow whole words, retaining all visible text and the command stream."""
     text=' '.join(lines)
     # Invisible colour commands must not create extra visual word spaces.
     # Keep one existing separator between visible words and every command byte.
-    text=re.sub(r'(<cmd:\d+>)\s+(?=<cmd:)',r'\1',text)
-    text=re.sub(r'(?<=\s)((?:<cmd:\d+>)+)\s+',r'\1',text)
-    text=re.sub(r'^((?:<cmd:\d+>)+)\s+',r'\1',text)
+    if normalize_controls:
+        text=re.sub(r'(<cmd:\d+>)\s+(?=<cmd:)',r'\1',text)
+        text=re.sub(r'(?<=\s)((?:<cmd:\d+>)+)\s+',r'\1',text)
+        text=re.sub(r'^((?:<cmd:\d+>)+)\s+',r'\1',text)
     words=text.split();output=[];line=''
     for word in words:
-        if width(word)>WIDTH:raise ValueError('Unbreakable item word exceeds panel width: '+ascii(word))
+        if measure(word)>max_width:raise ValueError('Unbreakable item word exceeds panel width: '+ascii(word))
         candidate=(line+' '+word).lstrip()
-        if width(candidate)>WIDTH:
+        if measure(candidate)>max_width:
             output.append(line);line=word
         else:line=candidate
     if line:output.append(line)
     return output or ['']
 
-def replace(message,lines,table,*,preserve_words=True):
+def replace(message,lines,table,*,preserve_words=True,max_rows=LINES,max_width=WIDTH,allow_icons=False):
     original,commands=message_template(message,table)
     if message.header!=(0xffff,len(message.lines)-1,0,0):raise ValueError('Unmeasured item message header')
-    if any(c[0] not in (0xfffa,0xfff9) for c in commands):raise ValueError('Item panel has an unmeasured command width')
-    if not 1<=len(lines)<=LINES or any('\n' in s or '\r' in s or width(s)>WIDTH for s in lines):raise ValueError('Item text exceeds measured panel')
+    allowed = (0xfffa,0xfff9,0xfff4) if allow_icons else (0xfffa,0xfff9)
+    if any(c[0] not in allowed for c in commands):raise ValueError('Item panel has an unmeasured command width')
+    if not 1<=len(lines)<=max_rows or any('\n' in s or '\r' in s or width(s)>max_width for s in lines):raise ValueError('Item text exceeds measured panel')
     if [m.group(0) for s in lines for m in TAG.finditer(s)]!=[f'<cmd:{i}>' for i in range(len(commands))]:raise ValueError('Item command order changed')
     before=' '.join(TAG.sub('',s) for s in original);after=' '.join(TAG.sub('',s) for s in lines)
     if re.findall('[\u2605\u2606]',before)!=re.findall('[\u2605\u2606]',after):raise ValueError('Item upgrade rating changed')

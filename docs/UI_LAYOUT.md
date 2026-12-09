@@ -139,3 +139,23 @@ Review source/composite frames and run `tools/validate-movie-captions.py` before
 admission. Replacing the active bundle/image does not create new full backups.
 Before a future tester release, regenerate the WIP distribution delta and its
 manifest from the new image; the older distribution ZIP remains unchanged.
+
+### Quest descriptions
+
+Page 3 of the Quest Counter draws the briefing from x=231 on the 480-pixel PSP
+frame. Its right frame begins near x=455. English generation allows 216 pixels
+per line and up to nine rows. The in-mission Camp Menu draws the same briefing
+from x=109 in a wider panel.
+
+The active mission copies 200 16-bit words starting at the first glyph.
+On Dreadful Emperor, the old text reached the adjacent enemy-name field. The
+game displayed “Phantom” where the briefing should have continued. Count
+glyphs, colour commands and their operands, row lengths, line breaks and the
+final terminator. The build includes the first row length in its budget to
+leave a word of margin.
+
+Resource `00040d9e` holds 201 briefing slots, indices 804–1004. Four archive
+groups contain this table. Keep quest titles, objectives, rewards, enemy lists
+and client names in their own fields. The build checks the original wording
+before applying a compact briefing from `config/quest-description-wording.json`.
+Descriptions that fit after word wrapping retain their wording.

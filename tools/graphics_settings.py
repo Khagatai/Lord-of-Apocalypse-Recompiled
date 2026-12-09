@@ -53,11 +53,13 @@ OPTIONS = {
     'texture_scale': (1, 2, 3, 4, 5, 6),
     'hd_ui': (False, True),
     'gameplay_fps': (30, 60),
+    'mip_filter': ('game', 'smooth'),
+    'texture_source': ('generated', 'custom'),
 }
 ORIGINAL = {key: values[0] for key, values in OPTIONS.items()}
 ORIGINAL['vsync'] = True
 QUALITY = dict(render_scale=4, upscale='fsr1', anisotropy=16, mipmaps=True,
-               full_color=True, supersampling=2, texture_scale=4)
+               full_color=True, supersampling=2, texture_scale=4, mip_filter='smooth')
 DEFAULTS = dict(ORIGINAL, **QUALITY)
 
 
@@ -69,7 +71,7 @@ def apply_preset(value, name):
     if name not in ('original', 'balanced'):
         raise ValueError('Unknown graphics preset')
     result = dict(ORIGINAL)
-    preserved = ('variant', 'fullscreen', 'window_size', 'hud', 'gameplay_fps', 'hd_ui') if name == 'balanced' else ('variant',)
+    preserved = ('variant', 'fullscreen', 'window_size', 'hud', 'gameplay_fps', 'hd_ui','texture_source') if name == 'balanced' else ('variant',)
     for key in preserved:
         result[key] = value[key]
     if name == 'balanced':
@@ -105,10 +107,10 @@ def read_preferences(path):
     if isinstance(value, dict) and value.get('schema') == 1:
         if value.get('variant')=='english-v16':value['variant']='english-text-test'
         missing = set(OPTIONS)-set(value)
-        legacy_missing=missing-{'gameplay_fps'}
+        legacy_missing=missing-{'gameplay_fps','mip_filter','texture_source'}
         if missing and legacy_missing in (set(), {'texture_scale', 'hd_ui'}, {'hd_ui'}) and set(value) == {'schema', *(set(OPTIONS)-missing)}:
             for key in missing:
-                value[key] = ORIGINAL[key]
+                value[key] = 'smooth' if key=='mip_filter' and value.get('mipmaps') else ORIGINAL[key]
     return validate(value), setup
 
 
@@ -161,7 +163,7 @@ def from_menu(codes):
 def environment(value, renderer='vulkan'):
     """Explicitly overwrite diagnostic overrides so saved choices are effective."""
     value = validate({'schema': 1, **value})
-    enhanced = any((value['anisotropy'], value['mipmaps'], value['full_color'], value['supersampling'] > 1, value['texture_scale'] > 1))
+    enhanced = any((value['anisotropy'], value['mipmaps'], value['full_color'], value['supersampling'] > 1, value['texture_scale'] > 1, value['mip_filter']=='smooth'))
     ace = ('v1;tier=enhanced;af={};text=off;readout=off;notice=off;wide=off;smooth=off;'
            'sas=off;tess=off;twin={};mips={};ssaa={}').format(
                value['anisotropy'], 'on' if value['full_color'] else 'off',
@@ -177,6 +179,7 @@ def environment(value, renderer='vulkan'):
         'SR_HUD': '1' if value['hud'] and gpu else '0',
         'SR_FPS_CAP': 'native',
         'LOA_GAMEPLAY_FPS': str(value['gameplay_fps']),
+        'LOA_ENGLISH_NAME_LAYOUT': '1' if value['variant'] == 'english-text-test' else '0',
         'SR_ACE': ace if gpu and enhanced else 'off',
         'SR_UI_ROOT': str(ROOT / 'external/nakagawa-recomp'),
         'SR_GAME_TITLE': 'Lord of Apocalypse', 'SR_DISC_ID': 'NPJH50503',
@@ -187,6 +190,8 @@ def environment(value, renderer='vulkan'):
         'LOA_MIP_CAPTURE': '0',
         'LOA_ORIGINAL_UI': '1',
         'LOA_SAMPLER_PACK': '0', 'LOA_ART_CAPTURE': '0', 'LOA_ART_CAPTURE_UI': '0',
+        'LOA_MIP_FILTER': value['mip_filter'],
+        'LOA_CUSTOM_TEXTURE_DIR': str(ROOT/'private/custom-textures'),
     }
 
 
@@ -194,9 +199,8 @@ def variant_arguments(variant):
     if variant == 'japanese':
         return ['--language', 'japanese']
     if variant == 'english-text-test':
-        folder = WIP_FOLDER
-        return ['--language', 'english-v16', '--image', str(folder/'LordOfApocalypse-English-WIP.iso'),
-                '--candidate-report', str(folder/'result.json')]
+        return ['--language', 'english', '--image', str(WIP_FOLDER/'LordOfApocalypse-English-WIP.iso'),
+                '--candidate-report', str(WIP_FOLDER/'result.json')]
     raise ValueError('Unknown game version')
 
 

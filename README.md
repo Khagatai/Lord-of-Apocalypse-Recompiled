@@ -4,7 +4,7 @@ A native port of the japanese game Lord Of Apocalypse which was never brought to
 
 ## Project Status
 
-**v1.1.0 — experimental Windows x64 recompilation.**
+**v1.2.0 — experimental Windows x64 recompilation.**
 Boot, menus and selected gameplay routes have been tested. Players have reported
 completing a co-op mission. Full campaign, wider hardware, audio and multiplayer
 acceptance remain in progress; the version number does not imply complete coverage.
@@ -20,7 +20,9 @@ acceptance remain in progress; the version number does not imply complete covera
 | Online co-op | Steam development integration is available. Remote mission loading and 60 FPS synchronization need more testing. Use matching FPS before readying; try 30 FPS if unstable. |
 | 30 / 60 FPS | Implemented and locally tested. Movies retain original timing. Mid-session remote co-op FPS changes are not accepted as stable. |
 | Audio and movies | Japanese audio retained. Intermittent distortion and reported voice changes still need investigation/testing. |
-| English text | Expanded English WIP is the default. Japanese remains selectable; wording and layout review continue. |
+| English text | English is the default and includes the recomp's translation and cutscene subtitles. Select Japanese in the launcher or F1 menu. |
+| Quest and reference panels | English descriptions use the available panel width. All 507 Monster Encyclopedia, Instruction Book, Arcana Recollections and Conquest entries passed renderer checks. All four menus were also opened in the native Windows game. |
+| Texture options | Choose a custom texture folder or the locally generated HD pack. Mipmap transitions offer original PSP and smooth trilinear modes. |
 | Optional HD textures | Environments and character textures are generated locally. Original geometry, 2D UI artwork and dialogue portraits are preserved. Original textures are the default. |
 | Other platforms | Windows x64 only; no Linux/macOS release is provided. |
 
@@ -71,7 +73,7 @@ private/tools/python314/python.exe tools/build-windows-launcher.py
 
 The importer downloads the matching release's hash-pinned public dependencies
 and generation recipes. For an existing download, append
-`--archive "C:/Downloads/Lord-of-Apocalypse-Recompiled-v1.1.0-Windows-x64.zip"`.
+`--archive "C:/Downloads/Lord-of-Apocalypse-Recompiled-v1.2.0-Windows-x64.zip"`.
 Use a fresh source checkout when importing a different
 release; differing existing dependencies are refused. The original ISO is unchanged.
 
@@ -106,9 +108,9 @@ language changes and first HD preparation still need setup/restart. F1 captures
 input while gameplay continues, so your character can still be attacked.
 
 In-place Setup updates preserve saves, settings, ISO selection and verified HD
-work. v1.1.0 changes native code, so an existing installation needs a native
-rebuild. Unchanged English/caption/HD inputs are reused after verification;
-keep the installation's `private` folder and HD completion records.
+work. Upgrading from v1.1.0 requires rebuilding the native game and preparing
+the updated English image. Keep the installation's `private` folder and HD
+completion records so setup can reuse verified work.
 
 ## Want to help
 

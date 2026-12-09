@@ -5,8 +5,14 @@
 #include <SDL3/SDL.h>
 #include <stdlib.h>
 #include <stdio.h>
+#include <string.h>
 static SDL_AudioDeviceID playback[16];
 static int volume = -1;
+static void report_gain(SDL_AudioDeviceID id,const char *event) {
+    const char *diagnostics=getenv("LOA_AUDIO_DIAGNOSTICS");
+    if(diagnostics&&!strcmp(diagnostics,"1"))
+        fprintf(stderr,"LOA_AUDIO_GAIN: event=%s device=%u master=%d actual=%.3f\n",event,(unsigned)id,loa_host_volume(),(double)SDL_GetAudioDeviceGain(id));
+}
 SDL_AudioDeviceID __real_SDL_OpenAudioDevice(SDL_AudioDeviceID, const SDL_AudioSpec *);
 void __real_SDL_CloseAudioDevice(SDL_AudioDeviceID);
 int loa_host_volume(void) {
@@ -28,6 +34,7 @@ int loa_host_volume_set(int percent) {
         }
     }
     volume = percent;
+    for(unsigned i=0;i<16;i++)if(playback[i])report_gain(playback[i],"change");
     return 1;
 }
 SDL_AudioDeviceID __wrap_SDL_OpenAudioDevice(SDL_AudioDeviceID requested, const SDL_AudioSpec *spec) {
@@ -37,6 +44,7 @@ SDL_AudioDeviceID __wrap_SDL_OpenAudioDevice(SDL_AudioDeviceID requested, const 
             playback[i] = id;
             if (!SDL_SetAudioDeviceGain(id, loa_host_volume() / 100.0f))
                 fprintf(stderr, "LOA_AUDIO: initial volume failed: %s\n", SDL_GetError());
+            report_gain(id,"open");
             break;
         }
     }

@@ -23,7 +23,7 @@ def inventory(work, launcher=None):
         if path.is_symlink() or not path.is_file() or name in items:raise ValueError('Duplicate/missing release input: '+name)
         if any(p in ('.git','__pycache__','.codex','.agents') for p in Path(name).parts) or Path(name).name.upper() in ('AGENTS.MD','CLAUDE.MD','GEMINI.MD'):
             raise ValueError('Development metadata cannot enter the player payload: '+name)
-        if name.startswith(('private/modules/','private/native-release/','private/hd-remaster-pack/','private/memstick/','private/settings/','private/disc/','private/oracle-prefix/')):
+        if name.startswith(('private/modules/','private/native-release/','private/native-english/','private/translation/','private/hd-remaster-pack/','private/memstick/','private/settings/','private/disc/','private/oracle-prefix/')):
             raise ValueError('Game-derived or personal payload path prohibited: '+name)
         items[name]=path
     def generated(name,value):
@@ -80,14 +80,14 @@ def inventory(work, launcher=None):
         path=ROOT/'private/local-build'/source;name='private/distribution/recipes/'+kind+'.json';add(path,name)
         recipes[kind]=dict(path=name,sha256=sha(path))
     original=dict(size=title.CONFIG['disc']['iso_size'],sha256=title.CONFIG['disc']['iso_sha256'])
-    native_tools = set('title.py import_trace_codegen.py frame_rate_codegen.py companion_name_codegen.py camera_codegen.py camera_runtime.c camera_input.c camera_motion.h password_codegen.py password_runtime.c password_alias.h mip_runtime_patch.py media_runtime_patch.py scheduler_runtime_patch.py texture_lookup.h '
+    native_tools = set('title.py import_trace_codegen.py frame_rate_codegen.py companion_name_codegen.py player_name_layout.c camera_codegen.py camera_runtime.c camera_input.c camera_motion.h password_codegen.py password_runtime.c password_alias.h mip_runtime_patch.py media_runtime_patch.py scheduler_runtime_patch.py depth_span_patch.py texture_lookup.h transfer_targets.h '
                        'iso_local_setup.py survey-disc.py build-prx-helper.py prx-decrypt.cpp'.split())
     native_tools.update('in-game-settings.c in-game-menu.h host_audio.c host_audio.h ui_software_fast.h ui_software_patch.py title_settings_menu.h in-game-controls.h controller-settings-contract.h gameplay_fps.c coop_hle.c coop_service_wait.h '
                         'coop_transport.c coop_transport.h online_runtime.c online_runtime.h coop_diagnostics.c movie_subtitles.c '
                         'movie_caption_format.h audio_diagnostics.h controller_notice.c controller_notice_state.h '
                         'controller_notice_ui.c controller_notice_ui.h controller_notice_patch.py '
                         'live_settings.h live_present.h live_upscale.h live_textures.h live_targets.h live_settings_patch.py live_menu.h '
-                        'keyboard-settings-menu.h input_runtime.h input_runtime.c'.split())
+                        'keyboard-settings-menu.h input_runtime.h input_runtime.c texture_transitions.h'.split())
     native_configs = {'config/lordofapocalypse.toml','config/lordofapocalypse.json','config/startup-registers.json',
                       'config/local-build-inputs.json','config/local-build-player-framework.json','config/keyboard-keycodes.json'}
     native_prefixes = ('external/nakagawa-recomp/', 'private/toolchain/prerequisites/msys64/ucrt64/',
@@ -104,10 +104,11 @@ def inventory(work, launcher=None):
         text=content_identity(('textures',), 'build-local-text-images.py render-text-worker.ps1 text_render_worker.py '
                               'render-local-credits.ps1 render-caption-atlas.ps1 texture_text.py inventory-textures.py xet_codec.py'),
         image=content_identity(('messages','textures'), 'build-iso-english.py iso_archive.py message_recipe.py rgf_archive.py '
-                               'title_description_layout.py orb_description_layout.py companion_name_layout.py item_description_layout.py '
+                               'title_description_layout.py orb_description_layout.py equipment_description_layout.py companion_name_layout.py item_description_layout.py '
                                'text_panel_layout.py mes_tokens.py',
                                extra_files=('config/title-name-wording.json', 'config/orb-panel-wording.json',
-                                            'config/text-panel-layout.json', 'config/dialogue-panel-wording.json')),
+                                            'config/text-panel-layout.json', 'config/dialogue-panel-wording.json',
+                                            'config/quest-description-wording.json', 'config/library-wording.json')),
         captions=content_identity(('captions',), 'build-local-movie-captions.py build-movie-helper.py movie-caption-survey.c '
                                   'validate-movie-captions.py render-caption-atlas.ps1 render-text-worker.ps1 text_render_worker.py'),
         HD=identity({recipes['HD']['path'],'config/remaster-upscaler.json','config/hd-compatible-pipelines.json',
@@ -124,7 +125,7 @@ def inventory(work, launcher=None):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True)
-    p.add_argument('--version',default='1.1.0',help='Version without the leading v used in GitHub tags')
+    p.add_argument('--version',default='1.2.0',help='Version without the leading v used in GitHub tags')
     p.add_argument('--launcher',type=Path,help='Use a launcher built separately for this version')
     p.add_argument('--report',type=Path,help='Write the build report here instead of the default staging path');a=p.parse_args()
     version_key(a.version)

@@ -13,7 +13,8 @@
 #include <stdlib.h>
 #include <wchar.h>
 
-#define COUNT 15
+#include "title_settings_menu.h"
+#define COUNT LOA_SETTINGS_COUNT
 #define ID_SAVE 400
 #define ID_PLAY 401
 #define ID_ORIGINAL 402
@@ -26,7 +27,7 @@ static wchar_t root[32768], python[32768];
 static HANDLE game;
 static int dpi = 96;
 static const int defaults[COUNT] = {0,0,0,0,0,1,0,0,0,0,0,0,0,0,0};
-static const int lengths[COUNT] = {2,4,2,6,3,2,2,2,5,2,2,2,6,2,2};
+#define lengths loa_setting_lengths
 static const int checkboxes[COUNT] = {0,0,0,0,0,1,1,1,0,1,1,0,0,1,0};
 static int px(int value) { return MulDiv(value, dpi, 96); }
 
@@ -134,14 +135,12 @@ static LRESULT CALLBACK procedure(HWND window,UINT message,WPARAM w,LPARAM l) {
         if(LOWORD(w)==ID_SAVE) save_choices();
         if(LOWORD(w)==ID_PLAY) launch();
         if(LOWORD(w)==ID_ORIGINAL) {
-            int values[COUNT]; for(int i=0;i<COUNT;i++) values[i]=defaults[i];
-            values[0]=(int)SendMessageW(controls[0],CB_GETCURSEL,0,0);
+            int values[COUNT];get_choices(values);loa_settings_preset(values,0);
             set_choices(values); SetWindowTextW(status,L"Original graphics selected. Save or start the game to apply.");
         }
         if(LOWORD(w)==ID_BALANCED) {
             int values[COUNT]; get_choices(values);
-            values[1]=1; values[4]=0; values[5]=1; values[7]=0; values[8]=2;
-            values[9]=values[10]=values[11]=values[12]=values[13]=0;
+            loa_settings_preset(values,1);
             set_choices(values); SetWindowTextW(status,L"Balanced: 2x internal resolution and 4x anisotropic filtering.");
         }
         if(LOWORD(w)==ID_LOG) {
@@ -150,8 +149,7 @@ static LRESULT CALLBACK procedure(HWND window,UINT message,WPARAM w,LPARAM l) {
         }
         if(LOWORD(w)==ID_QUALITY) {
             int values[COUNT]; get_choices(values);
-            values[1]=3; values[7]=1; values[8]=4;
-            values[9]=values[10]=values[11]=values[13]=1; values[12]=3;
+            loa_settings_preset(values,2);
             set_choices(values); SetWindowTextW(status,L"High Quality selected. Save or start the game to apply.");
         }
         return 0;
@@ -186,7 +184,7 @@ int WINAPI wWinMain(HINSTANCE instance,HINSTANCE previous,LPWSTR arguments,int s
     cls.hCursor=LoadCursorW(NULL,IDC_ARROW); cls.hIcon=LoadIconW(NULL,IDI_APPLICATION);
     cls.hbrBackground=(HBRUSH)(COLOR_WINDOW+1); cls.lpszClassName=L"LordOfApocalypseGraphicsMenu";
     if(!RegisterClassW(&cls)) return 1;
-    RECT rect={0,0,px(760),px(610)};
+    RECT rect={0,0,px(760),px(654)};
     DWORD style=WS_OVERLAPPED|WS_CAPTION|WS_SYSMENU|WS_MINIMIZEBOX;
     AdjustWindowRectExForDpi(&rect,style,FALSE,0,(UINT)dpi);
     main_window=CreateWindowExW(0,cls.lpszClassName,L"Lord of Apocalypse - Graphics & Display",style,
@@ -198,13 +196,13 @@ int WINAPI wWinMain(HINSTANCE instance,HINSTANCE previous,LPWSTR arguments,int s
     SendMessageW(title,WM_SETFONT,(WPARAM)heading,TRUE);
     label(L"Lord of Apocalypse",28,54,500,24);
     label(L"Game version",28,94,140,24);
-    const wchar_t *versions[]={L"English - expanded translation (WIP)",L"Japanese"};
+    const wchar_t *versions[]={L"English",L"Japanese"};
     combo(0,166,88,290,versions);
     widget(L"BUTTON",L"Original",BS_PUSHBUTTON|WS_TABSTOP,ID_ORIGINAL,465,87,85,29);
     widget(L"BUTTON",L"Balanced",BS_PUSHBUTTON|WS_TABSTOP,ID_BALANCED,555,87,85,29);
     widget(L"BUTTON",L"High Quality",BS_PUSHBUTTON|WS_TABSTOP,ID_QUALITY,645,87,85,29);
     label(L"Display",28,135,360,25); label(L"Advanced graphics",440,135,290,25);
-    const wchar_t *scales[]={L"1x - 480 x 272 (PSP)",L"2x - 960 x 544",L"3x - 1440 x 816",L"4x - 1920 x 1088"};
+    const wchar_t *scales[]={L"1x - 480 x 272 (PSP)",L"2x - 960 x 544",L"3x - 1440 x 816",L"4x - 1920 x 1088",L"5x - 2400 x 1360",L"6x - 2880 x 1632",L"7x - 3360 x 1904",L"8x - 3840 x 2176"};
     const wchar_t *modes[]={L"Windowed",L"Borderless fullscreen"};
     const wchar_t *sizes[]={L"960 x 544",L"1280 x 720",L"1600 x 900",L"1920 x 1080",L"2560 x 1440",L"3840 x 2160"};
     const wchar_t *scalings[]={L"Sharp",L"Integer (whole pixels)",L"Smooth (bilinear)"};
@@ -225,13 +223,15 @@ int WINAPI wWinMain(HINSTANCE instance,HINSTANCE previous,LPWSTR arguments,int s
     check(7,L"FSR 1 image upscaling",440,356,290);
     check(6,L"Performance HUD",205,394,205);
     label(L"3D smoothing *",440,400,135,23); combo(12,580,394,150,textures);
-    check(13,L"HD world / models (English WIP)",28,430,300);
-    label(L"Movies retain original timing in both frame-rate modes.\n* Experimental effects; smoothing changes artwork and cannot restore missing detail.",28,462,700,42);
-    label(L"F1 opens in-game settings. Frame-rate changes apply after restarting.",28,506,700,24);
-    status=widget(L"STATIC",L"Choose your settings, then start the game.",0,0,28,576,704,22);
-    widget(L"BUTTON",L"Open logs",BS_PUSHBUTTON|WS_TABSTOP,ID_LOG,28,540,110,30);
-    widget(L"BUTTON",L"Save",BS_PUSHBUTTON|WS_TABSTOP,ID_SAVE,470,540,110,30);
-    play_button=widget(L"BUTTON",L"Start game",BS_DEFPUSHBUTTON|WS_TABSTOP,ID_PLAY,596,540,135,30);
+    check(13,L"Texture replacements (3D only)",28,430,300);
+    const wchar_t *transitions[]={L"Original PSP",L"Smooth (trilinear)"},*sources[]={L"Generated HD",L"Custom folder"};
+    label(L"Mipmap transitions",440,442,135,23);combo(15,580,436,150,transitions);
+    label(L"Texture pack source",28,480,170,23);combo(16,205,474,205,sources);
+    label(L"Custom: private/custom-textures/textures.ini + PNGs. Restart to switch pack.\nMovies retain original timing. F1 settings can apply while playing.",28,518,700,42);
+    status=widget(L"STATIC",L"Choose your settings, then start the game.",0,0,28,620,704,22);
+    widget(L"BUTTON",L"Open logs",BS_PUSHBUTTON|WS_TABSTOP,ID_LOG,28,584,110,30);
+    widget(L"BUTTON",L"Save",BS_PUSHBUTTON|WS_TABSTOP,ID_SAVE,470,584,110,30);
+    play_button=widget(L"BUTTON",L"Start game",BS_DEFPUSHBUTTON|WS_TABSTOP,ID_PLAY,596,584,135,30);
     set_choices(defaults);
     char output[8192]={0};
     if(helper(L"--menu",output)) {

@@ -96,7 +96,9 @@
         "supersampling": "2",
         "texture_scale": "4",
         "hd_ui": "false",
-        "gameplay_fps": "30"
+        "gameplay_fps": "30",
+        "mip_filter": "\"smooth\"",
+        "texture_source": "\"generated\""
       }
     }
   ],
@@ -517,9 +519,9 @@
     },
     {
       "id": "hd_ui",
-      "label": "Local HD textures",
+      "label": "Texture replacements",
       "group": "Graphics",
-      "help": "Build the optional HD pack with Set Up Again first; UI and portraits retain original artwork.",
+      "help": "Use the selected generated HD or custom pack. UI and portraits retain original artwork. Generate the optional HD pack first when using Generated HD.",
       "choices": [
         {
           "label": "Off",
@@ -560,6 +562,28 @@
       "defaults": {
         "gameplay_fps": "30"
       }
+    },
+    {
+      "id": "mip_filter",
+      "label": "Mipmap transitions",
+      "group": "Graphics",
+      "help": "Smooth blends automatic 3D mip levels; UI and fixed levels preserve PSP sampling. Can also change live in F1.",
+      "choices": [
+        {"label": "Original PSP", "set": {"mip_filter": "\"game\""}},
+        {"label": "Smooth (trilinear)", "set": {"mip_filter": "\"smooth\""}}
+      ],
+      "defaults": {"mip_filter": "\"smooth\""}
+    },
+    {
+      "id": "texture_source",
+      "label": "Texture pack source",
+      "group": "Graphics",
+      "help": "Custom reads private/custom-textures/textures.ini and PNGs. Missing matches use original artwork. Enable Texture replacements and restart after changing source.",
+      "choices": [
+        {"label": "Generated HD", "set": {"texture_source": "\"generated\""}},
+        {"label": "Custom folder", "set": {"texture_source": "\"custom\""}}
+      ],
+      "defaults": {"texture_source": "\"generated\""}
     }
   ],
   "saves": [

@@ -27,6 +27,7 @@
 #define ID_LOCATION_ISO 240
 #define ID_LOCATION_GAME 241
 #define ID_EDIT_CONTROLS 242
+#define ID_TEXTURE_OPEN 243
 #define BUILD_SETTINGS_COUNT 3
 #define LAUNCH_SETTINGS_COUNT (LOA_SETTINGS_COUNT+BUILD_SETTINGS_COUNT)
 #define LAUNCH_TAB_COUNT 7
@@ -34,6 +35,7 @@ static HWND main_window,status_label,play_button,safe_box,details,log_button,exp
 static HWND settings_button,settings_back,settings_save,settings_tabs[LAUNCH_TAB_COUNT],settings_rows[LAUNCH_SETTINGS_COUNT],preset_buttons[3];
 static HWND location_buttons[2];
 static HWND controls_edit_button;
+static HWND texture_open_button;
 static wchar_t location_game[32768],location_iso[32768];
 static int settings_page,settings_tab,settings_loaded,child_mode,settings_codes[LAUNCH_SETTINGS_COUNT],settings_saved[LAUNCH_SETTINGS_COUNT];
 static char settings_token[65],settings_output[262144];static size_t settings_output_length;
@@ -190,7 +192,7 @@ static void paint_background(HDC dc){
     int x=content_x(),w=content_width();
     RECT eyebrow={x,vertical(35),x+w,vertical(59)};label(dc,small_font,MUTED,eyebrow,L"G A M E   L A U N C H E R",DT_SINGLELINE|DT_VCENTER);
     RECT badge={x+w-px(91),vertical(33),x+w,vertical(58)};box(dc,badge,PANEL,EDGE,8);
-    label(dc,small_font,GOLD,badge,L"V1.1.0",DT_CENTER|DT_VCENTER|DT_SINGLELINE);
+    label(dc,small_font,GOLD,badge,L"V1.2.0",DT_CENTER|DT_VCENTER|DT_SINGLELINE);
     if(settings_page){settings_paint(dc,x,w);return;}
     RECT title={x,vertical(94),x+w,vertical(141)};
     label(dc,title_font,INK,title,launch_error?L"Launch needs attention":child?L"Preparing your game":L"Ready to play",DT_SINGLELINE|DT_VCENTER);

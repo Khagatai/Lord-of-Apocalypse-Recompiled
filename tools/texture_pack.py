@@ -11,11 +11,14 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 def selected_folder(graphics, renderer, namespace, explicit=None):
-    """Keep the WIP pack out of the Japanese/v1.6 image and software renderer."""
+    """Select the world/model pack for the English Vulkan configuration."""
     if explicit is not None:
         if renderer!='vulkan' or namespace!='english-text-test':
-            raise ValueError('The HD world/model pack requires Vulkan and the WIP English variant')
+            raise ValueError('The HD world/model pack requires Vulkan and English')
         return Path(explicit)
+    if graphics['hd_ui'] and graphics.get('texture_source')=='custom':
+        if renderer!='vulkan':raise ValueError('Custom textures require the Vulkan renderer')
+        return ROOT/'private/custom-textures'
     if graphics['hd_ui'] and renderer=='vulkan' and namespace=='english-text-test':
         return ROOT/'private/hd-remaster-pack'
     return None

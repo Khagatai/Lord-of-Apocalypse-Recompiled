@@ -1,0 +1,490 @@
+{
+  "805": {
+    "source_sha256": "cb11bb48d2928d2fc90a24007b816587483ace603cb634d010f3598eb8f617f3",
+    "text": "Sire, the altar tablet glows in answer to you! I know that <cmd:0>dragon emblem<cmd:1>. Its <cmd:2>one-hit kill<cmd:3> leaves no second chance. At the first sign of danger, get away. Come back alive!"
+  },
+  "806": {
+    "source_sha256": "76a77f83fd00891cfefab59bd754180388348ff72a2b7732be523718149fcb86",
+    "text": "In <cmd:0>Daria Boros<cmd:1>, someone saw <cmd:2>Bahamut<cmd:3>, master of the lava cave, far from its lair. They say its body shone <cmd:4>gold<cmd:5>. Investigate the sighting and slay it."
+  },
+  "807": {
+    "source_sha256": "f2b1b6be40e1f6e4b1c095065c8cf3b97091277e02e19eb4966e8d351225cf08",
+    "text": "The tablet answers you, Sire! You have earned Horodin's trust. Its emblem shows a being of <cmd:0>rock<cmd:1> and <cmd:2>fire<cmd:3> seeking freedom from Chaos. Break the power in <cmd:4>both arms<cmd:5> to defeat it!"
+  },
+  "808": {
+    "source_sha256": "60b8af886902885f41eceeb101d2784258cd4d91291544bc8f257a4192fc6949",
+    "text": "The altar tablet answers the King! That's the <cmd:0>Thunder God<cmd:1>'s emblem. Its <cmd:2>thunder<cmd:3> attacks will leave you numb, Sire. A sorry sight indeed! And what if it strikes <cmd:4>by the water<cmd:5>?"
+  },
+  "809": {
+    "source_sha256": "d679cbd34ead2d2b98e840518d3a032387eebcf1e613614ace91acfefdd1ec26",
+    "text": "There are 2 kinds of huge monsters tearing up the woods by our company, day and night. I can't work for fear they'll come for us next! Defeat them and I'll give you the books we made."
+  },
+  "810": {
+    "source_sha256": "700dd83983953962531b2c58cdb7c1cbe1a0029e86db01e9f9934d3da6f67af5",
+    "text": "Hey, long time no see! Remember the guild aptitude test? We've changed it. Will you give it a try? Hunt a <cmd:0>Troll Hound<cmd:1> and bring me its <cmd:2>Chieftain's Token<cmd:3>. Thanks!"
+  },
+  "812": {
+    "source_sha256": "ccbc2d344de5ca56546e5d4d65868ef97966bdbdd8199e238710d201caccb576",
+    "text": "Late again, Sire! The tablet's glowing. A woman's emblem... It's them! They control two serpents and strike from below. Draw them out of the ground to turn the fight in your favor!"
+  },
+  "813": {
+    "source_sha256": "c8bf317edd28724e51b6bdb627ad5a0d0e5807947fc35b7b34d3eb7d5b107c0b",
+    "text": "The tablet shows a man's torso on a horse's body. It's him! He's too big and fast to face head-on. Put an <cmd:0>end<cmd:1> to that charge, then aim for his <cmd:2>weak spot<cmd:3>: the head!"
+  },
+  "814": {
+    "source_sha256": "7203d57d6035ac22593e9d013a62ca3f8341dce5af5438ab00696646f3455ef6",
+    "text": "Now that's a king! I know the tablet's emblem anywhere. It's the <cmd:0>robot<cmd:1>! Its thick <cmd:2>armor<cmd:3> hides its weakness and doubles as a weapon. Shatter it, Sire!"
+  },
+  "815": {
+    "source_sha256": "0255170efaa63150b62813ad78a0518a707811ad07c51f70b96f1eec59bd37ea",
+    "text": "In <cmd:0>Daria Boros<cmd:1>, male slayers follow a <cmd:2>demon<cmd:3> each night and never return. The world serpent <cmd:4>Yormungand<cmd:5> is also <cmd:6>stirring<cmd:7>. Join our assault on the city. The two may be linked."
+  },
+  "816": {
+    "source_sha256": "9ed411c41c367e27a5b77926e59b8d82e9855a45bb3f07522678d6dd910c9e09",
+    "text": "The <cmd:0>Revinhelt Ruins<cmd:1> are back! It's so cold I nearly joined the sleepers in their coffins. <cmd:2>Chaos<cmd:3> stirs them again. Sire, go put the relentless <cmd:4>Siegfried<cmd:5> to rest!"
+  },
+  "817": {
+    "source_sha256": "f1dd4f63d9695ff7f4244057f1bdbbb569035724ba7d132d1f7c4ee96a811390",
+    "text": "I love Blank Add Lava Cavern, but a <cmd:0>griffin<cmd:1> keeps spoiling my peace. What could be more soothing than hot <cmd:2>lava<cmd:3> bubbling all around you? Chase off that <cmd:4>griffin<cmd:5> so I can relax!"
+  },
+  "818": {
+    "source_sha256": "6b18f7171dae08134eca513c386b8ca7b657d85d51a30053d3e722e97db5c6cc",
+    "text": "Well done, Sire! But at <cmd:0>Scarlet Tower<cmd:1>, <cmd:2>Chaos<cmd:3> keeps taking the form of <cmd:4>Vermilion<cmd:5>. Without an Arcana Stone, that hollow imitation is no match for you. Finish it off!"
+  },
+  "819": {
+    "source_sha256": "934f28a63463b74b8968fef0e73ee17b2920da56238c65d7a0657328b3471d61",
+    "text": "Guild aptitude test: In <cmd:0>Neumellow Woods<cmd:1>, deliver the required <cmd:2>Pulsating Eyeballs<cmd:3> before time runs out. The CAMP mark shows the <cmd:4>guild branch<cmd:5>. Hand them to the <cmd:6>man<cmd:7> there."
+  },
+  "820": {
+    "source_sha256": "1694546535c91c021f4e32bf65c2a4105a86c61c6c5abd83730e1b4c9d375b57",
+    "text": "Passed the guild test? Try mine! In <cmd:0>Neumellow Woods<cmd:1> there's a <cmd:2>Cockatrice<cmd:3>. It's <cmd:4>dark-possessed<cmd:5>, so just chase it off. And don't think I'm staying behind out of laziness!"
+  },
+  "821": {
+    "source_sha256": "f464925ee3c2a649ded0a4b64b15be82b5ffb66e3ce8a3fad45aee4442aef7fa",
+    "text": "A favor for Veddel, Sire! Go to <cmd:0>Neumellow Woods<cmd:1>, hunt a <cmd:2>Cockatrice<cmd:3> and carve out its <cmd:4>heart<cmd:5>. Just <cmd:6>1<cmd:7> will do. What for? That's Veddel's little secret!"
+  },
+  "822": {
+    "source_sha256": "943ebfe0546e82de2eb190e05064ce8e100777b436b9ed09f61a85bd66ee90fb",
+    "text": "Kamuna Wind Cavern is so cozy. The <cmd:0>waterlogged ground<cmd:1> is just my thing! But a <cmd:2>young turtle<cmd:3> keeps waking me from my naps. Can't you give me a little <cmd:4>peace<cmd:5>?"
+  },
+  "823": {
+    "source_sha256": "b3e5c283b21cd7a133fbca144cb553369af3c2d75dd18e8632654b0a6d64b017",
+    "text": "Ghosts haunt <cmd:0>Brankad Lava Cave<cmd:1>! We had our hands full with those <cmd:2>lightning<cmd:3>-wielding <cmd:4>Rad Coeurls<cmd:5>. Now the ghosts wield <cmd:6>fire<cmd:7> too. What are you staring at? Go kill them!"
+  },
+  "824": {
+    "source_sha256": "d3b8a4e71375b7e8dc24dfb19329c31b4c20c09f010dc20a50655f97e117dcaf",
+    "text": "<cmd:0>Bahamut<cmd:1>'s power is yours, Sire. Yet another Bahamut is rampaging in <cmd:2>Brankad Lava Cave<cmd:3>. Fight this creation of <cmd:4>Chaos<cmd:5> and put your new strength to the test!"
+  },
+  "825": {
+    "source_sha256": "716482cf9082b2e38ab41f5fc550b13e17ceac3bdf01bd16b2da191594c41dbc",
+    "text": "Sire, you brought <cmd:0>Ahbor Desert<cmd:1> back to our world, and <cmd:2>Agni<cmd:3>'s power is yours. But <cmd:4>Chaos<cmd:5> has taken Agni's form again. Punish the creature rampaging across the desert!"
+  },
+  "826": {
+    "source_sha256": "d4cd31fd56ef41238c53f91980183c4cae6f265dc97d600a30d7297b2a22b49b",
+    "text": "My <cmd:0>Mandrake<cmd:1> research is doomed. They flee as if to mock me, a former Slayer! Then I met an <cmd:2>unusually vicious<cmd:3> beast. That <cmd:4>Cockatrice<cmd:5> nearly killed me. Hunt in my place!"
+  },
+  "827": {
+    "source_sha256": "533e13cf5c0f2b15ec98a6b16543ecca9f59802c678c86cd13902ae352228b03",
+    "text": "<cmd:0>Gurow Bog<cmd:1> is back. Ugh, all that poison is terrible for Veddel's skin. <cmd:2>Chaos<cmd:3> has sent <cmd:4>Azdaja<cmd:5> to disrupt the survey. Hunt it, but wash up before you come near Veddel!"
+  },
+  "828": {
+    "source_sha256": "6253b267d7131a3f4227974cfbff773584c8dc1876845a176623e5493d02afb8",
+    "text": "Our survey of <cmd:0>Ahbor Desert<cmd:1> has stalled. <cmd:2>Basilisks<cmd:3> infest the desert, and we can't go on until they're dealt with. We know little about them. Take care on the hunt."
+  },
+  "829": {
+    "source_sha256": "8bec0dbf50deed2aff3e5bd89ed0af1545312063cec6394130864efd406c7571",
+    "text": "At <cmd:0>Urtbarn Hill<cmd:1>, <cmd:2>Chaos<cmd:3> has unleashed <cmd:4>Xerxes<cmd:5>! Its power could turn the hill into a scorched wasteland! Come to think of it, it already was one. Hunt it when you can."
+  },
+  "830": {
+    "source_sha256": "2787b6062b2d4a8deadd4e225b56cb92b6f95f6e7d52305cf7bee939498ae047",
+    "text": "Thanks to the guild, our survey of <cmd:0>Brankad Lava Cave<cmd:1> has reached a crucial stage. But a <cmd:2>Griffin<cmd:3> is rampaging there. Could you help us again?"
+  },
+  "831": {
+    "source_sha256": "78f82dcd9def292a946cce3111cace7612fbf4229c94d35a3c85952e9b7f8a55",
+    "text": "Noxious vapors at Urtbarn Hill have awakened an <cmd:0>undead dragon<cmd:1>. Let it live and death and poison will drive everyone out. This is no old wives' tale. <cmd:2>Defeat it<cmd:3> while we still can."
+  },
+  "832": {
+    "source_sha256": "15f8d4e54a4a53ce7398c4e4b78ef8f35b4e9f7827e59e5ef4680357b5fde4ba",
+    "text": "Going to <cmd:0>Urtbarn Hill<cmd:1>? Beware the traps. My comrades died there. The enemy strikes just as you spot one and let your guard down. Remember that when greed gets the better of you."
+  },
+  "833": {
+    "source_sha256": "b34ce029ba203e7ea7919380b531729924a37c0b67abd2445a522a706bb60ae9",
+    "text": "A <cmd:0>Minotaur<cmd:1> wiped out the Urtbarn Hill survey team. It's powerful, aggressive and hard to hurt. Survivors saw several on the hill. We're recruiting <cmd:2>Slayers<cmd:3> to help!"
+  },
+  "834": {
+    "source_sha256": "5197c93c009b3baa4cd6eb121c783ca448e7f92f8d6911911d4e30037e8db3e6",
+    "text": "Sire, the <cmd:0>Seven Worlds<cmd:1> are connected! It's time to settle things with <cmd:2>Vermilion<cmd:3>. It warps space to strike from your blind side. If only you could <cmd:4>slow<cmd:5> it down!"
+  },
+  "835": {
+    "source_sha256": "fc0bad88a5b4cb240110f4be12d693f2fd0bd717c092f7a979811b1fa26eaa8a",
+    "text": "The lady at the guild counter... I've only admired her from afar. I know! I'll bring her a lovely <cmd:0>Lich Skull<cmd:1>. Hehe... She's sure to love it."
+  },
+  "836": {
+    "source_sha256": "042c62c71bbd9e5ed795f0df23c4e5a3de8f44c84e92d80fe1d077dc463c044c",
+    "text": "Only the <cmd:0>Ahbor Desert<cmd:1>'s <cmd:2>scorching<cmd:3> stretches grow <cmd:4>Scalding Moss<cmd:5>. Gather some for my research, please. In that heat I'd dry up and end up as <cmd:6>Serket<cmd:7> food."
+  },
+  "837": {
+    "source_sha256": "346a8ec06fa194c249bd61cae9798fde539bd3f47a2615c6d16ea586e097017c",
+    "text": "Hehe. Sorry, I was just thinking how weak you look. Come to <cmd:0>Ahbor Desert<cmd:1> and hunt <cmd:2>Serket<cmd:3> with me. Let's see what you can do. Try not to hold me back, senior!"
+  },
+  "838": {
+    "source_sha256": "02f875c3be603c938f64af9f8ce73575e55debca1053c9acb2ab2ad5cfdef7e6",
+    "text": "At <cmd:0>Kamma Wind Cave<cmd:1>, my boyfriend saw a <cmd:2>Sinister Nixie<cmd:3>. I warned him it was <cmd:4>dark-possessed<cmd:5>, but he just drooled and stayed! Blast that boyfriend-stealing octopus! Him too!"
+  },
+  "839": {
+    "source_sha256": "bb3d67b1ac1efbada3b28420b7494a71a13f99837645a963487df2a3fe0b1c04",
+    "text": "Mysterious lights in <cmd:0>Kamma Wind Cave<cmd:1>! Tourists will pay a fortune to see them! But first those monsters have to go. Clear them out for me, boss, and I'll be a millionaire!"
+  },
+  "840": {
+    "source_sha256": "f0fa0ccb3bf76f1bbf785db1592fd1fbd9b9066563ee386e4de63213191b70a2",
+    "text": "That thing never flinches! It blinds me with <cmd:0>ink<cmd:1>, then <cmd:2>splits<cmd:3> into copies. Meanwhile the <cmd:4>poison swamp<cmd:5> drains my strength. Ask all you like. I'm never going back!"
+  },
+  "841": {
+    "source_sha256": "554de9a0e429dd8d9a2196efd21eff31b8cb06d693b27178cc3f6a812fafffb7",
+    "text": "<cmd:0>Kamma Wind Cave<cmd:1> is back in our world, Sire! But <cmd:2>Chaos<cmd:3> has brought forth <cmd:4>Takemikazuchi<cmd:5>, and he won't let humans into the cave. Give him a beating he'll remember!"
+  },
+  "842": {
+    "source_sha256": "168d8a8c039e58caf4fa17c31e344feb5a5543cbd5760d0c92af0d07c9d7145e",
+    "text": "The guild sent me to the <cmd:0>Wetlands<cmd:1> on a promise of beauty. Oh, she's beautiful, all right. She spat <cmd:2>poison<cmd:3> and vanished without a word! What manners! I could never marry her."
+  },
+  "843": {
+    "source_sha256": "1ff5b2b1ce046f534491ff2b2f07a433174e997aca76ea8ac7b52ff88c5d9e90",
+    "text": "I thought <cmd:0>Ahbor Desert<cmd:1> would be easy. The freak weather and monsters were bad enough. Then I met <cmd:2>Serket<cmd:3>. I've never seen such a fierce <cmd:4>dark-possessed<cmd:5> beast. I retire. Your turn."
+  },
+  "844": {
+    "source_sha256": "c4c1241afe1da40fe6c2a7915b6f118f6088c14f57b8aabd2736a39ac8b8f9ef",
+    "text": "I would study the lost magic of <cmd:0>Yormbea Labyrinth<cmd:1>. Remove its guardian, <cmd:2>Serket Tarnish<cmd:3>, so I can survey it in peace. Beware the <cmd:4>Darkness Orbs<cmd:5>; those traps can blind you."
+  },
+  "846": {
+    "source_sha256": "5b5fead8f7ade10dc98989b10324f6c4df17817e7ef6116a7f73dd9074c2e70a",
+    "text": "<cmd:0>Chaos<cmd:1> has struck again! <cmd:2>Ahbor Desert<cmd:3> had settled down until <cmd:4>Agni Ablaze<cmd:5> threw it into turmoil. Power pours from that blue body unlike anything we've seen. Take care!"
+  },
+  "847": {
+    "source_sha256": "66aa73af38c1c7422087acfd7947d99d1c7fdc735398ca7a3f7699422d769e09",
+    "text": "<cmd:0>Kirin<cmd:1> commands lightning. We've found stones inside it that control electricity. Imagine what they could do for our technology! Gather a few for me and I'll see you're rewarded."
+  },
+  "848": {
+    "source_sha256": "724ac5970021a719567434671d8f2edcfc45c776f42e65c798b2734f190fce09",
+    "text": "In <cmd:0>Brankad Lava Cave<cmd:1>, the dragon emperor <cmd:2>Bahamut<cmd:3> is fighting the flame god <cmd:4>Agni Brille<cmd:5>. Punish them both, Your Majesty! Show those squabblers what true power looks like!"
+  },
+  "849": {
+    "source_sha256": "6061914b9dca80d3625b4fc3614b9b7e725af054ad598c647954ec68568619a5",
+    "text": "I smelled rotting flesh and turned around. There it was... Ugh. I'm lucky I lived. That mindless puppet, a rotting dragon that tramples everything in its path... a <cmd:0>Dragon Zombie<cmd:1>."
+  },
+  "850": {
+    "source_sha256": "f5f404f4265ce3f94192e6a7dd4c26804ff832e1331ba9fa30e8633e6e66efe3",
+    "text": "If I'd killed <cmd:0>Spica<cmd:1>, I could have got him back. But it was <cmd:2>dark-possessed<cmd:3>. I couldn't scratch it. Escaping cost me my arm. I can fight no longer. Please... avenge me."
+  },
+  "851": {
+    "source_sha256": "69d2c763811a38aac5bd647f3962e55619156ab8d6276edb375e3e6e2766a50e",
+    "text": "Hecatoncheir is raging! Another trick by <cmd:0>Chaos<cmd:1>, Sire. When the beast drops its guard, break its great <cmd:2>sword<cmd:3> and <cmd:4>shield<cmd:5>. Then strike its <cmd:6>weak points<cmd:7> without mercy!"
+  },
+  "852": {
+    "source_sha256": "ed78cdfd76c17f054c175e3982462ae45da5deca660ba1e4f54531a9e1f9d197",
+    "text": "Slayer! Go to <cmd:0>Yormbea Labyrinth<cmd:1> for 4 <cmd:2>Ancient Scales<cmd:3>. They come from <cmd:4>Basilisk Solid<cmd:5> and make precious medicine. Vicious beasts, but you'll have no trouble, right?"
+  },
+  "853": {
+    "source_sha256": "48b3e981cd8ae40301740820395c9a78d2280f34252ab81cf8b81630bc887275",
+    "text": "Sire! In <cmd:0>Yormbea Labyrinth<cmd:1> lurks <cmd:2>Verminion γ<cmd:3>. Is <cmd:4>Chaos<cmd:5> to blame, or the Seven Worlds? Defeat it at once! It was born in a dim maze. Try <cmd:6>blinding<cmd:7> it to make it stumble!"
+  },
+  "854": {
+    "source_sha256": "a4e9bb6ca84acfd0551580cc4a8cd84a35e05070efa4aede33567aa57353eabb",
+    "text": "Sire, you've opened <cmd:0>the gate to the past<cmd:1>! Now go defeat him. One last word of advice: he has a <cmd:2>soft belly<cmd:3>. Slip in close and crush it. Good luck, Sire!"
+  },
+  "855": {
+    "source_sha256": "77ed7a9fb8e31bbb2fbbbf5a281f59420109d5959ba0966e391410bd25710429",
+    "text": "The <cmd:0>Temple Caverns<cmd:1> are a little dark, but what a cozy place! And with <cmd:2>Succubus Slave<cmd:3> here, my happiness is complete. Forget every other cave. I'm moving in!"
+  },
+  "856": {
+    "source_sha256": "6511866632e80f5cc9bbf97347ca2a6b27f58d534e972c54f4c774dc189b1517",
+    "text": "Chaos made a beast like <cmd:0>Agni<cmd:1> in Brankad Lava Cave. Its Arcana resonance is far stronger. Go prepared! <cmd:2>Veddel<cmd:3> will wait at <cmd:4>Porto Carillo<cmd:5>. Yes, <cmd:6>Porto Carillo<cmd:7> is safe!"
+  },
+  "858": {
+    "source_sha256": "7e015727138ad0bf8528e1b69ce73708a9a7f0155d116d9c13a13bf7c4b1da48",
+    "text": "Nobody said it was <cmd:0>dark-possessed<cmd:1>! No wonder the reward was so high. You take this one. It's in <cmd:2>Brankad Lava Cave<cmd:3>: <cmd:4>Griffin Nemesis<cmd:5>! I'm off to punch the client!"
+  },
+  "859": {
+    "source_sha256": "0fa435fe151c871083b05475222d451b3f9a5972c822d499de6614a0a57c0fb5",
+    "text": "Fresh <cmd:0>Mizuchi<cmd:1> blood neutralizes toxins. Kill one and scatter its blood across <cmd:2>Gurow Bog<cmd:3> to purify the wetland. Watch for <cmd:4>rare plants<cmd:5> where the poison clears."
+  },
+  "860": {
+    "source_sha256": "55808ddc1da0b0f96215ff60d791a8a1100c20d674d67cf67486e2ac96f76aa3",
+    "text": "It's here! <cmd:0>Chaos<cmd:1> has made another <cmd:2>Grendel<cmd:3>: <cmd:4>Grendel Banjax<cmd:5>! It's golden! It's magnificent! Ah, Veddel got carried away. You really must see it for yourself, Sire."
+  },
+  "861": {
+    "source_sha256": "11ed53bbafdaf4028586d6b4fb41c1140f9d2d5c91886fb2412afb73933a2910",
+    "text": "Sire! <cmd:0>Nidhogg<cmd:1> is back in the <cmd:2>Temple Caverns<cmd:3>. It never learns! Use <cmd:4>Dark Elements<cmd:5> to slow it down, then go for the head, wings and tail. Give it a beating!"
+  },
+  "862": {
+    "source_sha256": "b43f19fc90fbc0ed70900a62b4c0c163303fc30d1bd0432ba16b1373dff990c3",
+    "text": "The fallen dragon and its warriors lay in wind and rain. Now they're back: the <cmd:0>Hell Skull Dragon<cmd:1>, and that poor child's faithful soul. At <cmd:2>Urtbarn Hill<cmd:3>, please end this cycle."
+  },
+  "863": {
+    "source_sha256": "aea3921a78da14d48ff6b32af44bd22580f3c3e418b68700072caee04e77d9a0",
+    "text": "The <cmd:0>Temple Caverns<cmd:1> reek of <cmd:2>Chaos<cmd:3>. It's <cmd:4>Nidhogg Disturb<cmd:5>! The <cmd:6>Chaos<cmd:7> you released must have broken its seal. Since you're the one who... Cough! Never mind. Good luck, Sire!"
+  },
+  "864": {
+    "source_sha256": "1dbf7a99c78c68d07b9f7afce5e7210d79b8babebe177964cc8fe53b7197d2d8",
+    "text": "I must get back to the <cmd:0>Temple Caverns<cmd:1>. Paradise! But that stench... How can I go near a thing that spews rot and flame? Defeat <cmd:2>Dragon Zombie Heady<cmd:3> and give me my paradise back!"
+  },
+  "865": {
+    "source_sha256": "66cc285a70e086cbc849383821ddb966a76427adb88703bc0b04c07a46156eff",
+    "text": "The final battle, Sire! An armored knight awaits. With that iron shield, facing him head-on is suicide. Get behind him! Ah, you hardly need Veddel's advice now. Give it everything!"
+  },
+  "866": {
+    "source_sha256": "227351f841681841f33643e84abc38ffb8b1530c4b5a2934a42abdd84952066b",
+    "text": "At the <cmd:0>Revinhelto Ruins<cmd:1>, 3 identical swordsmen woke in their coffins and started fighting like brothers. Please break it up before those 3 bring the ruins down!"
+  },
+  "867": {
+    "source_sha256": "35e8b482ee171e00f0cfde82d022400a9031c9fae950dc0473570fb4bd647c0c",
+    "text": "<cmd:0>Niltsa Temple<cmd:1> is back! How does it stay in the sky? A mystery for another day. <cmd:2>Chaos<cmd:3> defiles it with a likeness of noble <cmd:4>Grendel<cmd:5>. Sire, defeat it and defend his honor!"
+  },
+  "868": {
+    "source_sha256": "65c507368d3e0b148e609c998ec0db929ea5d42634a5474c67d1658b3dc25c4b",
+    "text": "Sire! A beast in <cmd:0>Ahbor Desert<cmd:1> bears a huge sword and shield and breathes searing flames. Guard against the heat, drink water often, and try <cmd:2>Wind Elements<cmd:3> to cool off!"
+  },
+  "869": {
+    "source_sha256": "b492b5b8e8ae0f08a5edbd1be3b43ead67156b95e07954dd28055e442f58771a",
+    "text": "Male Slayers keep vanishing in <cmd:0>Kamma Wind Cave<cmd:1>. A woman who made it back saw a <cmd:2>Sister Nixie<cmd:3> there. Hunt it before we lose anyone else. Her report ends: 'Men are all idiots!'"
+  },
+  "871": {
+    "source_sha256": "095d94a35176fe158b33719f852487803869b6db85030b3015cfff904de6e532",
+    "text": "Sire! In <cmd:0>Gurow Bog<cmd:1> awaits <cmd:2>Azdaja Frenzy<cmd:3>. All that way just to get beaten! Crush its snake heads, force it to the ground, then hit it hard. Mind the poison!"
+  },
+  "872": {
+    "source_sha256": "d4f7d11ac1700271c922989b2a5eccd124bd8e76267f30143bc2efdf801ca010",
+    "text": "At last we meet. I have waited so long. Trust me and take me with you. Show me <cmd:0>proof that you are the King<cmd:1>, and I pledge to serve as your counsel and your shield."
+  },
+  "873": {
+    "source_sha256": "2e45148f3ee2bd5606ddcd6dd90318020b01ad284037d2decc32defd4ee50a6d",
+    "text": "A swordsman in <cmd:0>Scarlet Tower<cmd:1> was hailed as a famous Slayer. We believe he is <cmd:2>Finvarra<cmd:3>, one of the <cmd:4>dark-possessed<cmd:5>. Only you can stand against him. Please help us."
+  },
+  "874": {
+    "source_sha256": "1f0493a5f09ccdbe3944cd8da37a1506ef38deacfe062d9692bb40ef9b336d69",
+    "text": "I dream of forging a greatsword that cleaves the toughest monster in two with one stroke. Materials alone won't earn it. Let me test your worth. I believe in you, Lord of this world."
+  },
+  "875": {
+    "source_sha256": "80eac851764988dd0b217a6758c6ad945f3a46fff53587343235ac391b909ba5",
+    "text": "My foolish pupils turned to forbidden arts. Now <cmd:0>undead<cmd:1>, they can never return to the living. Slayer, go to <cmd:2>Scarlet Tower<cmd:3> and consign the <cmd:4>Crazy Lich<cmd:5> to <cmd:6>darkness<cmd:7>!"
+  },
+  "876": {
+    "source_sha256": "f855ad8159fea0d0944165ca20097725ffe7ce6dac282107ba7731bd319be672",
+    "text": "Sire! At <cmd:0>Revinhelt Ruins<cmd:1>, <cmd:2>Chaos<cmd:3> broke the seal on <cmd:4>Siegfried Zero<cmd:5>. Even you may struggle... What am I saying? Veddel believes in you! For no particular reason. But I do!"
+  },
+  "877": {
+    "source_sha256": "ee851a09ec18d1889963982e930e29aee1389e00293c42d2eef64648b52575bc",
+    "text": "In <cmd:0>Scarlet Tower<cmd:1>, my comrades fell to a beast so noble and beautiful I could only tremble. Was it fear... or love? I can't forgive it or myself. Defeat <cmd:2>Brassy Spica<cmd:3>. I can't."
+  },
+  "878": {
+    "source_sha256": "c614b6afad9568bbfb8dc8aca4ff11477372789f70a544d182639506e9a3af67",
+    "text": "You travel with Dolfstein? You hardly look strong. Prove you can defeat the <cmd:0>dark-possessed<cmd:1>. Kill <cmd:2>Serket<cmd:3>. Someone stronger than the Mercenary King should make short work of it."
+  },
+  "879": {
+    "source_sha256": "7b0823edac5d0e7639426cd1676142ae078c28397ad5b6a396c31a935b093bf7",
+    "text": "It gathers the world's filth, wanders on and scatters it. Nothing lives in its wake. A living disaster... if it's alive at all. <cmd:0>Dragon Zombie Venom<cmd:1> could destroy the world."
+  },
+  "880": {
+    "source_sha256": "839169b93f4c52a0298d9769b625baff101c9a83260da7da0893536c3fdb545d",
+    "text": "<cmd:0>Chaos<cmd:1> has sent <cmd:2>Hecatoncheir Belch<cmd:3>. Its presence alone could crush me, Sire! It's still the same kind of beast. Remember how you fought <cmd:4>Hecatoncheir<cmd:5> and use those tactics."
+  },
+  "883": {
+    "source_sha256": "b8bbd6af3e3b55cd2329ac12133004e1563693ed0e6ca01635e8edaf605ea937",
+    "text": "In <cmd:0>Yormbea Labyrinth<cmd:1>, fear what hides in the dark. We never heard it approach. By the time I saw <cmd:2>Serket Tarnish<cmd:3>, its stinger was deep in my friend's body. Too late..."
+  },
+  "884": {
+    "source_sha256": "9fbcb765ffcbd27c833d48650a0ea0d2c5a693ff38b01399cfbf7a228fbed7c1",
+    "text": "You're the one they talk about? You look so ordinary. You can defeat the <cmd:0>dark-possessed<cmd:1>, can't you? Take me with you. Let's kill <cmd:2>Kirin<cmd:3>. And other things. Anything... Hurry."
+  },
+  "885": {
+    "source_sha256": "d572ca0cb92c2dc7aa712c191ea0a490deb5bb75b1172ae1eaab8129b2851db0",
+    "text": "A fairy knight hides in the fog of <cmd:0>Phileas Woods<cmd:1>. A poisonous drake helps it guard the <cmd:2>mandrakes<cmd:3>. Human greed has made the knight our enemy. Please put a stop to this."
+  },
+  "886": {
+    "source_sha256": "396985b8e4d89352958b09e0bc82723acaa9c6560bf8b2997145fbd748d00d1b",
+    "text": "In <cmd:0>Kamma Wind Cave<cmd:1>, a new <cmd:2>Thunder God<cmd:3> is far stronger than any we've seen. Several Slayers sent after it have vanished. Prepare well before you accept this quest!"
+  },
+  "888": {
+    "source_sha256": "692da35a27a7499b1d3868471895df91953210a28bf30bd82f982a03b0fc039d",
+    "text": "Now I need a <cmd:0>Rare Mandrake<cmd:1>? I can't catch an ordinary <cmd:2>Mandrake<cmd:3>! Maybe I should give up alchemy... No, it's the only path left to me. Aaargh! Please bring one back!"
+  },
+  "889": {
+    "source_sha256": "d79d2e5c43120e49c171b74cc0b59a59d8501395be7fab57c6f14fc4b2bab90f",
+    "text": "My dream is to forge a weapon whose wild blow destroys everything in its path. Materials alone can't earn it. I must test its wielder. I have faith in you, Lord of this world."
+  },
+  "890": {
+    "source_sha256": "d0bb804cb2625ce7683507f442e9a3718c53974a0c3e21a31946169db13dafba",
+    "text": "My dream is a pair of blades that strike like the wind and kill before the enemy feels the cut. Materials alone won't earn them. I must test your worth, Lord of this world."
+  },
+  "891": {
+    "source_sha256": "bdd8663ecc3aa5cbbb1af7b64dfd3560f9ca920dc167e0cfa103a4c627eebe38",
+    "text": "Sire! A vast white creature has appeared in <cmd:0>Daria Boros<cmd:1>. All those tentacles... Revolting! Its magic is drawing other monsters. Veddel has a bad feeling. Come prepared!"
+  },
+  "892": {
+    "source_sha256": "e6210bcb08183c2b618e07b3a23443cba9599f5dfbd7316f6aa51918a2d51065",
+    "text": "Meow... A <cmd:0>Jormungandr<cmd:1>, one of the <cmd:2>dark-possessed<cmd:3>, stole Yuno's treasure. Could you help? O-only if you're free! Though if you refuse, Yuno MIGHT DESTROY YOU TOO... Kidding!"
+  },
+  "893": {
+    "source_sha256": "3e9c60e544adea9ed2366bd9457dc8577912ca596468be9f1d5b789594734de8",
+    "text": "Stay calm, Sire! The dragon emperor is back in <cmd:0>Brankad Lava Cave<cmd:1>. Chaos awakened <cmd:2>Bahamut Apocalypse<cmd:3>! Stop it before it slaughters everything in the cave!"
+  },
+  "894": {
+    "source_sha256": "b3abdfdf5477f7e516ea31bc1bd9d2b70d1c7a3ea24a43ac9c4b8e7c465c32c4",
+    "text": "The <cmd:0>Lava Cave<cmd:1> is in trouble. <cmd:2>Griffins<cmd:3> and <cmd:4>Griffin Nemesis<cmd:5> are breeding so fast they threaten every other species. We don't know why. Will you help the guild thin their numbers?"
+  },
+  "895": {
+    "source_sha256": "042e8cf9e09fefd401382e5a2f892f5e941b2672ed74e878af817a92bd3eecdd",
+    "text": "Deep in <cmd:0>Niltsa Temple<cmd:1>, we found a vast machine buried in rubble. It lay silent until it suddenly began to move! Stop the <cmd:2>machine<cmd:3> before it brings the temple down."
+  },
+  "897": {
+    "source_sha256": "9499a1d0e821bc855c0d0707a77a64f3c01d28413a55de28a4758be110f9725f",
+    "text": "At <cmd:0>Scarlet Tower<cmd:1>... three monsters are gathering. Whatever they're planning, it means trouble. The guild won't listen. You're the only one we can count on to stop them."
+  },
+  "899": {
+    "source_sha256": "e0dbae71b041b6a9120cdb357dcdff9f22ec9e3dafe924be7ea53f41b3650b2e",
+    "text": "At <cmd:0>Niltsa Temple<cmd:1>, we recovered a damaged <cmd:2>mech<cmd:3> that moves on its own. Its makers knew far more than we do. Please gather more <cmd:4>parts<cmd:5> at the temple so we can study it."
+  },
+  "900": {
+    "source_sha256": "47be0f14b168092cd5a3d7e8bf4b035c85633b67a8b5fa4208e57640798d6073",
+    "text": "I laughed at the name <cmd:0>World Snake<cmd:1>. To me it was just another snake. One look should have told me why they called it that. I have only myself to blame. What I lost is gone for good."
+  },
+  "901": {
+    "source_sha256": "cee9617d1cd9611c9ac5e2d0aa77743e2fb6aa5b43dccffb162106ba20dabad9",
+    "text": "I dream of forging a war axe that fells its target in a single, bloody stroke. Materials alone can't earn such a weapon. I must test its wielder. I trust you, Lord of this world."
+  },
+  "902": {
+    "source_sha256": "2573305194541e57bd3ac7d7e38d5b8f46906eb81cfde879bdf3ecbaa1be6f69",
+    "text": "The sacred trees at <cmd:0>Niltsa Temple<cmd:1> start walking when they pass 100 years. Mana in the ground, they say. Smash it before it hurts anyone! Sacrilege? Well, there are plenty more!"
+  },
+  "904": {
+    "source_sha256": "233366699784838cd01fe68de0eaf4f83c5fc0546e97c498000fa6bcac734f59",
+    "text": "You hold every Arcana Stone, my Lord. This world's laws stem from you. I came to protect you, but first prove your worth. At <cmd:0>Urtbarn Hill<cmd:1>, repel the <cmd:2>phantom Lords<cmd:3> yourself."
+  },
+  "906": {
+    "source_sha256": "eae0234912a31e74a405af7db32bd7ca1667e788987e324827a9b4cb1a44874f",
+    "text": "My dream is to forge a sword with a stroke so powerful no enemy could withstand it. Materials alone won't earn it. First, let me test your worth. I believe in you, Lord of this world."
+  },
+  "908": {
+    "source_sha256": "0d123abfcde6b0587b8d3e446f36fba9a0c823e61e57b84ed82c0f8e37f6b02a",
+    "text": "Near <cmd:0>Daria Boros<cmd:1>, scouts have spotted <cmd:2>Cthulhu<cmd:3>! Wherever <cmd:4>Cthulhu<cmd:5> moves, other monsters stir. The area is extremely dangerous. Slayers, head there at once!"
+  },
+  "909": {
+    "source_sha256": "ffd27ac2d7a50ed86696239e5e1544793a41c140d1b0b07666b5849419fcec5d",
+    "text": "At <cmd:0>Niltsa Temple<cmd:1>, a swordsman awaits. Though <cmd:2>Chaos<cmd:3> consumes him, he still has his pride. <cmd:4>Grendel Annihilate<cmd:5> asks you for a duel. Defeat him fairly, Your Majesty!"
+  },
+  "911": {
+    "source_sha256": "36cd14d7587bee69db863327ede2363e77786fb2dee32c5b1008f2c16962940e",
+    "text": "We nearly died, Sire, but you're alive. There's time to grow stronger. <cmd:0>Chaos<cmd:1> has unleashed <cmd:2>Cthulhu<cmd:3> in <cmd:4>Daria Boros<cmd:5>. It's on a rampage. Face it and hone your strength!"
+  },
+  "912": {
+    "source_sha256": "926ffcaf219f78a915c9acff2b3f97eac163e0d39399a01ed8fff6785a2828bf",
+    "text": "A divine tree? That thing is poisoning <cmd:0>Niltsa Temple<cmd:1>! It might look like a tree, but what's sacred about it? I don't care what anyone says. It has to go. You agree, don't you?!"
+  },
+  "913": {
+    "source_sha256": "1924583cdc0a5426a01a1104b28c6b7c61e5426060150428f837414ebce2d313",
+    "text": "I dream of forging a mace whose blow reduces everything to ash. Materials alone won't earn that weapon. Let me test the one who would wield it. I believe in you, Lord of this world."
+  },
+  "914": {
+    "source_sha256": "d09f96a846028f703c6c6af233b99e4386dbe9e6572118eb73dfba0bbc023665",
+    "text": "Bloodstained letter: I tracked <cmd:0>Medusa<cmd:1> into <cmd:2>Daria Boros<cmd:3> alone. I'm spent. I cornered her <cmd:4>in a box<cmd:5>... or did she lure me here? This is my last fight. If I fall, avenge me."
+  },
+  "915": {
+    "source_sha256": "38c43a52efe7b1c8b8500a5b29c87fe93381e8833c4c30860f850c066e15d62e",
+    "text": "Our survey team can't even enter <cmd:0>Daria Boros<cmd:1>. Unknown monsters block the way. Please go into the city and defeat the <cmd:2>strongest beasts<cmd:3> so the investigation can continue."
+  },
+  "917": {
+    "source_sha256": "05d66a55fdf976f3cb9902ea43deb1173df2a27c6025fcd9ee5aa9f7bd6705c1",
+    "text": "The stone tablet glows for the 4th time, Sire! You're growing stronger. Is that a tentacle on the tablet? Then it must be... Oh, this one won't be easy. What a sight! Ge-hige-hi."
+  },
+  "918": {
+    "source_sha256": "ed4921f4e843783d3ddcd6210c02da3f920abebea1eddfdf7ef9e35ef6ebb9c0",
+    "text": "I went to Daria Boros for pocket money and found a <cmd:0>chest<cmd:1>. Inside was a <cmd:2>beauty beyond compare<cmd:3>! After that I remember nothing. Was it a dream? What a <cmd:4>treasure<cmd:5>..."
+  },
+  "919": {
+    "source_sha256": "30ec3265d8e87615668343ad8af108ce8066fefe77654d69dac17ce6479a0a48",
+    "text": "In <cmd:0>Daria Boros<cmd:1>, the World Serpent <cmd:2>Yormungand<cmd:3> has appeared. It's huge and <cmd:4>dark-possessed<cmd:5>. Every Slayer came back too shaken to fight. The guild turns to you. Please help."
+  },
+  "920": {
+    "source_sha256": "0c1bdab0df0aa90aace6b9940aafea93e9cf2296839a184bbdecf34e6b199074",
+    "text": "I'm in love! He's the wild one everyone at the guild adores, but he never notices me. Go to <cmd:0>Niltsa Temple<cmd:1> for <cmd:2>Ancient Sheet Music<cmd:3> and a <cmd:4>Siren's Voice<cmd:5>. My future depends on it!"
+  },
+  "921": {
+    "source_sha256": "3f9f9e25364d6cee4d7df06b19955fb719ac6315063419cc45b9d75c8151b7f8",
+    "text": "The oldest trees at <cmd:0>Niltsa Temple<cmd:1> become sacred <cmd:2>Kodama<cmd:3>. Darkness has claimed one. To save all life at <cmd:4>Niltsa Temple<cmd:5>, we must kill it. In centuries to come, it may grow again."
+  },
+  "922": {
+    "source_sha256": "661d45143d811b9561fea0fb335d56488c70d5f7c15fdec173b8584796afb65d",
+    "text": "Sire, the stone tablet glows! I know that crest. His swordsmanship is unmatched, but his sword is also his <cmd:0>weakness<cmd:1>. Break it and leave him exposed. Ge-hige-hi!"
+  },
+  "924": {
+    "source_sha256": "19ef8d78bb1944a91cf143baab62a301d96e932260d546369b7a77e7b9e91187",
+    "text": "I dream of a weapon that fires one perfect shot: it never misses, and its bullet cannot be escaped. Materials alone won't earn it. Let me test your worth, Lord of this world."
+  },
+  "961": {
+    "source_sha256": "b7c35decc0f7b3098820a5da3b24f8c2829fcc4078854271c3f2a78cd751ced1",
+    "text": "Mutated monsters have overrun Kamma Wind Cave. Bring back 2 cell samples. Their genes may tell us why so many mutants have appeared."
+  },
+  "962": {
+    "source_sha256": "548fbcba3895f3fb7c2207593f1eb154cd34d86497cde867e452878f881e0969",
+    "text": "Mutated monsters have overrun Brankad Lava Cave. Bring back 2 cell samples. Their genes may tell us what caused the outbreak."
+  },
+  "963": {
+    "source_sha256": "e34bbcd98c3b85b8f0641b685c8521b774e61ffd219c58460dc2c5f1afb9e74e",
+    "text": "Mutated monsters have appeared all over Daria Boros. Bring back 3 cell samples so we can investigate the cause."
+  },
+  "966": {
+    "source_sha256": "c6ea477253a31509f50786865749a71dbe7a2c977d15bdac3d2e5bb8291cfbca",
+    "text": "Niltsa Temple has seen a sudden outbreak of mutated monsters. Bring back 3 cell samples. With those we may learn what triggered the mutations."
+  },
+  "968": {
+    "source_sha256": "0fba98c62e922cbda6f6c3a4bb69f26dec4e443353d6e346642ad14edeffb699",
+    "text": "Mutated monsters have overrun Yormbea Labyrinth. Bring back 3 cell samples. We may be able to learn what caused the mutations."
+  },
+  "969": {
+    "source_sha256": "df8520a70eef0c6bc03347a4adbe0531f1fd5b70d62a65455aa27d95dc020de2",
+    "text": "Mutated monsters have appeared throughout the Temple Caverns. Bring back 3 cell samples so we can identify the cause."
+  },
+  "970": {
+    "source_sha256": "e3149f19519208ba78f0c6b6c91817f137b486cc665e959fb73bfb05132897ef",
+    "text": "Mutated monsters are multiplying in the Revinhelto Ruins. Bring back 3 cell samples so we can trace the cause of the outbreak."
+  },
+  "975": {
+    "source_sha256": "b53de1922abc6736e7f8e175e55f17683fedd64fd4f72deb6a9c147c86bb4b45",
+    "text": "Know the <cmd:0>Mandrake<cmd:1>? Vegetable or something else, nobody can tell. You can get <cmd:2>Masai Nematodes<cmd:3> from it. I tried once, but... Never mind. Please bring them back soon."
+  },
+  "976": {
+    "source_sha256": "606c4bbbf0d1c8e5676c4b09a905752b28f3f7f3d7cd19adfb3a41a7f74e04ce",
+    "text": "After a long journey I went back to our old hideout, <cmd:0>Camna Cave<cmd:1>, to rest. It seems <cmd:2>Kirin<cmd:3> moved in years ago and stayed. Could you help us get our hideout back?"
+  },
+  "977": {
+    "source_sha256": "908545031b7064045ae787f07f2d2b046483ebb7152854b075157f612809e198",
+    "text": "At <cmd:0>Niltsa Temple<cmd:1> our team found relics and a monolith marked <cmd:2>GMW<cmd:3>. A <cmd:4>giant statue<cmd:5> and a <cmd:6>bird<cmd:7> attacked as they drew near. They barely escaped. Defeat the 2 monsters."
+  },
+  "978": {
+    "source_sha256": "7c983b42efda6b1fd639563e019c251961ed1f6c8fb6526445ace702fe852ec0",
+    "text": "I'm an editor at <cmd:0>Weekly Shonen Magazine<cmd:1>. I went to <cmd:2>Urtbarn Hill<cmd:3> for a rare manuscript, but a <cmd:4>strange statue<cmd:5> came alive and attacked! I have a deadline. Please defeat it!"
+  },
+  "979": {
+    "source_sha256": "b3931a91655e207ce58e02785a6f577d7b24b5be26fea2c88ace7030e5a87e0e",
+    "text": "Please hunt 1 <cmd:0>Finvarra<cmd:1>. Every night it comes to <cmd:2>Scarlet Tower<cmd:3> and makes such a racket I can't work! Get rid of the blasted thing and give us some peace."
+  },
+  "980": {
+    "source_sha256": "468c984356865eccf80120d8303cf8f736686cdf4b593405d80caa53ff0c06c5",
+    "text": "In <cmd:0>Yormbea Labyrinth<cmd:1> roams <cmd:2>Hecatoncheir<cmd:3>. Run into it and you're finished. I asked the Slayers to kill it just in case. Nobody would take the job. Will you? The reward is ready."
+  },
+  "981": {
+    "source_sha256": "6b624e7ceba783ff886e19bf049376b2c1b718a31cd25633379ebb2a38336087",
+    "text": "First human I've seen in a year and a half! The <cmd:0>Yakuzo Monkey<cmd:1>? Long gone. But I've heard children laughing in its old <cmd:2>cave<cmd:3>. Take a look and I'll treat you to <cmd:4>bear sashimi<cmd:5>!"
+  },
+  "982": {
+    "source_sha256": "1e6c9f73d59214136009193cca596361465c10dadc8627ab008d5ab52cf3fa51",
+    "text": "In <cmd:0>Daria Boros<cmd:1>, a <cmd:2>Dark Knight<cmd:3> has beaten every Slayer who's challenged it. Strength alone won't do: only someone with a <cmd:4>pure heart<cmd:5> can win. Is yours pure?"
+  },
+  "983": {
+    "source_sha256": "a339b4ea4084d9d3ea159b7a11cf8c723464dd0b58bf4f63b1c4cd44a9f35698",
+    "text": "In 1 year I've gained 10 kg! They say the foreleg of a <cmd:0>Nid<cmd:1>... <cmd:2>Nidh<cmd:3>... some dragon, works wonders for a diet. Please slay it for me. <cmd:4>I need to lose weight<cmd:5>!"
+  },
+  "984": {
+    "source_sha256": "c8773755d9f522a2a025b37ee471c47b9eb0b0dcfe665b8da79d930ba99d7b15",
+    "text": "The hollow knight <cmd:0>Siegfried<cmd:1> has returned to the <cmd:2>Revinhelto Ruins<cmd:3>. A great Slayer once sealed away his <cmd:4>immortal power<cmd:5>, yet he fights on. Please free him from this endless battle."
+  }
+}

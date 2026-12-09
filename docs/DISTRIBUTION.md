@@ -1,17 +1,16 @@
 # Source and installer distribution
 
-The current release target is `v1.1.0`. The release notes describe the tested
+The current release target is `v1.2.0`. The release notes describe the tested
 scope and known campaign, audio, translation/layout and 30/60 FPS co-op limits.
 The version number is not a claim of complete game verification.
 
 ## Files and destinations
 
 Under `Finished/Lord Of Apocalypse Recomp`, `Lord-of-Apocalypse-Recompiled` is
-the source-only Git checkout. Its README is updated for v1.1.0 while preserving the user-written opening
-and the RecompLauncher badge. Agent notes, game files
+the source-only Git checkout. Its README retains the project introduction. Agent notes, game files
 and personal data are excluded; framework pins remain exact gitlinks.
 
-`Release v1.1.0` contains all seven release assets. Upload the individual files
+`Release v1.2.0` contains all seven release assets. Upload the individual files
 without renaming them or zipping the folder:
 
 | Asset | Purpose |
@@ -19,7 +18,7 @@ without renaming them or zipping the folder:
 | `Setup.exe` | Online installer; the only download most standalone players need |
 | `Launcher-Update-v1.txt` | Discovery marker for installed launchers |
 | `LordOfApocalypse-Setup-Source.zip` | Installer source and embedded manifest |
-| `Lord-of-Apocalypse-Recompiled-v1.1.0-Windows-x64.zip` | Public tools, build sources and generation recipes; also the RecompLauncher download |
+| `Lord-of-Apocalypse-Recompiled-v1.2.0-Windows-x64.zip` | Public tools, build sources and generation recipes; also the RecompLauncher download |
 | `LordOfApocalypse-Tool-Sources.zip` | Corresponding compiler/library sources |
 | `Setup-SHA256SUMS.txt` | Installer, update marker and installer-source checksums |
 | `Payload-SHA256SUMS.txt` | Player-payload and tool-source checksums |
@@ -49,7 +48,7 @@ for managed setup, settings, save declarations and compressed disc support.
 ## Preparation and checks
 
 Build the launcher with `tools/build-windows-launcher.py`, then package with
-`tools/prepare-iso-release.py --version 1.1.0 --launcher LordOfApocalypse.exe
+`tools/prepare-iso-release.py --version 1.2.0 --launcher LordOfApocalypse.exe
 --output <folder>`. This includes `recomplauncher.json` beside the EXE inside a
 single wrapping folder, and writes a hash inventory for every payload file.
 
@@ -72,16 +71,15 @@ stages files, and does not commit or push.
 Never use historical `prepare-github-assets.py --local-tester-candidate` for
 public uploads: that private packager includes game-derived output.
 
-## Publishing v1.1.0
+## Publishing v1.2.0
 
 1. Review, commit and push the prepared source checkout.
-2. Draft a new GitHub release with tag **v1.1.0** targeting that pushed commit.
+2. Draft a new GitHub release with tag **v1.2.0** targeting that pushed commit.
 3. Paste the prepared release notes and attach all seven files listed above.
    Keep filenames unchanged: Setup pins the tag, payload size and hash.
-4. Wait for every upload to finish, then publish. The user chooses v1.1.0 as a
-   regular release; the description must still state the documented limitations.
+4. Wait for every upload to finish, then publish. Mark v1.2.0 as a regular release and include the documented limitations.
 5. Download just the published Setup.exe into an empty folder and test its public
-   download. Check an existing beta launcher offers v1.1.0. These live checks
+   download. Check an existing beta launcher offers v1.2.0. These live checks
    remain pending until publication.
 6. Return to RecompLauncher's developer page and select **Check my repo**. Source
    presence alone is insufficient: the Windows ZIP must be in a public release.

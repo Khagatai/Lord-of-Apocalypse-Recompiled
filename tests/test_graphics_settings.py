@@ -99,8 +99,9 @@ class GraphicsSettings(unittest.TestCase):
 
     def test_version_selection_preserves_candidate_and_save_routing(self):
         args = settings.variant_arguments('english-text-test')
+        self.assertEqual(args[:3], ['--language', 'english', '--image'])
+        self.assertEqual(Path(args[3]).name, 'LordOfApocalypse-English-WIP.iso')
         self.assertIn('--candidate-report', args)
-        self.assertIn('--image', args)
         self.assertNotIn('--candidate-report', settings.variant_arguments('japanese'))
         with self.assertRaises(ValueError):
             settings.variant_arguments('unknown')

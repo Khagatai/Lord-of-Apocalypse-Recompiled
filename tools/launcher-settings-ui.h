@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later
  * Native launcher settings page. Persistence stays in graphics_settings.py. */
-static const wchar_t *settings_tab_names[]={L"Graphics",L"Display",L"Advanced",L"Language",L"Controller",L"Build",L"Locations"};
-static const int settings_tab_items[4][5]={{1,4,7,8,14},{2,3,5,6,-1},{9,10,11,12,13},{0,-1,-1,-1,-1}};
+static const wchar_t *settings_tab_names[]={L"Graphics",L"Display",L"Textures",L"Language",L"Controller",L"Build",L"Locations"};
+static const int settings_tab_items[4][7]={{1,4,7,8,14,10,11},{2,3,5,6,-1,-1,-1},{16,13,15,9,12,-1,-1},{0,-1,-1,-1,-1,-1,-1}};
 static const char *build_labels[]={"Compiler jobs","Build memory cap","HD processing"};
 static const int build_lengths[]={17,8,3};
 static const char *build_values[BUILD_SETTINGS_COUNT][17]={
@@ -21,6 +21,7 @@ static void settings_fonts(void){
     for(int i=0;i<3;i++)if(preset_buttons[i])SendMessageW(preset_buttons[i],WM_SETFONT,(WPARAM)font,TRUE);
     for(int i=0;i<2;i++)if(location_buttons[i])SendMessageW(location_buttons[i],WM_SETFONT,(WPARAM)font,TRUE);
     if(controls_edit_button)SendMessageW(controls_edit_button,WM_SETFONT,(WPARAM)font,TRUE);
+    if(texture_open_button)SendMessageW(texture_open_button,WM_SETFONT,(WPARAM)font,TRUE);
 }
 static HWND settings_new_button(HWND parent,int id,const wchar_t *text){
     HWND h=CreateWindowW(L"BUTTON",text,WS_CHILD|WS_TABSTOP|BS_OWNERDRAW,0,0,0,0,parent,(HMENU)(INT_PTR)id,NULL,NULL);
@@ -37,6 +38,7 @@ static void settings_create(HWND parent){
     location_buttons[0]=settings_new_button(parent,ID_LOCATION_ISO,L"Select ISO...");
     location_buttons[1]=settings_new_button(parent,ID_LOCATION_GAME,L"Select game folder...");
     controls_edit_button=settings_new_button(parent,ID_EDIT_CONTROLS,L"Edit controller bindings...");
+    texture_open_button=settings_new_button(parent,ID_TEXTURE_OPEN,L"Open folder");
 }
 static void settings_layout(void){
     int x=content_x(),w=content_width();
@@ -62,9 +64,10 @@ static void settings_layout(void){
         }
     }
     if(settings_page&&settings_tab<4){
-        for(int row=0;row<5;row++){
+        for(int row=0;row<7;row++){
             int i=settings_tab_items[settings_tab][row];if(i<0)continue;
-            MoveWindow(settings_rows[i],x,vertical(244+row*43),w,vertical(38),TRUE);
+            int step=settings_tab==0?30:43;
+            MoveWindow(settings_rows[i],x,vertical(244+row*step),w-(i==16?px(120):0),vertical(settings_tab==0?27:38),TRUE);
             ShowWindow(settings_rows[i],SW_SHOW);EnableWindow(settings_rows[i],!child&&settings_loaded&&!(i==3&&settings_codes[2]));
         }
     }
@@ -80,6 +83,8 @@ static void settings_layout(void){
     MoveWindow(controls_edit_button,x,vertical(429),w,vertical(32),TRUE);
     ShowWindow(controls_edit_button,settings_page&&settings_tab==4?SW_SHOW:SW_HIDE);
     EnableWindow(controls_edit_button,!child&&settings_loaded&&!settings_dirty());
+    MoveWindow(texture_open_button,x+w-px(110),vertical(244),px(110),vertical(38),TRUE);
+    ShowWindow(texture_open_button,settings_page&&settings_tab==2?SW_SHOW:SW_HIDE);EnableWindow(texture_open_button,!child);
 }
 static void settings_paint(HDC dc,int x,int width){
     RECT title={x,vertical(94),x+width,vertical(141)};label(dc,title_font,INK,title,L"Settings",DT_SINGLELINE|DT_VCENTER);
@@ -117,7 +122,7 @@ static void settings_paint(HDC dc,int x,int width){
             label(dc,font,INK,path,paths[i][0]?paths[i]:L"Not selected",DT_SINGLELINE|DT_VCENTER|DT_PATH_ELLIPSIS|DT_NOPREFIX);
         }
     }
-    const wchar_t *notes[]={L"FPS can also change live in F1. Movies keep their original timing.",L"Window resolution is used in windowed mode.",L"The optional HD pack builds on Play and may take hours.",L"Presets keep the selected language.",L"F1 also has press-to-bind Controller and Mouse/Keyboard pages.",L"Setup reports peak committed memory in the launch log.",L"Select existing files. Nothing is moved or copied."};
+    const wchar_t *notes[]={L"FPS can also change live in F1. Movies keep their original timing.",L"Window resolution is used in windowed mode.",L"Custom folder uses textures.ini + PNGs; changing pack source needs a restart.",L"Presets keep the selected language.",L"F1 also has press-to-bind Controller and Mouse/Keyboard pages.",L"Setup reports peak committed memory in the launch log.",L"Select existing files. Nothing is moved or copied."};
     RECT foot={x,vertical(465),x+width,vertical(483)};label(dc,small_font,MUTED,foot,notes[settings_tab],DT_SINGLELINE|DT_VCENTER);
     RECT hint={x,vertical(534),x+width,vertical(554)};
     label(dc,small_font,MUTED,hint,settings_tab==6?L"The selected game's saves and settings will be used.":settings_tab==5?L"Build choices apply when setup next runs.":L"Graphics and language are also available in the in-game F1 menu.",DT_SINGLELINE|DT_VCENTER);
@@ -211,10 +216,20 @@ static int locations_parse(const char *packet,wchar_t *game,wchar_t *iso,wchar_t
 }
 static int settings_parse(const char *packet,int parsed[LAUNCH_SETTINGS_COUNT],char token[65],const char **controls){
     int end=0;
-    int count=sscanf(packet,"LOA_SETTINGS 1 %64s %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d%n",token,
-        &parsed[0],&parsed[1],&parsed[2],&parsed[3],&parsed[4],&parsed[5],&parsed[6],&parsed[7],&parsed[8],&parsed[9],&parsed[10],&parsed[11],&parsed[12],&parsed[13],&parsed[14],&end);
+    int count=sscanf(packet,"LOA_SETTINGS 1 %64s%n",token,&end);
+    if(count!=1)return 0;
     int valid_token=!strcmp(token,"missing")||(strlen(token)==64&&strspn(token,"0123456789abcdef")==64);
-    if(count!=16||!valid_token)return 0;
+    if(!valid_token)return 0;
+    const char *cursor=packet+end;
+    for(int i=0;i<LOA_SETTINGS_COUNT;i++) {
+        while(*cursor==' '||*cursor=='\t')cursor++;
+        if(*cursor<'0'||*cursor>'9')return 0;
+        unsigned value=0;
+        do {value=value*10u+(unsigned)(*cursor++-'0');if(value>64)return 0;}while(*cursor>='0'&&*cursor<='9');
+        parsed[i]=(int)value;
+    }
+    while(*cursor==' '||*cursor=='\t'||*cursor=='\r')cursor++;
+    if(*cursor!='\n')return 0;end=(int)(cursor-packet);
     const char *build=strchr(packet+end,'\n');
     if(!build||sscanf(build+1,"LOA_BUILD %d %d %d",&parsed[LOA_SETTINGS_COUNT],&parsed[LOA_SETTINGS_COUNT+1],&parsed[LOA_SETTINGS_COUNT+2])!=3)return 0;
     for(int i=0;i<LAUNCH_SETTINGS_COUNT;i++)if(parsed[i]<0||parsed[i]>=setting_length(i))return 0;
@@ -249,6 +264,14 @@ static int settings_command(int id){
         if(!child){settings_page=1;settings_tab=0;settings_loaded=0;expanded=0;layout();settings_request(0);}return 1;
     }
     if(!settings_page)return 0;
+    if(id==ID_TEXTURE_OPEN&&!child) {
+        wchar_t path[32768];swprintf(path,32768,L"%ls\\private\\custom-textures",root);
+        DWORD attrs=GetFileAttributesW(path);if(attrs==INVALID_FILE_ATTRIBUTES&&CreateDirectoryW(path,NULL))attrs=GetFileAttributesW(path);
+        if(attrs!=INVALID_FILE_ATTRIBUTES&&(attrs&FILE_ATTRIBUTE_DIRECTORY)) {
+            if((INT_PTR)ShellExecuteW(main_window,L"open",path,NULL,NULL,SW_SHOWNORMAL)<=32)set_status(L"Windows could not open the custom texture folder.",1);
+        } else set_status(L"The custom texture folder could not be created.",1);
+        return 1;
+    }
     if(id==ID_SETTINGS_BACK){
         if(!child){memcpy(settings_codes,settings_saved,sizeof settings_codes);settings_page=0;set_status(L"Game files will be checked before launch.",0);layout();RedrawWindow(main_window,NULL,NULL,RDW_INVALIDATE|RDW_ALLCHILDREN|RDW_UPDATENOW);SetFocus(play_button);}return 1;
     }

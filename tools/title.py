@@ -174,15 +174,19 @@ def build(stage, jobs, profile="diagnostic", *, force=False):
         import mip_runtime_patch
         renderer_root=destination/'hd-renderer';renderer_root.mkdir(exist_ok=True)
         renderer=mip_runtime_patch.prepare(FRAMEWORK,renderer_root/'ge_gpu.c')
+        renderer['texture_reader']=mip_runtime_patch.prepare_texture_reader(FRAMEWORK,renderer_root/'texrepl.c')
         extra_make+=['-f','../../tools/renderer-enhancements.mk']
         import media_runtime_patch
         media_root=destination/'media-runtime';media_root.mkdir(exist_ok=True)
         media=media_runtime_patch.prepare(FRAMEWORK,media_root/'mpeg.c')
+        media['movie_support']=media_runtime_patch.prepare_movie_support(FRAMEWORK,media_root)
         media['audio']=media_runtime_patch.prepare_audio(FRAMEWORK,media_root/'hle_audio.c')
         extra_make+=['-f','../../tools/media-runtime.mk','-f','../../tools/coop-runtime.mk']
         import scheduler_runtime_patch
         performance=scheduler_runtime_patch.prepare(FRAMEWORK,destination/'performance-runtime/sched.c')
-        extra_make+=['-f','../../tools/runtime-performance.mk']
+        import depth_span_patch
+        performance['depth_span']=depth_span_patch.prepare(FRAMEWORK,destination/'performance-runtime/ge.c')
+        extra_make+=['-f','../../tools/runtime-performance.mk','-f','../../tools/depth-span.mk']
         if stage=='build' and (destination/'lordofapocalypse.exe').exists():
             backup_root=ROOT/'private/release-backups';backup_root.mkdir(exist_ok=True)
             previous=destination/'lordofapocalypse.exe'
@@ -245,10 +249,10 @@ def build(stage, jobs, profile="diagnostic", *, force=False):
         if dll.is_file():
             shutil.copy2(dll, destination / dll.name)
         extension = {name: hashlib.sha256((ROOT/'tools'/name).read_bytes()).hexdigest()
-                     for name in ('in-game-settings.c', 'in-game-menu.h', 'host_audio.c', 'host_audio.h', 'title_settings_menu.h', 'in-game-controls.h', 'controller-settings-contract.h', 'overlay-settings.mk', 'gameplay_fps.c', 'gameplay-fps.mk', 'frame_rate_codegen.py', 'companion_name_codegen.py', 'camera_codegen.py', 'camera_runtime.c', 'camera_input.c', 'camera_motion.h', 'password_codegen.py', 'password_runtime.c', 'password_alias.h',
+                     for name in ('in-game-settings.c', 'in-game-menu.h', 'host_audio.c', 'host_audio.h', 'title_settings_menu.h', 'in-game-controls.h', 'controller-settings-contract.h', 'overlay-settings.mk', 'gameplay_fps.c', 'gameplay-fps.mk', 'frame_rate_codegen.py', 'companion_name_codegen.py', 'camera_codegen.py', 'player_name_layout.c', 'camera_runtime.c', 'camera_input.c', 'camera_motion.h', 'password_codegen.py', 'password_runtime.c', 'password_alias.h',
                                   'coop-runtime.mk','coop_hle.c','coop_service_wait.h','coop_transport.c','coop_transport.h','online_runtime.c','online_runtime.h','coop_diagnostics.c',
                                   'movie_subtitles.c','movie_caption_format.h','media-runtime.mk','audio_diagnostics.h',
-                                  'scheduler_runtime_patch.py','runtime-performance.mk','texture_lookup.h',
+                                  'scheduler_runtime_patch.py','runtime-performance.mk','depth_span_patch.py','depth-span.mk','texture_lookup.h',
                                   'controller_notice.c','controller_notice_state.h','controller_notice_ui.c','controller_notice_ui.h','controller_notice_patch.py','controller-notice.mk',
                                   'ui_software_fast.h','ui_software_patch.py','ui-software.mk',
                                   'live_settings.h','live_present.h','live_upscale.h','live_textures.h','live_targets.h','live_settings_patch.py','live-settings.mk',

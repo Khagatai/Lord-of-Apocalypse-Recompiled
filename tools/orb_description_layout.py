@@ -47,6 +47,14 @@ def fit_orb_descriptions(raw, table):
         raise ValueError('Unsupported crafting/orb layout plan')
     race_descriptions = descriptions()
     for index, block in enumerate(bundle.offsets):
+        # Standard and twin-sword arts share the detail panel below the level.
+        # Each set of descriptions follows its own table of names.
+        if 30 <= index < 60 or 419 <= index < 424:
+            message = Message.parse(bundle.blocks[block])
+            lines, _ = message_template(message, table)
+            if any(width(line) > WIDTH for line in lines) or len(lines) > 6:
+                replacements[block] = replace(message, wrap(lines), table, max_rows=6)
+            continue
         if not any(low <= index <= high for low, high in ORB_RANGES):
             continue
         message = Message.parse(bundle.blocks[block])

@@ -15,6 +15,7 @@ def render(source):
             raise ValueError('Prototype anchor is missing or ambiguous: '+before[:60])
         text=text.replace(before,after)
     change('#define FB_W 512', '''#include "mip_chain.c"
+#include "texture_transitions.h"
 static int s_loa_mips;
 static int s_loa_original_ui;
 static int loa_live_mips_request,loa_live_pack_enabled=1;
@@ -117,6 +118,27 @@ static VkDescriptorSet tex_get(void) {''')
     change('const uint32_t tex_sets = MAX_TEX * per_entry;',
            'const uint32_t tex_sets = MAX_TEX * (per_entry < 6u ? 6u : per_entry); /* Capacity for live AF, xBRZ and mipmaps. */')
     change('#define MAX_SCALE 4','#define MAX_SCALE 8')
+    change('k->linear = (g->tex_filter >> 1) & 1u;',
+           'k->linear = loa_smooth_mip_draw(g->vtype,g->tex_level_mode) ? 1u : (g->tex_filter >> 1) & 1u;')
+    change('''lodcfg = (g->tex_level_mode == 2u ? 1u : 0u) | (((g->tex_filter >> 1) & 1u) << 1) |''',
+           '''lodcfg = (g->tex_level_mode == 2u ? 1u : 0u) | ((loa_smooth_mip_draw(g->vtype,g->tex_level_mode) ? 1u : (g->tex_filter >> 1) & 1u) << 1) |''')
+    change('static int hook_xfer(uint32_t startdata) {', '#include "transfer_targets.h"\nstatic int hook_xfer(uint32_t startdata) {')
+    change('''    Target *dst = target_containing(vram_off(dstBase));
+    if (!src || !dst || src == dst || !src->gpu_valid) return 0;''', '''    Target *dst = target_containing(vram_off(dstBase));
+    if(!dst)dst=loa_transfer_target(src,srcStride,dstBase,dstStride,bpp);
+    if (!src || !dst || src == dst || !src->gpu_valid) return 0;''')
+    change('''    if (s_nbatch && (s_cur == src || s_cur == dst)) submit_pending();
+    if (!cmd_begin()) return 0;''', '''    if (s_nbatch && (s_cur == src || s_cur == dst)) {
+        if (!submit_pending()) return 0;
+    }
+    /* A raw GPU copy observes the same ordered queue as surrounding draws.
+     * CPU materialisation and target destruction retain their normal drains. */
+    const int loa_batched_copy=loa_cold_copy_enabled();
+    if (loa_batched_copy ? !cmd_batch_begin(0) : !cmd_begin()) return 0;''')
+    change('''    if (!cmd_submit_wait(SR_PERF_GE_TRANSFER_BLIT)) return 0;
+    dst->render_gen++;''', '''    if (loa_batched_copy ? !cmd_batch_record(SR_PERF_GE_TRANSFER_BLIT)
+                         : !cmd_submit_wait(SR_PERF_GE_TRANSFER_BLIT)) return 0;
+    dst->render_gen++;''')
     # Original 2D UI remains at its supported glyph factors. 8x extends the 3D
     # renderer, not the optional upstream glyph reconstruction algorithm.
     change('#include "glyph_gpu.inc"','#undef MAX_SCALE\n#define MAX_SCALE 4\n#include "glyph_gpu.inc"\n#undef MAX_SCALE\n#define MAX_SCALE 8')
@@ -136,13 +158,61 @@ static VkDescriptorSet tex_get(void) {''')
     return text
 
 
+def prepare_texture_reader(framework, output):
+    source = Path(framework) / 'src/rt/texrepl.c'
+    data = source.read_bytes()
+    digest = hashlib.sha256(data).hexdigest()
+    if digest != 'f076a4d8db6eb7795b51dbd001ee5248ffde4015330f22567902b687ed91c5ae':
+        raise ValueError('Pinned texture reader hash mismatch')
+    text = data.decode('utf-8')
+    # The runtime ships this pinned codec as part of its disc toolchain. Only
+    # replacement PNGs use it here. Keep size, end-of-stream and Adler checks.
+    start = text.index('static uint32_t *png_decode(')
+    text = text[:start] + '''#include "miniz.h"
+static int loa_inflate_png(const uint8_t *src, size_t size, uint8_t *dst, size_t capacity,
+                           size_t *decoded, size_t *used, char *why, size_t why_size) {
+    tinfl_decompressor state;
+    tinfl_init(&state);
+    size_t input = size >= 4 ? size - 4 : 0, output = capacity;
+    /* Signal more input until an actual DEFLATE end marker. This prevents
+     * the inflater from synthesizing zero bits for a truncated final block. */
+    tinfl_status status = tinfl_decompress(&state, src, &input, dst, dst, &output,
+        TINFL_FLAG_USING_NON_WRAPPING_OUTPUT_BUF | TINFL_FLAG_HAS_MORE_INPUT);
+    if (status == TINFL_STATUS_DONE && size >= 4 && input == size - 4 && output == capacity) {
+        *decoded = output;
+        *used = input;
+        return NK_INFLATE_OK;
+    }
+    return nk_psp_inflate_raw_into(src, size, dst, capacity, decoded, used, why, why_size);
+}
+
+''' + text[start:]
+    text = text.replace('const int rc = nk_psp_inflate_raw_into(z + 2', 'const int rc = loa_inflate_png(z + 2')
+    anchor = "            for (size_t i = 0; i < rb; i++) {   /* undo the row's filter in place */"
+    if text.count(anchor) != 1:
+        raise ValueError('PNG row decode anchor differs')
+    # The local HD builder writes straight RGBA8 rows. After inflate and
+    # checksum validation, unfiltered noninterlaced rows are already RGBA.
+    text = text.replace(anchor, '''            if (!f && !g->interlace && g->color == 6 && g->depth == 8) {
+                memcpy(out + (size_t)y * rb, s, rb);
+                prev = s;
+                row += 1u + rb;
+                continue;
+            }
+''' + anchor)
+    result = text.encode('utf-8')
+    if not output.exists() or output.read_bytes() != result:
+        output.write_bytes(result)
+    return dict(upstream_sha256=digest, generated_sha256=hashlib.sha256(result).hexdigest())
+
+
 def prepare(framework,output):
     source=Path(framework)/'src/rt/gpu_sdl3vk/ge_gpu.c'
     data=render(source.read_bytes())
     output=Path(output)
     helpers=Path(__file__).resolve().parent
     fingerprints={}
-    for name in ('mip_chain.c','mip_gpu.c','mip_gpu_selftest.c','mip_runtime_patch.py','sampler_pack.c','texture_lookup.h','live_textures.h','live_targets.h','live_settings.h'):
+    for name in ('mip_chain.c','mip_gpu.c','mip_gpu_selftest.c','mip_runtime_patch.py','sampler_pack.c','texture_lookup.h','live_textures.h','live_targets.h','live_settings.h','transfer_targets.h','texture_transitions.h'):
         content=(helpers/name).read_bytes()
         fingerprints[name]=hashlib.sha256(content).hexdigest()
         target=output.parent/name

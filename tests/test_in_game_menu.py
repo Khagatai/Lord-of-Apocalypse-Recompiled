@@ -56,7 +56,7 @@ class MenuReview(unittest.TestCase):
             result=subprocess.run(command,cwd=title.FRAMEWORK,env=title.environment(),capture_output=True,text=True,timeout=120)
             self.assertEqual(result.returncode,0,result.stdout+result.stderr)
             env=title.environment();env.update(SDL_VIDEO_DRIVER='dummy',SDL_AUDIO_DRIVER='dummy',LOA_SETTINGS_DIR=str(work),SR_UI_ROOT=str(title.FRAMEWORK),LOA_MASTER_VOLUME='100',
-                LOA_SETTINGS_CODES='0 1 0 0 0 1 0 0 0 0 0 0 0 0 0')
+                LOA_SETTINGS_CODES='0 1 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0')
             for name in ('LOA_ONLINE_PORT','LOA_ONLINE_TOKEN'):env.pop(name,None)
             out=ROOT/'private/f1-menu-review';out.mkdir(exist_ok=True)
             result=subprocess.run([str(exe),str(work),str(out)],cwd=work,env=env,capture_output=True,text=True,timeout=90)

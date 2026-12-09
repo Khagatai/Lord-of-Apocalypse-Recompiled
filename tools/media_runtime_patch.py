@@ -1,15 +1,81 @@
-"""Correct the pinned runtime's truncated PSMF header clock in a private copy."""
+"""Apply the title's movie timing and audio corrections to pinned, private runtime copies."""
 import hashlib
 from pathlib import Path
 
 PINNED_MPEG_SHA256='2a8e29fe71fcbe526f2a11f05a582bd3c463811c1b280020288db01f657c0b83'
 PINNED_AUDIO_SHA256='08a7325a1dc380840c462534c3a47c1c65d8afa3d30e71bc54839edde87b7b5d'
+PINNED_PRODUCER_SHA256='0182faff23b6b90a832c4736a841fb271cc51eb74680ef1bc5e8e68dea4737bf'
+PINNED_MPEG_HLE_SHA256='4e50d26cf78fda67ce965b6121ac07c8b62f3f1c685971d4fcde388aed7efe8d'
 BEFORE='''    return ((int64_t)MEM_R8(a) << 32) | ((int64_t)MEM_R8(a+1) << 24) | ((int64_t)MEM_R8(a+2) << 16) |
            ((int64_t)MEM_R8(a+3) << 8) | (int64_t)MEM_R8(a+4);'''
 # Matches the pinned PPSSPP Core/HW/MediaEngine.h getMpegTimeStamp and
 # the framework's own hle_mpeg.c psmf_be_timestamp. No guessed title offset.
 AFTER='''    return ((int64_t)MEM_R8(a) << 36) | ((int64_t)MEM_R8(a+1) << 32) | ((int64_t)MEM_R8(a+2) << 24) |
            ((int64_t)MEM_R8(a+3) << 16) | ((int64_t)MEM_R8(a+4) << 8) | (int64_t)MEM_R8(a+5);'''
+
+def apply_picture_clock(text):
+    # The RGB movie player reads the AU back after sceMpegAvcDecode. At the
+    # second timed opening picture PPSSPP starts returning the end of the
+    # decoded picture's period. Keep the presentation probe on the picture
+    # start so changing the guest return cannot improve telemetry by itself.
+    changes = [
+        ('    int64_t lastAuPts;', '''    struct {
+        int stampFrame;
+        int lastFrame;
+        int64_t stampPts;
+        int64_t picturePts;
+        int duration;
+    } pictureClock;
+    int64_t lastAuPts;'''),
+        ('    ctx->videoPts = 0; ctx->audioPts = 0;', '''    memset(&ctx->pictureClock, 0, sizeof(ctx->pictureClock));
+    ctx->videoPts = 0; ctx->audioPts = 0;'''),
+        ('    ctx->isAnalyzed = 0;\n    ctx->feedShort', '''    memset(&ctx->pictureClock, 0, sizeof(ctx->pictureClock));
+    ctx->isAnalyzed = 0;
+    ctx->feedShort'''),
+        ('    ctx->videoPts = ctx->firstTimestamp;', '''    memset(&ctx->pictureClock, 0, sizeof(ctx->pictureClock));
+    ctx->videoPts = ctx->firstTimestamp;'''),
+        ('    int gotFrame = 0;\n#ifdef SR_SDL3VK', '''    int gotFrame = 0;
+    int64_t picturePts = -1;
+#ifdef SR_SDL3VK'''),
+        ('            loa_movie_caption_picture(ctx->headerAddr,', '''            picturePts = loa_movie_picture_pts(ctx, info.has_pts, info.pts, au_read_pts(auAddr));
+            if (picturePts >= 0)
+                au_write_pts(auAddr, 0, picturePts + ctx->pictureClock.duration);
+            loa_movie_caption_picture(ctx->headerAddr,'''),
+        ('        int64_t auPts = au_read_pts(auAddr);\n        sr_psmf_av_note_video_delivery(buffer, bytes, auPts, auPts >= 0);',
+         '        sr_psmf_av_note_video_delivery(buffer, bytes, picturePts, picturePts >= 0);'),
+        ('/* AvcDecode(mpeg, auAddr, frameWidth, bufferAddr, initAddr):', '''static int64_t loa_movie_picture_pts(Mpeg *ctx, int hasPts, int64_t decoderPts, int64_t inputPts) {
+    int frame = ctx->h264Frames;
+    if (ctx->pictureClock.lastFrame != frame - 1)
+        memset(&ctx->pictureClock, 0, sizeof(ctx->pictureClock));
+    if (hasPts && decoderPts >= 0) {
+        if (ctx->pictureClock.stampFrame) {
+            int64_t frames = frame - ctx->pictureClock.stampFrame;
+            int64_t span = decoderPts - ctx->pictureClock.stampPts;
+            ctx->pictureClock.duration = span == frames * videoTimestampStep ? videoTimestampStep : 0;
+        }
+        ctx->pictureClock.stampFrame = frame;
+        ctx->pictureClock.stampPts = decoderPts;
+        ctx->pictureClock.picturePts = decoderPts;
+    } else if (ctx->pictureClock.stampFrame) {
+        ctx->pictureClock.picturePts += videoTimestampStep;
+    } else {
+        ctx->pictureClock.picturePts = inputPts;
+    }
+    ctx->pictureClock.lastFrame = frame;
+    return ctx->pictureClock.picturePts;
+}
+
+/* AvcDecode(mpeg, auAddr, frameWidth, bufferAddr, initAddr):'''),
+    ]
+    for before, after in changes:
+        if text.count(before) != 1:
+            raise ValueError('Movie picture clock anchor differs: ' + before[:60])
+        text = text.replace(before, after)
+    start = text.index('uint32_t mpeg_avc_decode(')
+    pointer_check = '!sr_guest_span_readable(auAddr, 24u)'
+    pos = text.index(pointer_check, start)
+    return text[:pos] + '(auAddr & 3u) || !sr_guest_span_writable(auAddr, 24u) || ' + text[pos:]
+
 
 def render(source,*,experimental_audio_clock=False):
     if hashlib.sha256(source).hexdigest()!=PINNED_MPEG_SHA256:
@@ -27,17 +93,26 @@ def render(source,*,experimental_audio_clock=False):
             loa_movie_caption_picture(ctx->headerAddr, (uint32_t)ctx->h264Frames,
                 buffer, width, (uint32_t)info.width, (uint32_t)info.height, ctx->pixelMode);
         }''')
+    text=apply_picture_clock(text)
     anchor='            ctx->audioAusOut++;'
     if text.count(anchor)!=1:raise ValueError('Audio provenance anchor differs')
     text=text.replace(anchor,'''            if(getenv("LOA_MOVIE_TIMING") && !ctx->audioAusOut)
                 fprintf(stderr,"LOA_AUDIO_ORIGIN: header=%lld pts=%lld raw_pts=%lld valid=%u\\n",
                     (long long)ctx->firstTimestamp,(long long)au.pts,(long long)au.raw_pts,(unsigned)au.has_pts);
 '''+anchor)
-    # Rejected for normal builds: the source-clock candidate caused >500 ms
-    # native audio starvation despite passing isolated clock tests. Keep the
-    # explicit diagnostic reproduction; do not equate that unit pass with a
-    # successful game fix (private/audio-source-clock-01).
-    if not experimental_audio_clock:return text
+    # Preserve the older head-of-packet diagnostic. Normal builds use the
+    # timestamp inside the byte range consumed by this particular ATRAC block.
+    if not experimental_audio_clock:
+        text=text.replace('ctx->audioDemux = sr_psmf_producer_open_stream(0);',
+                          'ctx->audioDemux = loa_movie_audio_demux();')
+        text=text.replace('static void mpeg_audio_open(Mpeg *ctx, int streamNum) {',
+                          'extern SrPsmfProducer *loa_movie_audio_demux(void);\nstatic void mpeg_audio_open(Mpeg *ctx, int streamNum) {')
+        start=text.index('uint32_t mpeg_get_atrac_au(')
+        end=text.index('    if (mpeg_stream_skipped(ctx, sid))', start)
+        getter=text[start:end]
+        before='int64_t pts = ctx->audioPts + ctx->firstTimestamp;'
+        if getter.count(before)!=1:raise ValueError('Movie ATRAC getter clock anchor differs')
+        text=text[:start]+getter.replace(before, 'int64_t pts = ctx->audioPts + ctx->firstTimestamp - audioTimestampStep;')+text[end:]
     # PPSSPP's MediaEngine::getNextAudioFrame follows the PES audio clock;
     # sceMpegAtracDecode writes that decoded clock back into the caller's AU.
     # Preserve each sparse source timestamp through the FIFO, extrapolating
@@ -79,7 +154,62 @@ def prepare(framework,output):
     if not output.exists() or output.read_bytes()!=data:output.write_bytes(data)
     return dict(upstream_sha256=PINNED_MPEG_SHA256,generated_sha256=hashlib.sha256(data).hexdigest(),
         adapter_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-        correction='six-byte-PSMF-header-timestamps',experimental_audio_clock=False)
+        correction='PSMF-header-and-decoded-movie-access-unit-clocks',experimental_audio_clock=False)
+
+
+def prepare_movie_support(framework, output):
+    root = Path(framework) / 'src/rt'
+    output = Path(output)
+    reports = {}
+    for name, expected in [('psmf_producer.c', PINNED_PRODUCER_SHA256), ('hle_mpeg.c', PINNED_MPEG_HLE_SHA256)]:
+        data = (root / name).read_bytes()
+        if hashlib.sha256(data).hexdigest() != expected:
+            raise ValueError('Pinned movie source differs: ' + name)
+        text = data.decode('utf-8')
+        if name == 'hle_mpeg.c':
+            # PPSSPP sceMpegGetAvcAu / sceMpegGetAtracAu successful-call cost.
+            # Preserve both the no-data wait and the error path.
+            wait = 'sched_delay_current(r == 0x80618001u ? 8000u : 3000u);'
+            if text.count(wait) != 2:
+                raise ValueError('Movie access-unit scheduler anchor differs')
+            text = text.replace(wait, 'sched_delay_current(r == 0 ? 100u : (r == 0x80618001u ? 8000u : 3000u));')
+        else:
+            text = text.replace('struct SrPsmfProducer {', 'struct SrPsmfProducer {\n    int movieAudioClock;')
+            anchor = '    au.raw_dts = au.has_dts ? m->dts : au.raw_pts;'
+            text = text.replace(anchor, '''    /* PPSSPP BufferQueue consumes a timestamp in [head, head + len).
+     * An ATRAC block can straddle two PES packets. Only the movie player's
+     * audio reader requests these semantics; other consumers keep theirs. */
+    int consumedMarks = 0;
+    if (p->movieAudioClock && kind == SR_PSMF_AU_AUDIO) {
+        au.has_pts = 0;
+        au.raw_pts = 0;
+        for (; consumedMarks < t->nmarks; ++consumedMarks) {
+            const PtsMark *mark = &t->mark[consumedMarks];
+            if (mark->start >= t->head + len) break;
+            if (mark->start >= t->head && mark->has_pts && mark->pts && !au.has_pts) {
+                au.raw_pts = mark->pts;
+                au.has_pts = 1;
+            }
+        }
+    }
+'''+anchor)
+            anchor = "    /* This AU commenced in the head mark's packet"
+            text = text.replace(anchor, '''    for (int i = 0; i < consumedMarks; ++i)
+        t->mark[i].has_pts = 0;
+'''+anchor)
+            text += '''
+SrPsmfProducer *loa_movie_audio_demux(void) {
+    SrPsmfProducer *producer = sr_psmf_producer_open_stream(0);
+    if (producer) producer->movieAudioClock = 1;
+    return producer;
+}
+'''
+        generated = text.encode('utf-8')
+        path = output / name
+        if not path.exists() or path.read_bytes() != generated:
+            path.write_bytes(generated)
+        reports[name] = dict(upstream_sha256=expected, generated_sha256=hashlib.sha256(generated).hexdigest())
+    return reports
 
 def render_audio(source):
     if hashlib.sha256(source).hexdigest()!=PINNED_AUDIO_SHA256:

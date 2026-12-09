@@ -198,10 +198,57 @@ int hle_dispatch_guest_scoped(CpuState *s,uint32_t fn,const char *owner,uint32_t
     else if(event==12)data_confirm++;
     return 0;
 }
+/* Deterministic transport for these ordering checks only. Both real socket
+ * peers below still exercise the normal protocol and callbacks. */
+static const uint8_t fixture_mac[6]={2,0,0,0,0,9};
+static const uint32_t fixture_seq[]={UINT32_MAX,0,UINT32_MAX,0,1,2,1,3};
+static unsigned fixture_reads,fixture_acks;
+static int fixture_recv(NkAdhocTransport *t,int h,uint8_t mac[6],uint16_t *port,
+                        void *buf,uint32_t cap,uint32_t *len) {
+    (void)t;(void)h;
+    if(fixture_reads==sizeof fixture_seq/sizeof fixture_seq[0])return NK_NET_AGAIN;
+    assert(cap>=17);
+    uint8_t *p=buf;uint32_t seq=fixture_seq[fixture_reads++];
+    memcpy(mac,fixture_mac,6);*port=32123;*len=17;
+    memcpy(p,"LOAM",4);p[4]=16;put32(p+5,seq);put32(p+9,4);put32(p+13,seq);
+    return NK_NET_OK;
+}
+static int fixture_send(NkAdhocTransport *t,int h,const uint8_t mac[6],uint16_t port,
+                        const void *buf,uint32_t len) {
+    (void)t;(void)h;
+    const uint8_t *p=buf;
+    assert(!memcmp(mac,fixture_mac,6) && port==32123 && len==13 && p[4]==17);
+    assert(fixture_acks<sizeof fixture_seq/sizeof fixture_seq[0]);
+    assert(u32le(p+5)==fixture_seq[fixture_acks++]);
+    return NK_NET_OK;
+}
+static void check_matching_delivery(void) {
+    NkAdhocTransportOps ops={.pdp_send=fixture_send,.pdp_recv=fixture_recv};
+    NkAdhocTransport transport={&ops};
+    Matching *m=&net.contexts[0];
+    net.transport=&transport;net.state=1;net.peer_n=1;memcpy(net.peers[0].mac,fixture_mac,6);
+    m->mode=2;m->ping_due=m->timeout=UINT64_MAX;
+    MatchPeer *peer=match_peer(m,fixture_mac,1);assert(peer);peer->state=4;
+    m->event_n=15;
+    matching_poll(NULL,m);
+    assert(m->event_n==15 && fixture_reads==0);
+    m->event_n=0;
+    matching_poll(NULL,m);
+    const uint32_t expected[]={UINT32_MAX,0,1,2,3};
+    assert(fixture_reads==8 && fixture_acks==8 && m->event_n==5);
+    for(unsigned i=0;i<m->event_n;i++)
+        assert(m->events[i].kind==11 && u32le(m->events[i].data)==expected[i]);
+    m->event_n=16;
+    net.state=0;
+    matching_poll(NULL,m);
+    assert(m->event_n==17 && m->events[16].kind==8 && !peer->state);
+    memset(&net,0,sizeof net);
+}
 int main(int argc,char **argv) {
     assert(argc==3);
     role=(unsigned)atoi(argv[1]);
     began=GetTickCount64();
+    check_matching_delivery();
     main_fiber=ConvertThreadToFiber(NULL);
     assert(main_fiber);
     g_mem=calloc(1,0x04000000);

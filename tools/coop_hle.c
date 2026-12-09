@@ -38,7 +38,8 @@ typedef struct  {
     uint8_t mac[6];
     uint16_t port;
     uint64_t seen;
-    uint32_t pending_seq,pending_len;
+    uint32_t received_seq,pending_len;
+    int has_received_seq;
     uint8_t pending[MAX_OPTION];
     uint64_t retry_at;
     unsigned retries;
@@ -57,7 +58,8 @@ typedef struct  {
     uint64_t hello_due,ping_due,timeout,parent_first_at;
     uint8_t parent[6];
     MatchPeer peers[MAX_MATCH_PEERS];
-    MatchEvent events[16];
+    /* A transport shutdown can report every peer leaving before callbacks run. */
+    MatchEvent events[16 + MAX_MATCH_PEERS];
     unsigned event_n;
 }
 Matching;
@@ -607,7 +609,7 @@ static unsigned match_members(Matching *m) {
     return count;
 }
 static void match_event(Matching *m,unsigned kind,const uint8_t mac[6],const void *data,unsigned len) {
-    if(len>MAX_OPTION || m->event_n>=16) {
+    if(len>MAX_OPTION || m->event_n>=sizeof m->events / sizeof m->events[0]) {
         fprintf(stderr,"SEMANTIC_BOUNDARY: native matching event queue overflow\n");
         exit(1);
     }
@@ -649,6 +651,9 @@ static void matching_poll(CpuState *s,Matching *m) {
         m->ping_due=sched_vtime_deadline_after(m->keepalive_interval);
     }
     for(unsigned input=0;input<32;input++) {
+        /* An accept can enqueue two callbacks. Leave the next datagram in
+         * transport until the guest has room to receive both in order. */
+        if(m->event_n >= 15)return;
         uint8_t packet[NK_RELAY_PDP_MAX],mac[6];
         uint16_t port;
         uint32_t len=0;
@@ -707,9 +712,13 @@ static void matching_poll(CpuState *s,Matching *m) {
             memset(p,0,sizeof *p);
         }
         else if(op==16 && p->state==4) {
-            /* Duplicate sequence numbers are acknowledged without redelivery. */ if(seq!=p->pending_seq || !p->pending_seq) {
+            /* One outstanding send per peer. An older retransmission can
+             * arrive after its successor. ACK it again without redelivery. */
+            uint32_t advance=seq-p->received_seq;
+            if(!p->has_received_seq || (advance && advance<0x80000000u)) {
                 match_event(m,11,mac,data,bytes);
-                p->pending_seq=seq;
+                p->received_seq=seq;
+                p->has_received_seq=1;
             }
             match_send(m,mac,port,17,seq,NULL,0);
         }
@@ -721,6 +730,7 @@ static void matching_poll(CpuState *s,Matching *m) {
     for(unsigned i=0;i<MAX_MATCH_PEERS;i++) {
         MatchPeer *p=&m->peers[i];
         if(!p->state)continue;
+        if(m->event_n >= 16)return;
         int present=0;
         for(unsigned n=0;n<net.peer_n;n++)present|=!memcmp(net.peers[n].mac,p->mac,6);
         if(!present || now-p->seen>m->timeout) {

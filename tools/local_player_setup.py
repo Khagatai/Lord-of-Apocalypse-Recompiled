@@ -89,7 +89,10 @@ def base_outputs():
     return (title.CONFIG['module']['file'], title.CONFIG['dynamic_modules']['libfont']['file'],
             'private/native-release/lordofapocalypse/lordofapocalypse.exe',
             'private/native-release/lordofapocalypse/lordofapocalypse_image.bin',
+            'private/native-release/lordofapocalypse/host-ui-build.json',
             'private/translation/text-pass-16-image/LordOfApocalypse-English-WIP.iso',
+            'private/translation/text-pass-16-image/result.json',
+            'private/translation/movie-captions/result.json',
             'private/translation/movie-captions/captions.bin')
 
 
@@ -239,6 +242,10 @@ def prepare_base(image, jobs, expected, records, work, fingerprints):
     setup_cache(work,'image',image_inputs,english,'build-iso-english-v1',
                 {'message_recipe_sha256':records['messages']['sha256'],'render_recipe_sha256':sha(rendered/'result.json')})
     setup_progress.emit('archives')
+    if report.is_file() and json.loads(report.read_text()).get('scope') == 'HD source archives':
+        # A setup with the alternate translation could have prepared only these
+        # two archives. Regenerate the owned stage to supply its playable ISO.
+        reset_cache(english, 'build-iso-english-v1')
     if not report.is_file():
         if english.exists():
             owner=json.loads((english/'owner.json').read_text())

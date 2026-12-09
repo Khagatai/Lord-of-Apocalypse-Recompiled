@@ -198,10 +198,16 @@ static void initialize(void) {
     initialized=1; choices[5]=1;
     const char *text=getenv("LOA_SETTINGS_CODES");
     int parsed[COUNT];
-    if(text && sscanf(text,"%d %d %d %d %d %d %d %d %d %d %d %d %d %d %d",
-      &parsed[0],&parsed[1],&parsed[2],&parsed[3],&parsed[4],&parsed[5],&parsed[6],
-      &parsed[7],&parsed[8],&parsed[9],&parsed[10],&parsed[11],&parsed[12],&parsed[13],&parsed[14])==COUNT) {
-        int valid=1; for(int i=0;i<COUNT;i++) if(parsed[i]<0 || parsed[i]>=lengths[i]) valid=0;
+    if(text) {
+        int valid=1;
+        for(int i=0;i<COUNT;i++) {
+            while(*text==' '||*text=='\t')text++;
+            char *end;long code=strtol(text,&end,10);
+            if(end==text||code<0||code>=lengths[i]){valid=0;break;}
+            parsed[i]=(int)code;text=end;
+        }
+        while(*text==' '||*text=='\t')text++;
+        if(*text)valid=0;
         if(valid) memcpy(choices,parsed,sizeof choices);
     }
     memcpy(saved,choices,sizeof choices); memcpy(initial,choices,sizeof choices);
@@ -217,9 +223,9 @@ static void submit(int want_restart) {
     char data[400];
     if(!folder[0]) { strcpy(notice,"Start through LordOfApocalypse.exe to save preferences or restart."); return; }
     sequence++;
-    snprintf(data,sizeof data,"{\"sequence\":%u,\"restart\":%s,\"codes\":[%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d]}",
-      sequence,want_restart?"true":"false",choices[0],choices[1],choices[2],choices[3],choices[4],choices[5],
-      choices[6],choices[7],choices[8],choices[9],choices[10],choices[11],choices[12],choices[13],choices[14]);
+    size_t used=(size_t)snprintf(data,sizeof data,"{\"sequence\":%u,\"restart\":%s,\"codes\":[",sequence,want_restart?"true":"false");
+    for(int i=0;i<COUNT;i++)used+=(size_t)snprintf(data+used,sizeof data-used,"%s%d",i?",":"",choices[i]);
+    snprintf(data+used,sizeof data-used,"]}");
     if(!write_message(L"settings-request.json",data)) { strcpy(notice,"Could not write settings request. Preferences were not saved."); return; }
     pending=1; restart=want_restart; deadline=GetTickCount64()+10000;
     strcpy(notice,"Saving settings...");

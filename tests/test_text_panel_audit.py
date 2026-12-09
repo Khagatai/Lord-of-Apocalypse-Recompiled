@@ -14,6 +14,19 @@ spec.loader.exec_module(audit)
 
 
 class TextPanelAuditTests(unittest.TestCase):
+    def test_quest_buffer_counts_invisible_formatting_and_line_framing(self):
+        table = GlyphTable(tuple(range(128)))
+        # The counter can draw both lines, but the camp copy must also contain
+        # the colour command, row prefixes, line break and final terminator.
+        lines = ((0xfffa, 255, 255, 255, 65, 0xfffe), (0xfff9, 66, 0xffff))
+        raw = Bundle(1, (0,), b'', (Message((0xffff, 1, 0, 0), lines).build(),)).build()
+        profile = dict(resource_id='00040d9e', name='quest', ranges=[[0, 0]],
+                       width=216, rows=9, reflow=True, encoded_word_limit=11)
+        self.assertEqual(validate(raw, table, 0x40d9e, [profile]), 1)
+        profile['encoded_word_limit'] = 10
+        with self.assertRaisesRegex(ValueError, 'encoded text buffer'):
+            validate(raw, table, 0x40d9e, [profile])
+
     def test_icons_count_and_dynamic_substitutions_require_review(self):
         table = GlyphTable(tuple(range(128)))
         message = Message((65535, 0, 0, 0), (

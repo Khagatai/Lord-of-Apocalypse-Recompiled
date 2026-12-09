@@ -3,11 +3,12 @@ import json
 from pathlib import Path
 
 from item_description_layout import width
+from equipment_description_layout import encoded_panel_words, equipment_width
 from mes_codec import Bundle, Message
 from mes_tokens import message_template
 
 
-def measurements(message, table, runtime_widths=None):
+def measurements(message, table, runtime_widths=None, measure=width, icon_width=12):
     runtime_widths = runtime_widths or {}
     lines, commands = message_template(message, table)
     def key(command):return ':'.join(f'{word:04x}' for word in command)
@@ -15,10 +16,10 @@ def measurements(message, table, runtime_widths=None):
                  if command[0] not in (0xfffa, 0xfff9, 0xfff4) and key(command) not in runtime_widths]
     advances = []
     for line in lines:
-        advance = width(line)
+        advance = measure(line)
         for index, command in enumerate(commands):
             if command[0] == 0xfff4:
-                advance += line.count(f'<cmd:{index}>') * 12
+                advance += line.count(f'<cmd:{index}>') * icon_width
             elif key(command) in runtime_widths:
                 advance += line.count(f'<cmd:{index}>') * runtime_widths[key(command)]
         advances.append(advance)
@@ -58,7 +59,12 @@ def validate(raw, table, resource_id, profiles=None):
             continue
         message = Message.parse(bundle.blocks[block])
         for profile in candidates:
-            lines, advances, uncertain = measurements(message, table, profile.get('runtime_command_widths'))
+            if ('encoded_word_limit' in profile and
+                    encoded_panel_words(message) > profile['encoded_word_limit']):
+                raise ValueError(f'{identity}:{index} exceeds the encoded text buffer')
+            measure = equipment_width if profile.get('reflow') else width
+            lines, advances, uncertain = measurements(message, table, profile.get('runtime_command_widths'), measure,
+                                                       profile.get('icon_width', 12))
             if uncertain:
                 raise ValueError(f'{identity}:{index} needs measured runtime control widths')
             if max(advances) > profile['width'] or len(lines) > profile['rows']:

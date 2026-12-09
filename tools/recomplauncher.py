@@ -55,6 +55,7 @@ def output_files(root=ROOT):
         'private/native-release/lordofapocalypse/host-ui-build.json',
         'private/translation/text-pass-16-image/LordOfApocalypse-English-WIP.iso',
         'private/translation/text-pass-16-image/result.json',
+        'private/translation/movie-captions/result.json',
         'private/translation/movie-captions/captions.bin')]
 
 def preparation_command(image,args):

@@ -3,7 +3,7 @@
  * reject stale worker results by changing every entry's content generation. */
 unsigned loa_live_capabilities(void) {
     if(!s_ready||!s_dev||!loa_live_present||!loa_live_fsr)return 0;
-    unsigned mask=(1u<<1)|(1u<<2)|(1u<<3)|(1u<<4)|(1u<<5)|(1u<<6)|(1u<<7)|(1u<<9)|(1u<<10)|(1u<<11)|(1u<<12)|(1u<<14);
+    unsigned mask=(1u<<1)|(1u<<2)|(1u<<3)|(1u<<4)|(1u<<5)|(1u<<6)|(1u<<7)|(1u<<9)|(1u<<10)|(1u<<11)|(1u<<12)|(1u<<14)|(1u<<15);
     char error[4];if(loa_live_present(8,0,error,sizeof error)>=2)mask|=1u<<8;
     if(s_repl)mask|=1u<<13;
     return mask;
@@ -12,9 +12,9 @@ int loa_live_texture(int index,int code,char *error,size_t capacity) {
     int af[]={0,2,4,8,16};
     if(!s_ready||!s_dev)return 0;
     if(index==8&&(code<0||code>4))return 0;
-    if((index==9||index==13)&&(code<0||code>1))return 0;
+    if((index==9||index==13||index==15)&&(code<0||code>1))return 0;
     if(index==12&&(code<0||code>5))return 0;
-    if(index!=8&&index!=9&&index!=12&&index!=13)return 0;
+    if(index!=8&&index!=9&&index!=12&&index!=13&&index!=15)return 0;
     if(index==8) {
         int limit=loa_live_present(8,0,error,capacity);
         if(af[code]>limit){snprintf(error,capacity,"This GPU supports at most %dx texture filtering.",limit);return 0;}
@@ -52,6 +52,7 @@ int loa_live_texture(int index,int code,char *error,size_t capacity) {
         s_loa_mips=(s_xs_factor||s_repl)!=0;
     }
     if(index==13)loa_live_pack_enabled=code;
+    if(index==15)loa_mip_filter=code;
     fprintf(stderr,"LOA_LIVE: texture index=%d choice=%d; pending work drained and cached generations invalidated\n",index,code);
     return 1;
 }

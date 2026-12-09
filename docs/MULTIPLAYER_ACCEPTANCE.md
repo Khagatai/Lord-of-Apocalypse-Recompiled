@@ -1,5 +1,13 @@
 # Multiplayer validation matrix
 
+## Reliable matching callbacks on Windows
+
+A delayed duplicate of a reliable matching message could arrive after its successor and reach the game twice. The receiver now compares message sequence numbers across wraparound, acknowledges retries and delivers each accepted message once. The polling loop also leaves incoming messages in the transport when the game callback queue lacks room. It reserves space for peer departures during teardown.
+
+The local callback regression covers reordered retries, 32-bit wraparound, acknowledgement, callback queue pressure and disconnect delivery. Both Windows transport harnesses passed. Two native game instances also exchanged and acknowledged 768-byte game messages in the guild room at 30/30 and 60/60 over loopback WebRTC. In the 30 FPS script, confirming on both PCs at the same instant could create two separate rooms. The successful route let the host advertise before the guest selected the room.
+
+For the reported Steam freeze, use the same tester build on both PCs. Run one mission at 60/60, from both players readying up through loading, combat, rewards and return. Repeat at 30/30 with the same host and mission. If one side freezes, record which side and the approximate time, and export an F1 report from each responsive client. The local matching tests exercise neither long-distance Steam transport nor a complete shared mission.
+
 The guild-hall starvation correction is installed in the source project. The source
 project's normal Start-Game.cmd uses the rebuilt networking runtime; tester
 installation folders are not modified automatically. A separate local candidate

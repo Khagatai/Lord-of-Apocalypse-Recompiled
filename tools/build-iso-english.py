@@ -15,6 +15,7 @@ from mes_codec import GlyphTable
 from message_recipe import reconstruct_bundle
 from texture_text import reconstruct
 from title_description_layout import fit_title_text
+from equipment_description_layout import fit_equipment_details
 from orb_description_layout import fit_orb_descriptions
 from companion_name_layout import fit_companion_names
 from text_panel_layout import validate as validate_panel_layout
@@ -66,6 +67,8 @@ def main():
             rebuilt=fit_companion_names(rebuilt,table)
             digest=hashlib.sha256(rebuilt).hexdigest()
         if kind=='message':
+            rebuilt=fit_equipment_details(rebuilt,table,key[1])
+            digest=hashlib.sha256(rebuilt).hexdigest()
             validate_panel_layout(rebuilt,table,key[1])
         identity=key[0],key[2],key[1],original_hashes[key]
         replacements[identity]=rebuilt;expected[key]=digest

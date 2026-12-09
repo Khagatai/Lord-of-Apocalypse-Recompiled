@@ -192,6 +192,7 @@
       ],
       "width": 144,
       "rows": 5,
+      "reflow": true,
       "evidence": "docs/UI_LAYOUT.md; native inventory panels"
     },
     {
@@ -385,6 +386,7 @@
       ],
       "width": 144,
       "rows": 5,
+      "reflow": true,
       "evidence": "docs/UI_LAYOUT.md; native inventory panels"
     },
     {
@@ -415,6 +417,7 @@
     },
     {
       "name": "crafting-orb-description",
+      "reflow": true,
       "resource_id": "00040da0",
       "ranges": [
         [
@@ -1207,6 +1210,116 @@
       "evidence": "reported God Mark crafting panel; stat row below description"
     },
     {
+      "name": "battle-art-description",
+      "reflow": true,
+      "resource_id": "00040da0",
+      "ranges": [
+        [
+          30,
+          59
+        ],
+        [
+          419,
+          423
+        ]
+      ],
+      "width": 144,
+      "rows": 6,
+      "evidence": "Battle Art detail panel below the level indicator in the Turnslash capture"
+    },
+    {
+      "name": "hiring-weapon-description",
+      "resource_id": "00040d75",
+      "ranges": [
+        [
+          544,
+          544
+        ],
+        [
+          546,
+          546
+        ],
+        [
+          548,
+          548
+        ],
+        [
+          550,
+          550
+        ],
+        [
+          552,
+          552
+        ],
+        [
+          554,
+          554
+        ],
+        [
+          556,
+          556
+        ]
+      ],
+      "width": 246,
+      "rows": 12,
+      "reflow": true
+    },
+    {
+      "name": "magic-description",
+      "resource_id": "00040da0",
+      "ranges": [
+        [
+          527,
+          533
+        ],
+        [
+          541,
+          547
+        ]
+      ],
+      "width": 144,
+      "rows": 10,
+      "reflow": true
+    },
+    {
+      "name": "assist-attack-description",
+      "resource_id": "00040da0",
+      "ranges": [
+        [
+          61,
+          61
+        ],
+        [
+          338,
+          338
+        ]
+      ],
+      "width": 144,
+      "rows": 6,
+      "reflow": true
+    },
+    {
+      "name": "ultimate-card-effect",
+      "resource_id": "00040da1",
+      "ranges": [
+        [
+          20,
+          28
+        ],
+        [
+          32,
+          32
+        ],
+        [
+          35,
+          35
+        ]
+      ],
+      "width": 144,
+      "rows": 3,
+      "reflow": true
+    },
+    {
       "name": "quest-delivery-dialogue",
       "resource_id": "00040d7c",
       "ranges": [
@@ -1222,6 +1335,349 @@
         "efe0:0000": 282,
         "efe1:0000": 36
       }
+    },
+    {
+      "name": "quest-description",
+      "resource_id": "00040d9e",
+      "ranges": [
+        [
+          804,
+          1004
+        ]
+      ],
+      "width": 216,
+      "rows": 9,
+      "reflow": true,
+      "encoded_word_limit": 200,
+      "wording_file": "quest-description-wording.json",
+      "evidence": "Quest Counter page 3: origin x=231, right frame x=455. Camp Menu / Quest Details copies 200 uint16 words from the first glyph. Count line lengths, control operands and terminators."
+    },
+    {
+      "name": "monster-name",
+      "resource_id": "00040d9f",
+      "ranges": [
+        [
+          0,
+          132
+        ],
+        [
+          272,
+          272
+        ],
+        [
+          274,
+          274
+        ],
+        [
+          276,
+          276
+        ],
+        [
+          278,
+          278
+        ],
+        [
+          280,
+          280
+        ],
+        [
+          282,
+          282
+        ],
+        [
+          284,
+          284
+        ],
+        [
+          286,
+          286
+        ],
+        [
+          288,
+          288
+        ],
+        [
+          290,
+          290
+        ],
+        [
+          292,
+          292
+        ],
+        [
+          294,
+          294
+        ],
+        [
+          296,
+          296
+        ],
+        [
+          298,
+          298
+        ],
+        [
+          300,
+          300
+        ],
+        [
+          302,
+          302
+        ],
+        [
+          304,
+          304
+        ],
+        [
+          306,
+          306
+        ],
+        [
+          308,
+          308
+        ],
+        [
+          344,
+          344
+        ],
+        [
+          346,
+          346
+        ]
+      ],
+      "width": 160,
+      "rows": 1,
+      "reflow": true,
+      "preserve_tag_spacing": true,
+      "wording_file": "library-wording.json"
+    },
+    {
+      "name": "monster-description",
+      "resource_id": "00040d9f",
+      "ranges": [
+        [
+          133,
+          265
+        ],
+        [
+          273,
+          273
+        ],
+        [
+          275,
+          275
+        ],
+        [
+          277,
+          277
+        ],
+        [
+          279,
+          279
+        ],
+        [
+          281,
+          281
+        ],
+        [
+          283,
+          283
+        ],
+        [
+          285,
+          285
+        ],
+        [
+          287,
+          287
+        ],
+        [
+          289,
+          289
+        ],
+        [
+          291,
+          291
+        ],
+        [
+          293,
+          293
+        ],
+        [
+          295,
+          295
+        ],
+        [
+          297,
+          297
+        ],
+        [
+          299,
+          299
+        ],
+        [
+          301,
+          301
+        ],
+        [
+          303,
+          303
+        ],
+        [
+          305,
+          305
+        ],
+        [
+          307,
+          307
+        ],
+        [
+          309,
+          309
+        ],
+        [
+          345,
+          345
+        ],
+        [
+          347,
+          347
+        ]
+      ],
+      "width": 212,
+      "rows": 4,
+      "reflow": true,
+      "preserve_tag_spacing": true,
+      "wording_file": "library-wording.json"
+    },
+    {
+      "name": "instruction-title",
+      "resource_id": "000410cc",
+      "ranges": [
+        [
+          0,
+          164
+        ]
+      ],
+      "width": 164,
+      "rows": 1,
+      "reflow": true,
+      "preserve_tag_spacing": true,
+      "wording_file": "library-wording.json"
+    },
+    {
+      "name": "instruction-page",
+      "resource_id": "000410cc",
+      "ranges": [
+        [
+          165,
+          329
+        ]
+      ],
+      "width": 200,
+      "rows": 14,
+      "reflow": true,
+      "preserve_tag_spacing": true,
+      "wording_file": "library-wording.json",
+      "icon_width": 16
+    },
+    {
+      "name": "recollection-title",
+      "resource_id": "000410cb",
+      "ranges": [
+        [
+          0,
+          50
+        ],
+        [
+          102,
+          102
+        ]
+      ],
+      "width": 164,
+      "rows": 1,
+      "reflow": true,
+      "preserve_tag_spacing": true,
+      "wording_file": "library-wording.json"
+    },
+    {
+      "name": "recollection-description",
+      "resource_id": "000410cb",
+      "ranges": [
+        [
+          51,
+          101
+        ],
+        [
+          103,
+          103
+        ]
+      ],
+      "width": 198,
+      "rows": 4,
+      "reflow": true,
+      "preserve_tag_spacing": true,
+      "wording_file": "library-wording.json"
+    },
+    {
+      "name": "conquest-location",
+      "resource_id": "00040d44",
+      "ranges": [
+        [
+          0,
+          15
+        ]
+      ],
+      "width": 158,
+      "rows": 1,
+      "reflow": true,
+      "preserve_tag_spacing": true,
+      "wording_file": "library-wording.json"
+    },
+    {
+      "name": "conquest-mission-name",
+      "resource_id": "00040d44",
+      "ranges": [
+        [
+          16,
+          135
+        ]
+      ],
+      "width": 106,
+      "rows": 1,
+      "reflow": true,
+      "preserve_tag_spacing": true,
+      "wording_file": "library-wording.json"
+    },
+    {
+      "name": "conquest-region-description",
+      "resource_id": "00040d44",
+      "ranges": [
+        [
+          265,
+          280
+        ]
+      ],
+      "width": 244,
+      "rows": 11,
+      "reflow": true,
+      "preserve_tag_spacing": true,
+      "wording_file": "library-wording.json"
+    },
+    {
+      "name": "conquest-mission-description",
+      "resource_id": "00040d44",
+      "ranges": [
+        [
+          281,
+          400
+        ]
+      ],
+      "width": 244,
+      "rows": 11,
+      "reflow": true,
+      "preserve_tag_spacing": true,
+      "wording_file": "library-wording.json"
     }
   ],
   "notes": [

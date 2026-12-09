@@ -3,6 +3,7 @@
 #include "overlay/overlay_host.h"
 #include "backend/nk_ui_sdlr.h"
 #include "host_audio.h"
+#include "title_settings_menu.h"
 #include "input_runtime.h"
 #include "nk_ui_draw.h"
 #include "nk_ui_theme.h"
@@ -85,7 +86,7 @@ static void draw(void) {
     assert(left->bounds[0]<vp.pixel_w*.05f&&right->bounds[2]>vp.pixel_w*.95f);
     assert(left->bounds[1]==right->bounds[1]&&left->bounds[3]==right->bounds[3]);
     }
-    for(int n=0;n<15;n++)selector_layout(list,ID(1000+32*n));
+    for(int n=0;n<LOA_SETTINGS_COUNT;n++)selector_layout(list,ID(1000+32*n));
     for(int n=0;n<24;n++)selector_layout(list,ID(2000+32*n));
     selector_layout(list,ID(1600));selector_layout(list,ID(1700));selector_layout(list,ID(1740));
     selector_layout(list,ID(1800));selector_layout(list,ID(1832));
@@ -241,6 +242,10 @@ int __wrap_main(int argc,char **argv) {
     static const char *names[]={"overview","graphics","display","audio","controller","mouse-keyboard","steam-networking","language","help","quit"};
     for(int p=1;p<10;p++){activate(ID(100+p));snapshot(names[p]);}
     activate(ID(101));
+    activate(ID(1000+15*32+9));assert(request("settings","codes",15)==1);ack("settings",1);
+    activate(ID(1000+15*32+6));assert(request("settings","codes",15)==0);ack("settings",1);
+    activate(ID(1000+16*32+9));assert(request("settings","codes",16)==1);ack("settings",1);
+    activate(ID(1000+16*32+6));assert(request("settings","codes",16)==0);ack("settings",1);
     /* Resolution starts at 2x; centre activation does not change it. */
     activate(ID(1000+32+9));assert(request("settings","codes",1)==2);
     assert(nk_ui_focused(ui)==ID(1000+32+7)); /* Focus survives saving and disabled arrows. */

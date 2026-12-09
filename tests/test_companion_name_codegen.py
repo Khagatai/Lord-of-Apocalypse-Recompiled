@@ -41,6 +41,11 @@ class CompanionNameCodegen(unittest.TestCase):
 typedef struct {uint32_t r[32];} CpuState;
 static unsigned char memory[256];
 static uint16_t source[32];
+static unsigned remembered;
+void loa_remember_player_name(uint32_t dst, uint32_t src, unsigned count) {
+    assert(dst == 32 && src == 84 && count == 7);
+    ++remembered;
+}
 #define sr_begin(...) ((void)0)
 '''+guarded+'''
 int main(void) {
@@ -56,6 +61,11 @@ int main(void) {
         assert(memory[31]==0x5a);assert(memory[32+(expected+1)*2]==0x5a);
         if(party)for(unsigned k=50;k<60;k++)assert(memory[k]==0x5a);
     }
+    assert(!remembered);
+    for(unsigned i=0;i<7;i++) source[i]='A'+i;
+    source[7]=0xffff;
+    CpuState slot={{0}};slot.r[6]=32;slot.r[7]=84;slot.r[31]=0x08915a98u;
+    convert(&slot);assert(remembered==1);
     puts("PASS: ten bounded and untouched conversion cases");return 0;
 }
 '''

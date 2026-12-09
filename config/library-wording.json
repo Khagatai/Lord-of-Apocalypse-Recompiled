@@ -1,0 +1,518 @@
+{
+  "00040d9f:199": {
+    "source_sha256": "97aeb9ed2bfb3ac43576ba91a57a26c430392719d6ae3dc430f31139e21c3c84",
+    "text": "A sea serpent said to devour the world. Its body spans the earth; it weighs as much as the sins of the gods."
+  },
+  "00040d9f:209": {
+    "source_sha256": "640ea9117e76d409049f1ca5a61eef44b2ceaeaf72c5e809f689f0dfd634928e",
+    "text": "This spirit dances in the rushing waters of a pure mountain spring. The proud follow its beauty and dissolve into spray."
+  },
+  "00040d9f:212": {
+    "source_sha256": "e68f796a03f513ec72d8924483c4a1cd03d61a6959a529732c40f77457d57a4c",
+    "text": "Corpse magic raised this rotting dragon after a lifetime of suffering. Desire drives it headlong toward its prey."
+  },
+  "00040d9f:215": {
+    "source_sha256": "cc4fc9544f6e5de6b3547588f4e61f17ea9290956eb1f4c8c0d766c7028e24aa",
+    "text": "Shrouded in cloth, it walks the endless night. From the dark it speaks the truth, paid for in flesh and blood."
+  },
+  "00040d9f:232": {
+    "source_sha256": "db4f8e81d5a10ed5e4736b8b5a165287ddf4f207f6549743eba21531eeaf483b",
+    "text": "Facing east, the god beats its drum. The sound fills the sky, gathering thunderclouds in a display of divine power."
+  },
+  "00040d9f:236": {
+    "source_sha256": "866d0eea0b455951cecf7e668c9dc5b42210f0ea8f6763b1d9e68638c7d2412a",
+    "text": "An iron giant that burns all in its path to ash. Even the gods feared it and sealed it in the dark labyrinth."
+  },
+  "00040d9f:239": {
+    "source_sha256": "cc3a7acf7d437d8e6754e00e89373d8c53ababead9bd43a44ca06afc7b416f9b",
+    "text": "This giant of stone commands fire. Its charge splits the earth, and no creature can stand in its way."
+  },
+  "00040d9f:247": {
+    "source_sha256": "1b07a5df0f6fe4be36720ad2383d7b7a480f937baccc2e968deb437a2fee5185",
+    "text": "This evil dragon is said to have eaten the World Tree. Its pitch-black scales shrug off searing flames like a gnat's bite."
+  },
+  "00040d9f:248": {
+    "source_sha256": "6f7b358c65b31f3ea9b6e6d78a95e1d5361530758c9d193fdd86b3452fd01d2b",
+    "text": "On a forgotten battlefield, those who fear the Chaos Dragon Knight's sword are said to join the ranks of the dead."
+  },
+  "000410cc:10": {
+    "source_sha256": "9ef99e7310f799f738f44b948a371d53cd509dbe257e6d94d1b7feb5224bc3f2",
+    "text": "Ultimate Spell Effects"
+  },
+  "000410cc:27": {
+    "source_sha256": "f8e0157b20ad325da80ee6c7ef6ad0ea546788f9e54aa10b5eb4b5ef607acef6",
+    "text": "Recovering from Near Death"
+  },
+  "000410cc:43": {
+    "source_sha256": "3400cb965853ef7b1184f2ba98b69be817890f56a5afdee0565faf27963f9363",
+    "text": "Heaven and Earth Strike"
+  },
+  "000410cc:48": {
+    "source_sha256": "bf2d0cc84d9ce39083ae70db46099b83b8f7b24d114d5c66097713a26544b5d4",
+    "text": "Rending Blade Assault"
+  },
+  "000410cc:75": {
+    "source_sha256": "a2317d791c18550877390703c22573506fe9c3ffab3c1f6df3259c61646a58f0",
+    "text": "Core Drop Chance"
+  },
+  "000410cc:184": {
+    "source_sha256": "3b683b4e4497b05d51475d098abe039ba13e88ebfd9a5083842d6ddaefb3add0",
+    "text": "<cmd:0>Lock onto a downed or stunned foe<cmd:1> and move close. With Twin Blades, Light Sword, Heavy Sword, Battle Axe or Tomahawk, hold <cmd:2>. With War Staff or Spear Rifle, hold <cmd:3>. This <cmd:4>follow-up attack<cmd:5> raises <cmd:6>Pulse but deals heavy damage<cmd:7>. A Spear Rifle with Elements equipped cannot use it."
+  },
+  "000410cc:224": {
+    "source_sha256": "2722fade69b99a369ddcac7c8a9a7a9ccd2ab22c010dec905645a11664c6bfe5",
+    "text": "The heavy <cmd:0>Spear Rifle<cmd:1> slows movement and cannot equip a shield, guard or parry. Hold <cmd:2> <cmd:3>to charge a cartridge<cmd:4>. Hold <cmd:5> to charge an Element. Higher class levels shorten the charge time. You can equip a melee attack in place of Elements."
+  },
+  "000410cc:281": {
+    "source_sha256": "ebef33e9269acd3076b4ccc88789dd8cd2ccadbe039a73608e6c90919fa87ede",
+    "text": "From the northern continent, this fighter left the liberated Kamna cave after hearing you could defeat the dark-possessed. They revel in the feel of steel piercing a monster. Yet their blades are named Grief's Twin Stars. <cmd:0>Weapon: Twin Blades. Battle Art: Flowing Swallow [Ruu=En]. Element: Dark Hollow.<cmd:1>"
+  },
+  "000410cc:282": {
+    "source_sha256": "a0a45e6503e729790827124f6336af78b428891d1386e2d8d1faf6c831a45f73",
+    "text": "After a monster stole something precious, a penniless stranger begged for your help. You discovered a half-demon who volunteered to join your quests in thanks. With uncanny vitality and little fear, this fighter charges in with the beloved Rosy Bear. <cmd:0>Weapon: Heavy Sword. Battle Art: True Supreme Radiant Slash. Element: Freeze Pillar.<cmd:1>"
+  },
+  "000410cc:285": {
+    "source_sha256": "110e0087f69e863fe0423b175f8b32e7b9041b09d3be1c14bf9509342887ff4c",
+    "text": "Receive a Guild Tag and <cmd:0>register its owner as a friend<cmd:1>. They can appear in the Barracks for 1 quest at a time, <cmd:2>at your level or higher<cmd:3> (up to 100). They often <cmd:4>strengthen your Ultimate Spell<cmd:5>. Setting out earns a <cmd:6>Silver Medallion<cmd:7>. Clearing the quest makes future visits likelier. They always visit after chapter progress."
+  },
+  "000410cc:309": {
+    "source_sha256": "21bf5942cd528aa5a002aef6da6f99e67ead92cb65679af6efb211e4440dd04c",
+    "text": "Rain falls without end on this <cmd:0>poison swamp<cmd:1>. They say a venomous snake once took human form to live with the man she loved. When he discovered her secret, he cut her in two. Venom from her fangs poisoned the wetland. The rain that falls here is her sorrow."
+  },
+  "000410cc:315": {
+    "source_sha256": "89841b87144cf283b6b6d2c5965fa1ba6a6938c7a9d82dda8fc67a3bf0423fd4",
+    "text": "Long ago, when humanity ruled even the sky, people built this temple to worship themselves as gods. Their certainty in their own divinity led to a war that ended their age in a single night. The <cmd:0>explosive devices<cmd:1> still inside Niltsa Temple are relics of that war."
+  },
+  "000410cc:320": {
+    "source_sha256": "526c7154df1c89f4f7462e9de189217e0b33281ce59cfe65c8201eca5db24a09",
+    "text": "The rulers chose the tower's guards from many lands. Learn <cmd:0>which attacks work<cmd:1> against <cmd:2>each monster<cmd:3>. Among them lurks <cmd:4>the Death God<cmd:5>. The only man who saw it vanished. He left this note: 'The Death God will kill me. But <cmd:6>darkness will slow him down<cmd:7>. In the dark, I will survive.'"
+  },
+  "000410cc:321": {
+    "source_sha256": "ac9e850ed851b8660d7b7cb6d1f81472fb282f2315decd575783bce20e758e93",
+    "text": "No one knows the full extent of this underground city. Lights still flicker beside its empty streets. Follow them and you discover the city's other face: a labyrinth. Many have entered to conquer it. Few have escaped its winding paths and ancient traps."
+  },
+  "000410cc:129": {
+    "source_sha256": "feb153d3e5e0790d0794da2a49a85b6d2da7e4a7e187b6e2ef51e784c91bea9c",
+    "text": "Neumellow Woods 1"
+  },
+  "000410cc:130": {
+    "source_sha256": "e0301240627ec9dabe65445736f0908552dcad301009f02b6ed42cfb4212499b",
+    "text": "Neumellow Woods 2"
+  },
+  "000410cc:131": {
+    "source_sha256": "4cace405ddf8c6750f198147f35ccfab836412a35a8c2aa021c21cd342e9d801",
+    "text": "Neumellow Woods 3"
+  },
+  "000410cc:132": {
+    "source_sha256": "251c7bc6d72bfc71ac9fb81eb505e0dca59c665c0e2c675a79017e6822a8c564",
+    "text": "Ahbor Desert 1"
+  },
+  "000410cc:133": {
+    "source_sha256": "2184b74fa7ec32bf8ae0e532b4b3332539c2c1d125ffbf2dddc41ffef9b25664",
+    "text": "Ahbor Desert 2"
+  },
+  "000410cc:134": {
+    "source_sha256": "c7e5c833f143b5773d5777f848897de52f44521b1226a52c01e4e30b49288afb",
+    "text": "Ahbor Desert 3"
+  },
+  "000410cc:144": {
+    "source_sha256": "d1381b4d8f56159804f84bc4d87195132f2456c673652194ea750e89cd075d13",
+    "text": "Gurow Bog 1"
+  },
+  "000410cc:145": {
+    "source_sha256": "9e8064e65ab376f10982736de44b239f564d2a05b9a37539abe2329ce4ea7bd1",
+    "text": "Gurow Bog 2"
+  },
+  "000410cc:146": {
+    "source_sha256": "4a588a16a951d7ecc7e68ef740a8345252caf581e5d6288d9117f512f63c957c",
+    "text": "Gurow Bog 3"
+  },
+  "000410cc:147": {
+    "source_sha256": "a77b7899a39fd0c5bee98ab01f33b708b31a4f1d3adaacc0ffc7c50c68275f5c",
+    "text": "Urtbarn Hill 1"
+  },
+  "000410cc:148": {
+    "source_sha256": "5439d0422263f71ef588c71c5b2d6d855546ea40ed4c095a4f8b15926171fc2d",
+    "text": "Urtbarn Hill 2"
+  },
+  "000410cc:149": {
+    "source_sha256": "5d43879cde8c674f0c6e5849812bc58a4c93ece33b2136955e6ae02ba0e6d279",
+    "text": "Urtbarn Hill 3"
+  },
+  "000410cc:153": {
+    "source_sha256": "a4b2d9300e52b59ae58c27481dc37add09878b1244cb84a482259bd7b508753c",
+    "text": "Scarlet Tower 1"
+  },
+  "000410cc:154": {
+    "source_sha256": "0741a39a8634d64bd24fe0e807198ac1b06a33b07380a6c824e5f138bd87c8e2",
+    "text": "Scarlet Tower 2"
+  },
+  "000410cc:155": {
+    "source_sha256": "bb395a5253bdcad2504982e78eb8495c7d561eba9a3efb35e1fc1c64919f6e58",
+    "text": "Scarlet Tower 3"
+  },
+  "000410cc:156": {
+    "source_sha256": "bfaa186efd5b4b3fdf33d407168a7d97f2864a8dadd25e02dab975bac24620cb",
+    "text": "Yormbea Labyrinth 1"
+  },
+  "000410cc:157": {
+    "source_sha256": "33af57120751af3384040c748942b268f5d5441e5886c74a35b81ee10ffbde1a",
+    "text": "Yormbea Labyrinth 2"
+  },
+  "000410cc:158": {
+    "source_sha256": "3e095adc75deb1a30478c82d2f43e26a2d78f930ae0810bd3c3c47d0b2a44534",
+    "text": "Yormbea Labyrinth 3"
+  },
+  "000410cc:159": {
+    "source_sha256": "f40fb7d719c9d3965940aeaa902998201dbc9f6825579ea9ea42a50dc2fe57a2",
+    "text": "Temple Caverns 1"
+  },
+  "000410cc:160": {
+    "source_sha256": "06232d2467f02ff40bda0ee629d20cca17ea1d6cf56ac57557e05004636420ad",
+    "text": "Temple Caverns 2"
+  },
+  "000410cc:161": {
+    "source_sha256": "c6f6930a8cab7d642c4254db4d0c2a15832f7cff924c3ae1764b8cda9989ec9d",
+    "text": "Temple Caverns 3"
+  },
+  "000410cb:2": {
+    "source_sha256": "1575077e65311b14bd7900f03e343b3051430a4dcf658cee52fab31e69beaef3",
+    "text": "The World Begins to Fall"
+  },
+  "000410cb:4": {
+    "source_sha256": "c8a85f55716198cd6f4fee13648fa8283198324cc49e856542b5d458906171ff",
+    "text": "Clash with the Flame God"
+  },
+  "000410cb:7": {
+    "source_sha256": "c6ccc400bb801f42f4d5b18164f097ddf22392cc098441f1e00c4a1ba8a1e634",
+    "text": "The Heavenly One Descends"
+  },
+  "000410cb:9": {
+    "source_sha256": "10e7b3a5cc63a31ae89d3364816d04ab22f2bda87e5d25257b191658b749e062",
+    "text": "Clash with the Sky Emperor"
+  },
+  "000410cb:10": {
+    "source_sha256": "cf56edba860e4a2b146d0ce7350118e4d1b9f706773dec5540d73acf8647675c",
+    "text": "Legend of the Seven Worlds"
+  },
+  "000410cb:11": {
+    "source_sha256": "67419ef7cdcac54085e3a3f746cb2d3c56090002e1b6a59ed7ce703dad3e00d2",
+    "text": "Tablets 2 and 3 Unlocked"
+  },
+  "000410cb:12": {
+    "source_sha256": "468e581c161587225ab9e63fa7fd28e6c5e9d12cc9ddddd446f5848b824c7c10",
+    "text": "The Apostle of the Deep"
+  },
+  "000410cb:16": {
+    "source_sha256": "bb6a7ef058afd888ebf0811ed0bda451a3d5a9baf176922aae688787836497a9",
+    "text": "The Sadistic Rebel"
+  },
+  "000410cb:19": {
+    "source_sha256": "83e0c99706d64bcee0b052de284e5ca93ba8faf653ddbfcb9b4f59257a19d45e",
+    "text": "Wisdom of Judgment"
+  },
+  "000410cb:21": {
+    "source_sha256": "167393e24dffbfa477d662a1593b116cde8deef2bbd6073b055da03af282089a",
+    "text": "The Gale Dragon Knight"
+  },
+  "000410cb:23": {
+    "source_sha256": "700e988c0d5d9ac96b6d8957b569d1cdd232bdfd186c35437fa79a6515a3b6ab",
+    "text": "Tablets 6 and 7 Unlocked"
+  },
+  "000410cb:24": {
+    "source_sha256": "1162a282686d67499a0a28e20347df4dab5e8f6d3e0451106334b97602044876",
+    "text": "The Seven Worlds Connect"
+  },
+  "000410cb:25": {
+    "source_sha256": "7b6070fedbaf317e81bd376d0b3b3746868ceb08ec3bba9b0b63e3441129a1ea",
+    "text": "The Sovereign of Credence"
+  },
+  "000410cb:27": {
+    "source_sha256": "dafe7f16c0ca0b50931b12bc20c60bda30b523601619ffafbe7ffecc6e43fc79",
+    "text": "The Raging Greatsword"
+  },
+  "000410cb:28": {
+    "source_sha256": "5e926cdf02cb87d32c3734ad953b1ea2338e3b439ac8544d02741055587cbe6c",
+    "text": "The Past Is Inevitable"
+  },
+  "000410cb:30": {
+    "source_sha256": "7ce36afd20a9f7527487c87dde73670e6599ba7a18a05bf35b2998ee8ca14818",
+    "text": "The Storm Dragon's Fury"
+  },
+  "000410cb:35": {
+    "source_sha256": "3adc810541eeb4762e2269415fba48c2a1aff81c7d86826708aae41ab3bcfb8d",
+    "text": "The Empty Knight"
+  },
+  "000410cb:54": {
+    "source_sha256": "344fd64f7f8b3a06e73c87f8d02c151e56ec47932384798e2ff1c0a5e05e09fe",
+    "text": "An earthquake shakes Porto Carillo. As the townsfolk murmur, Veddel senses something wrong and hurries to the chapel."
+  },
+  "000410cb:60": {
+    "source_sha256": "5436bd9ddfa0b5aa2e9b01f975e1cd07c9fe2ac195ef8f34aefa398117faa2f6",
+    "text": "Its roar is searing heat, its fangs a flash of light. Born of the sky, the dragon emperor eats fire and returns to earth."
+  },
+  "000410cb:75": {
+    "source_sha256": "0a355824092008f5c7e2a1a06fc901eea12657c8d4b57485dd79d3bc4e349f08",
+    "text": "The Seven Worlds draw near, consumed by Chaos. The Scarlet Tower rises to link them to this world."
+  },
+  "000410cb:76": {
+    "source_sha256": "8037dd9bb18733c770a620af60204627bddb668fbb88ab5729639ec22d0feb55",
+    "text": "I am the god who shares your world. I shall return all worlds to nothing. Come, Lord. It is time to settle this."
+  },
+  "000410cb:78": {
+    "source_sha256": "3ed35f9364537ea33577c4d38d42af488a983ea4a5f48659153684545cca8cbc",
+    "text": "The immortal, hundred-armed soldier rules the labyrinth. It shows no mercy to those who enter without light."
+  },
+  "000410cb:79": {
+    "source_sha256": "7af180481a6b5c0265daa5ac0abb7464f74f58c6f3321a180814476763c1062b",
+    "text": "Between worlds, Hecatoncheir warns you: return to the past and save your former self, or the world will perish."
+  },
+  "000410cb:87": {
+    "source_sha256": "66964bbeb4e57335789361fc316de3541047d08273ecaab8dce0e4c69f7fdc02",
+    "text": "Between worlds you meet Nidhogg's spirit. As King of the Arcana, you must protect the world forever."
+  },
+  "00040d44:16": {
+    "source_sha256": "d7feb94f06f723b7ffecb75d56f91826e477a7500cf036f7e123577d27153b86",
+    "text": "Forest Invaders"
+  },
+  "00040d44:17": {
+    "source_sha256": "f08ab346ec7f6b63be6ceb3068beabf9bfa8763ff025cc72b210cb3b24a0cbe8",
+    "text": "Desert Invaders"
+  },
+  "00040d44:18": {
+    "source_sha256": "d0665e0f6b5acf066a8c26f589c5beac659039cc435918a2c5c9549f97f42ba4",
+    "text": "Cave Invaders"
+  },
+  "00040d44:19": {
+    "source_sha256": "050f8155d15121f3fd426b0dac4d28899c0d2e2c4153fe2e3ea04a7d3c4f2280",
+    "text": "Volcano Invaders"
+  },
+  "00040d44:20": {
+    "source_sha256": "ab5d878f3dad45e97dc36b904a5d8de8c81a315be7a8f8fc174204122ba7d2f5",
+    "text": "Infernal Invaders"
+  },
+  "00040d44:21": {
+    "source_sha256": "068ac395a7ea4bfffc47351360ee815a569a3d224f09891b83b91bcc0a1c94b4",
+    "text": "Swamp Invaders"
+  },
+  "00040d44:22": {
+    "source_sha256": "c85bdacc8f160721b11be6185ab0ded1e70f1d9f34ee6862840303c554ab40bc",
+    "text": "Paradise Invaders"
+  },
+  "00040d44:23": {
+    "source_sha256": "0750456d1e2bd24906f9bb50ff0d482f3b90b8c774fdcbbb177a50eed78081d0",
+    "text": "Field Invaders"
+  },
+  "00040d44:24": {
+    "source_sha256": "ae806373f0cdd3e8c8bd902051659943d927a9fbfdb4a9b1a33d2e0c2a9e459d",
+    "text": "Tower Invaders"
+  },
+  "00040d44:25": {
+    "source_sha256": "b48c850daacf96eaa1f577664bffe386f3a56802663430e1ca4078ff7da7a9d4",
+    "text": "Maze Invaders"
+  },
+  "00040d44:26": {
+    "source_sha256": "8b3d6f15f5fb131c9c6f98f0e08eee51345428c4c1a530e9d126f0961aef3797",
+    "text": "Shrine Invaders"
+  },
+  "00040d44:27": {
+    "source_sha256": "65bbf36fedf10ac2ff78a967c65077b1b52f165cd82a79e25d9bff358a4b644c",
+    "text": "Ruin Invaders"
+  },
+  "00040d44:28": {
+    "source_sha256": "901327e0c145560307155a11d8c9d795303e7136316a28b0e5a30d38593ee7af",
+    "text": "Woodland Invaders"
+  },
+  "00040d44:29": {
+    "source_sha256": "4ab35ff4a0fd61da5a210f5fc624bab3be8f5f1f82b978038077ede01a2a0c4b",
+    "text": "Dry Lake Invaders"
+  },
+  "00040d44:30": {
+    "source_sha256": "1e6afa46e1c7e1647df5dd200faa2e638377c2b1c1de27b45269e68ff0ee58d7",
+    "text": "Tunnel Invaders"
+  },
+  "00040d44:34": {
+    "source_sha256": "76c6d7426986a44ea19cd774f58ecd621d566d4316425b33a9efd31c6e00adee",
+    "text": "Giant Assault"
+  },
+  "00040d44:49": {
+    "source_sha256": "c52400ae8d6ec99627f41239d4a67f95a6a912f5b0e115236ccd212f3faacb10",
+    "text": "Demon Dragon King"
+  },
+  "00040d44:67": {
+    "source_sha256": "8e8eded946226745676568549cc5c174a0b9e5aa3ad66dd929f0ad696c1e0153",
+    "text": "Hundred-Arm Giant"
+  },
+  "00040d44:68": {
+    "source_sha256": "f9e9e72e2fe948e36bf1dc6747a6e81faeb5783e4ce47b97aab719bf98d96ce8",
+    "text": "Violet Scorpion"
+  },
+  "00040d44:78": {
+    "source_sha256": "85ae4b5f0e867789fd55a95f76951fabd1a74fb8c863e5f3646028b136574bef",
+    "text": "White Millenary 2"
+  },
+  "00040d44:79": {
+    "source_sha256": "e0e851ca873f028909fafceca1e99ed63d88e60e8cf8b2425ad8b25218447479",
+    "text": "White Millenary 3"
+  },
+  "00040d44:80": {
+    "source_sha256": "3924a9ab8b980f61f192d390a136a71c317d5c190ea78f9e1f1a8346a4b228d5",
+    "text": "Rare Plants"
+  },
+  "00040d44:81": {
+    "source_sha256": "01d5d1ea6aac89f1e2e58f29cd81d6ec6d36e8fb094fb3718856cc33f7d4a7d2",
+    "text": "Strange Medicine"
+  },
+  "00040d44:85": {
+    "source_sha256": "1abd9b3025afae92f65724e2509f484f79a8ddc0313a288a4c8aedb34c294ccc",
+    "text": "Quality Steel"
+  },
+  "00040d44:86": {
+    "source_sha256": "54645705e0b6a7b9461d72b0dfb712bad797083b6dc4b1cdb9cb1c3f6cda2c0f",
+    "text": "Crystal Fragment"
+  },
+  "00040d44:91": {
+    "source_sha256": "d01ecfa8d6dfd05da848629c121ba22b1b8cc847a8f292651ba2179cf05bb02b",
+    "text": "Snow Flower"
+  },
+  "00040d44:93": {
+    "source_sha256": "89f5e5914b9e3c6b3d3fea67ece41e439c4f08e5f4675d07b749b588afaf62b7",
+    "text": "Crystal Nucleus"
+  },
+  "00040d44:94": {
+    "source_sha256": "1ac82b56d3c0b7cb84d63de04c5deb6d5087929df3e0744ed6900f0be942620a",
+    "text": "Mythical Drug"
+  },
+  "00040d44:95": {
+    "source_sha256": "15363782704e97aa1a08dc2a289ba3391bc58960125203a20483b571e67fe0c0",
+    "text": "Fine Craftwork"
+  },
+  "00040d44:97": {
+    "source_sha256": "f0ebcecd8e85cdcb91878d7ebbee1a855e6900ffc67a1ff881c3dd0a22e3dd8c",
+    "text": "Fresh Blue Stone"
+  },
+  "00040d44:98": {
+    "source_sha256": "14c45a98daf5499a0b0b2453410be5cfb62b68fc31a8aff8381c179bd1567fb1",
+    "text": "Special Medicine"
+  },
+  "00040d44:108": {
+    "source_sha256": "c13299ae69562e62677521c10261ed12f76a84ff2ce8730adda7d5881f286f78",
+    "text": "Send Holy Water"
+  },
+  "00040d44:110": {
+    "source_sha256": "d3c5a1703ff2136bf9aeb0e6c2130f892899885a58a1f9b4e2b6b73ca88d99ba",
+    "text": "Send Silverware"
+  },
+  "00040d44:296": {
+    "source_sha256": "0aaea7cbf71c547ed3c773bd384db87485ef8896ca96b33d24bdd7c2681051f3",
+    "text": "Trolls are massing in Neumellow Woods. Drive them off before they reach Porto Carillo. <cmd:0>After the first successful repulsion, this quest becomes a Sweep Operation.<cmd:1>"
+  },
+  "00040d9f:292": {
+    "source_sha256": "05723d1c6ebbaf2a5c12b6c44606d5a7eacda367e6f55f0ac301c8121cbbbbdd",
+    "text": "Cthulhu's Hand Parasite"
+  },
+  "00040d9f:294": {
+    "source_sha256": "51a605c3168d59b4eec84652b9cfe6c1aa8281e9590237eeb14f810ecfe345e1",
+    "text": "White Chaos Tentacle Host"
+  },
+  "00040d9f:305": {
+    "source_sha256": "13e99f4344727b73e79f5feabc0a201c6d5eed7c055eb67addab9fa9bf03e0b2",
+    "text": "A warrior king guards a battlefield out of legend. His charge leaves countless bodies and the smell of smoke."
+  },
+  "000410cb:56": {
+    "source_sha256": "13821442aef0b5aacbbc20f939d20f32a95cba3bc5f6e52005620ea4075ad78f",
+    "text": "From Ahbor Desert you step between worlds. Touching Agni awakens part of your memory."
+  },
+  "000410cc:165": {
+    "source_sha256": "fc73c82aee65725ed85dd4c8458ba4247d38693804581acf79845af2a51f69e5",
+    "text": "Medallions are coins of universal value given to those who act of their own free will. A <cmd:0>Gold Medallion<cmd:1> grants power. A <cmd:2>Silver Medallion<cmd:3> can be traded for weapons or armor. In <cmd:4>Arade Sanctuary<cmd:5>, find the <cmd:6>sculpture<cmd:7>. Trade your medallions in the <cmd:8>gap<cmd:9> between its hands."
+  },
+  "000410cc:174": {
+    "source_sha256": "d390cf9387120c5f91ee68d174509a5a6df506ac1b80719a44bba419332a638e",
+    "text": "Use alchemy to turn a powerful monster's core into an ultimate card. The card lets you summon the monster with an <cmd:0>Ultimate Spell<cmd:1>. Casting it consumes <cmd:2>all your mana<cmd:3>."
+  },
+  "000410cc:250": {
+    "source_sha256": "dfeba65b599a2fd30de43894b11fc7e0f27bde2629952d459a821b013c8e6705",
+    "text": "<cmd:0>Medusa's<cmd:1> dash causes <cmd:2>Pulse Break<cmd:3>. If it hits, <cmd:4>your pulse is cleared<cmd:5>. Dodge or guard to avoid the effect."
+  },
+  "000410cc:284": {
+    "source_sha256": "99995391d042e98552d07da1fef88ddde127575a78dab668bf98f8fd9390ea17",
+    "text": "A free mercenary introduced at the barracks. <cmd:0>Pay the introduction fee to the receptionist to sign a contract<cmd:1>. As the chapter progresses, the number of contractable mercenaries increases, eventually allowing up to <cmd:2>20 mercenaries<cmd:3>. If the contract is canceled, the trust relationship is lost and friendship level resets, but all accumulated experience is retained, so level remains unchanged."
+  },
+  "000410cc:307": {
+    "source_sha256": "86d0d5308b5228a1e5ef22317af4c26943bdda0db81f6ebbd68f35e3812e9ef1",
+    "text": "In places saturated with magic, darkness gathers into a <cmd:0>sphere<cmd:1> that <cmd:2>infests anyone who touches it<cmd:3>. Around Daria-Boros, Cthulhu's curse flows like <cmd:4>deep red water<cmd:5> through veins. This chaos <cmd:6>steals human mana<cmd:7>."
+  },
+  "00040d44:303": {
+    "source_sha256": "587f38c09cff540e741237b23cf146ed93f50faa506b5019bb7c8f423e641b32",
+    "text": "Ahbor Desert has appeared a Hecatoncheir, a different individual from the guardian once defeated. It poses a high danger, but must be defeated for the stability of the world. Once defeated, the quest shifts to 'Operation Elimination'.<cmd:0> <cmd:1>"
+  },
+  "00040d44:309": {
+    "source_sha256": "a0ec85d8c63d719c3492b19bbed78e9f32ec5f594d51cf23eb7b39f2761f50fc",
+    "text": "A griffin attacked miners in Blankadd's lava cave. To ensure stable access to mineral resources, defeat the griffin. <cmd:0>Upon successful defeat, the quest transitions to 'Operation Elimination'.<cmd:1>"
+  },
+  "00040d44:310": {
+    "source_sha256": "b916ad16e8b9444b30aaf968334325334b5bcda44299fc47c4d167c6cff928d3",
+    "text": "A figure resembling Agni was spotted in the Blankadd Lava Cavern, suddenly appearing from within the lava. It is unknown whether this entity is the same as the Master Guardian. Be cautious of this point and defeat it. <cmd:0>Once successfully defeated, the quest will transition to 'Operation Elimination'.<cmd:1>"
+  },
+  "00040d44:311": {
+    "source_sha256": "20af28e53fbc2bdb22ac62423e99742d9c9699d99fe1b15c64ecddc16a047f47",
+    "text": "A large griffin has been discovered in Blankadd's lava cave. It appears to have higher mobility and attack power than normal griffins. Reports indicate it holds strong hostility toward humans. Proceed with caution and eliminate it. <cmd:0>Once successfully defeated, the quest will transition to 'Operation Elimination'.<cmd:1>"
+  },
+  "00040d44:313": {
+    "source_sha256": "49f44ab01763d5b21d397a3d431ec454f646a073acc7da694c78e82366776992",
+    "text": "The giant monster Yormungand sleeping beneath the city of Daria Boros occasionally awakens and rages, capable of destroying terrain with even a minor outburst. Defeat and pacify it. <cmd:0>Upon successful defeat, the quest transitions to 'Operation Elimination'.<cmd:1>"
+  },
+  "00040d44:314": {
+    "source_sha256": "7bae4c8ffc8f88b6612541bb8b2959c80b6c05ab29822021530755bfda2cb5d8",
+    "text": "A pterosaur resembling Bahamut has infiltrated the magical city of Daliabolos. Expected to be as intelligent as Bahamut, it likely has a specific purpose, but if left unchecked, it could lead to combat with other large monsters. We request its elimination. <cmd:0>Once successfully defeated, the quest will transition to 'Operation Elimination'.<cmd:1>"
+  },
+  "00040d44:315": {
+    "source_sha256": "1725c4fcf3f14c6a87f067934cb6edcb16e050911071add109907b968e65a1b4",
+    "text": "Yormungand has appeared deep beneath the city of Daria Boros, but this time it is a far more powerful individual than before. Take full note of this and begin the counterattack. <cmd:0>Upon successful defeat, the quest will transition to 'Clearance Operation'.<cmd:1>"
+  },
+  "00040d44:323": {
+    "source_sha256": "d1d188894a81bb65153f77eebd461f5fd4ff6c4bf4cac26c31d7bcfec4b5a58d",
+    "text": "A white entity has joined the spirits raging in Nirtza's Temple. This one appears significantly stronger, so we cannot ignore it. Begin a counterattack operation. <cmd:0>Once defeated, the quest will transition to 'Clearance Operation'.<cmd:1>"
+  },
+  "00040d44:331": {
+    "source_sha256": "3c8e1bf5da2c8acc728b9f4bbc7bf57d40d872b956cea2f8ffe90a6336a2d3cc",
+    "text": "Scarlet Tower is now emitting powerful evil energy. It is likely that a powerful undead monster has appeared inside the tower. Explore the tower and defeat the undead monster. Once defeated, the quest will transition to 'Operation Elimination'.<cmd:0><cmd:1>"
+  },
+  "00040d44:338": {
+    "source_sha256": "536086de414b4514f55d48b9e29f766657870228c9fe73ad3b9a46c82c5d216f",
+    "text": "A new type of Finvarra has appeared at the Revinhelto Ruins. It is repeatedly provoking not only us, but also Master Guardian Siegfried. Before Siegfried's patience reaches its limit, drive the Finvarra out of the ruins. <cmd:0>Once successfully driven back, the quest will transition to 'Operation Elimination'.<cmd:1>"
+  },
+  "00040d44:345": {
+    "source_sha256": "57e8af6a34d8c33fc9125d8a3179725a02ac0d495f8b34de27fafa5175e43b71",
+    "text": "Deep within Neumellow Woods, there is a rumor of rare plants growing spontaneously. Their true nature is unknown, but they might serve as material for new equipment. Investigate the forest and, if found, collect them and bring them back."
+  },
+  "00040d44:347": {
+    "source_sha256": "da536cca97d6bb2913e0056a6a59c9260f6b20d24b93fa8ed249959576d8d564",
+    "text": "Copper ore, widely used in production such as weapons and armor, has been discovered in abundant layers within the Ahbor Desert. To ensure sufficient supply during emergencies, we request copper ore mining."
+  },
+  "00040d44:348": {
+    "source_sha256": "3bd32fc06356a16b6b68ce2ea98c7f9774672c34c51fef2231c1ee5bbcd1a6d5",
+    "text": "In a region of Ahbor Desert, numerous steel fragments are buried in the sand. It is unclear why these forged metal fragments are concentrated here, but given their potential necessity for future equipment production, collection is requested."
+  },
+  "00040d44:359": {
+    "source_sha256": "4e7af75b6010b2687534059e10c3c0ad24edf59f28d71f33cfbcbe910ffe5b6b",
+    "text": "At Urtbarn Hill, bottles inscribed with currently unused characters are occasionally unearthed. Inside these bottles lies an amber liquid, traditionally believed by alchemists to be a potion carried by soldiers to achieve immortality. While actual effects have been proven nonexistent, its magical properties are confirmed, and further collection and study of its efficacy are necessary."
+  },
+  "00040d44:361": {
+    "source_sha256": "e13e0f3be2c7386b31a843f2750ce38dbdf0de238dab1fdd7c3754eeceaebeed",
+    "text": "In Scarlet Tower, numerous gold decorations can be seen. Though monsters still roam within the tower, collecting the valuable gold is essential for global development, so please proceed with the collection."
+  },
+  "00040d44:362": {
+    "source_sha256": "794c786754457fecfe3777e3036a22312033a7c5fa5147d5f636bea80b05f6cd",
+    "text": "The Scarlet Tower has several hidden rooms said to contain precious jewelry. Among these, the green-emerald is considered the most valuable obtainable treasure in the tower, so please recover it."
+  },
+  "00040d44:374": {
+    "source_sha256": "281a183a53a8b5e24178ba9f27bafb9d3bb7d8f52fffe63b753e1a27595b8af2",
+    "text": "Deliver serum to the guild outpost in Gurow Bog. Due to the terrain surrounded by toxic swamps, it's essential to always have emergency serum on hand."
+  },
+  "00040d44:379": {
+    "source_sha256": "4199c86514ba0fe75061c41b4d97cae109958603a2289465ceb76864a68f7c65",
+    "text": "Temple Caverns has long been a sacred site, forbidden to humans. Now, entry is granted in exchange for regularly offering sacrifices. Your task is to deliver these offerings to the Guild Outpost."
+  }
+}

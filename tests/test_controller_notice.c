@@ -123,6 +123,10 @@ int __wrap_main(int argc, char **argv) {
     state_tests(); layout_tests();
     int fps = atoi(argv[2]); assert(fps == 30 || fps == 60);
     assert(sdl3vk_init("LoA controller disconnect test"));
+    /* Process initial device/focus events before attaching the fixture.
+     * Presence is published by the first input poll; checking it immediately
+     * after init can miss a connected pad and let it take the fixture's input. */
+    assert(sdl3vk_poll());
     if (sdl3vk_pad_present()) {
         puts("SKIP: disconnect physical controllers before the virtual-device integration test");
         sdl3vk_shutdown(); return 77;

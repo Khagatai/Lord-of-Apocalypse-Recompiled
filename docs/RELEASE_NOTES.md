@@ -1,3 +1,14 @@
+# v1.2.0
+
+Windows x64 release for the original Japanese PSP disc NPJH50503, revision 1.01.
+
+- English descriptions now fit the Monster Encyclopedia, Instruction Book, Arcana Recollections and Conquest panels. Button icons occupy their measured width, and Conquest mission names leave space for the level number.
+- Quest and equipment descriptions also use panel-specific wrapping. Player-name spacing has a separate native adjustment.
+- Graphics options include a custom texture folder and smooth trilinear mipmap transitions. This release also includes native rendering and audio timing changes. Full campaign performance, intermittent audio issues and remote 60 FPS co-op still need player testing.
+- Run Setup.exe and select the existing installation folder to update. Keep the private folder, which holds saves, preferences and generated data. The launcher checks which preparation stages need rebuilding.
+
+The four reference and Conquest menus were opened in the native Windows game using a copy of a completed save. In PPSSPP, all 507 description entries stayed within the measured panel bounds. The checks covered 154 monster entries, 165 instruction pages, 52 recollections and 136 Conquest region and mission descriptions.
+
 # v1.1.0
 
 Windows x64 update. Requires your own unmodified Japanese NPJH50503 disc 1.01

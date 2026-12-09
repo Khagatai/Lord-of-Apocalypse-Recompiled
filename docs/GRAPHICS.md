@@ -2,7 +2,7 @@
 
 ## When settings take effect
 
-Current behaviour (2026-12-08) supersedes the older implementation notes below.
+Current behaviour (2026-12-09) supersedes the older implementation notes below.
 F1 saves each choice before applying a live update. A GPU/window failure is
 reported and leaves the saved choice pending for restart; it is never reported
 as applied. Live changes retain focus on the edited selector. Launcher settings
@@ -28,7 +28,9 @@ recording. Resource rebuilds can briefly stall while GPU work is drained.
 | Reduce colour banding / full colour | Live | Rebuilds the host colour twin and render passes while retaining the guest session. |
 | Supersampling | Live | Rebuilds colour/depth storage and checks device limits and memory budgeting. |
 | 3D texture smoothing / xBRZ | Live | Rebuilds affected cached copies; stale worker results cannot attach to new generations. |
-| Local HD pack | Live if loaded | A pack verified and opened at launch can be toggled off/on. First enable still needs preparation, verification and restart; no runtime integrity bypass. |
+| Texture replacements | Live if loaded | A generated or custom pack verified and opened at launch can be toggled off/on. First enable needs verification and restart. |
+| Texture pack source | Restart | Selects Generated HD or Custom folder. The pack reader and hash namespace are opened at startup. |
+| Mipmap transitions | Live | Original PSP or Smooth (trilinear). Smooth blends automatic/slope 3D levels without changing their images or LOD distance. Fixed modes and through-mode UI keep PSP sampling. |
 | Gameplay frame rate | Live | The measured update boundary restores the original timing floor before selecting 30/60. Movies retain their context protection. Every co-op player should choose the same rate before readying; mid-session co-op transitions still need remote testing. |
 | Graphics preset | Live | Applies graphics choices through the same live paths. Device/resource failures are reported. |
 | Master volume / mute | Live | Includes gameplay and movie host output. |
@@ -39,6 +41,61 @@ recording. Resource rebuilds can briefly stall while GPU work is drained.
 | Steam host / join / leave | Live | Existing networking actions; this change does not alter co-op protocol or timing. |
 | Setup compiler threads / memory cap / HD build profile | Next setup | Controls build processes, not an active game; no rebuild is triggered just by saving these choices. |
 | ISO path / existing game directory | Next launch | Selects existing inputs/installation without moving data or switching files under an active run. |
+
+## Editable custom textures
+
+Choose **Texture pack source → Custom folder**, turn **Texture replacements** on,
+then restart. In the launcher this is on the **Textures** page; F1 exposes both
+choices on **Graphics**. **Open folder** opens `private/custom-textures/` next to
+this installation's generated files. Put the pack's `textures.ini` at that folder's
+root with its PNG files. Changing the source never moves or rewrites a pack.
+
+This mode uses the real PPSSPP-style hash reader, with quick/xxh32/xxh64 hashes,
+explicit `[hashes]` mappings or hash-named PNGs and `_0` through `_7` mip entries.
+Use whole 2x–6x size multiples and complete compatible mip chains where the guest
+uses them. ZIP packs, external per-game INI overrides, arbitrary DDS/JPEG images
+and one-to-one replacements are not supported by this integration. Missing
+matches use original textures, with xBRZ if selected. Native pack notes report
+unsupported image sizes/chains; validation is not proof that every mapping matches
+the game. Original through-mode UI and dialogue portraits remain preserved.
+
+Custom mode checks contained paths, readable PNG structures/CRCs/compression,
+size limits and the disc ID when supplied. It accepts deliberate edits instead
+of comparing them with the generated pack's immutable art manifest. Unchanged
+files reuse an installation-local validation cache; changed files are checked
+again on the next launch. The generated HD pack retains its original strict hash
+checks. Use a separate custom folder rather than editing that pack. Generated HD
+and Custom folder are alternative sources, not layered packs. Custom mode does
+not invoke the generated HD pack builder, and works with Japanese or WIP English.
+
+## Texture transitions and pop-in scope
+
+High Quality enables smooth mip transitions. Existing preferences with host
+mipmaps enabled gain this default on read without rewriting their saved file;
+Original/Balanced retain original PSP mip sampling. Both options are available
+live in F1. They drain pending texture work and invalidate cached copies before
+changing sampling, so stale descriptors and worker results cannot be reused.
+
+Synthetic Vulkan readbacks at 1x/4x/8x verify half-level blending in automatic/slope modes,
+unchanged integer levels, UI and fixed-mode sampling, and repeated live changes.
+Separate draws verify a custom PNG, its edited replacement after relaunch, and
+original fallback for missing hashes. Run:
+
+```powershell
+& private/tools/python314/python.exe -m unittest discover -s tests -p test_texture_transitions.py -v
+& private/tools/python314/python.exe -m unittest discover -s tests -p test_custom_textures.py -v
+```
+
+The final full source suite passes **488 tests**. Real launcher Graphics/Textures
+pages and F1's 17-setting save contract also pass. Numeric evidence, owned-window
+captures and logs are retained in `private/feedback-easy-review/`; the normal
+source preflight accepts an isolated custom pack with full PNG validation.
+
+This tunes texture transitions. It does not change guest mesh selection, model
+LOD thresholds or object draw distances, and is not evidence that all geometry
+pop-in is fixed. A scene-specific near/far comparison with PPSSPP is still needed
+before modifying model selection. No game art, Japanese audio or HD recipes are
+changed, and existing HD textures do not need regeneration for these options.
 
 GPU texture-setting changes drain relevant GE submissions, release affected
 descriptors and images, and preserve source textures and game assets. GPU

@@ -1,6 +1,6 @@
 Lord of Apocalypse Recompiled - Windows x64
 
-V1.1.0 English main-menu password codes are listed in config\Passwords.txt.
+English main-menu password codes are listed in config\Passwords.txt.
 Smooth 360 camera is available in F1 > Controller.
 
 1. Download Setup.exe from the matching GitHub release and run it. It downloads
@@ -9,8 +9,8 @@ Smooth 360 camera is available in F1 > Controller.
 2. Open LordOfApocalypse.exe and click Play. On first launch select your own
    unmodified Japanese PSP ISO (NPJH50503, disc 1.01). No ISO is supplied.
    You can also drag the ISO onto the EXE, then click Play.
-3. First launch compiles the native Windows game and generates the WIP English
-   image and subtitles locally. Original textures are the default. Render scale,
+3. First launch builds the native game, English text and cutscene subtitles
+   locally from your Japanese ISO. Original textures are the default. Render scale,
    FSR, filtering and real-time 3D texture smoothing are still available.
    Progress appears in the launcher; completed generation stages can resume.
    Keep the launcher running. The original ISO is unchanged. Python, the portable
@@ -65,24 +65,28 @@ Saves: private/memstick. Preferences: private/settings.
 No saves or personal preferences are included. Language versions keep separate
 save folders. Back up your saves before replacing an existing installation.
 
-WIP English is the default; Japanese audio stays unchanged. For optional Steam
+English is the default. Both languages use Japanese audio. For optional Steam
 multiplayer both players need Steam running on separate accounts. Choose Steam
 development test in F1 -> Networking. App ID 480 is a development identity.
 
-This v1.1.0 release retains known limitations: intermittent audio distortion,
-full campaign review and 60-FPS co-op acceptance remain open. English text is
-still a work in progress. F1 -> Help can export a local bug report;
+This release retains known limitations: intermittent audio distortion,
+full campaign review and 60-FPS co-op acceptance remain open.
+F1 -> Help can export a local bug report;
 nothing is uploaded automatically. Include location, steps and 30/60-FPS choice.
 
 Keep licence notices and the included public framework/build sources with the
 installation. Do not upload the locally generated game executable, modules,
 English ISO, subtitle bitmaps, HD textures, saves or personal settings to GitHub.
 
-V1.1.0: F1 keeps the game running while capturing menu input. Bindings have
+F1 keeps the game running while capturing menu input. Bindings have
 primary/secondary boxes and action descriptions. Controller and Mouse/Keyboard
 are separate pages. Mouse side buttons and smooth mouse camera are supported.
 Internal resolution through 8x, full colour, supersampling, window size and
 gameplay FPS apply live on Vulkan. Use matching FPS before readying in co-op;
 remote live FPS transitions still require testing. Language/first HD setup
 retain restart/setup requirements. Native rebuild required after upgrading;
-unchanged verified English, captions and HD jobs are reused. Keep private data.
+the English image is also prepared again for the updated text layouts. Keep
+private data so setup can reuse verified stages and HD jobs.
+
+Version 1.2.0 improves English quest, equipment, reference book and Conquest
+text layouts. See the GitHub release notes for validation coverage.

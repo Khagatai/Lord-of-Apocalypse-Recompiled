@@ -47,7 +47,7 @@ def verify_native_location(root=ROOT,image=None):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", type=Path)
-    parser.add_argument("--language", choices=("japanese", "english-v16"), default="japanese")
+    parser.add_argument("--language", choices=("japanese", "english", "english-v16"), default="japanese")
     parser.add_argument("--candidate-report", type=Path, help="Test a verified text candidate with separate english-text-test saves")
     parser.add_argument("--check", action="store_true", help="Verify preview inputs without opening a window")
     parser.add_argument('--check-cached',action='store_true',help='Use normal launch verification caching without opening a window; --check always hashes all assets')
@@ -57,7 +57,7 @@ def main(argv=None):
     parser.add_argument('--net-profile',type=Path,help='Explicit private experimental co-op profile; defaults to saved network settings')
     parser.add_argument('--texture-pack',type=Path,help='Explicit verified private HD UI sample; does not persist an enhancement preference')
     parser.add_argument('--graphics-preset',choices=('original','balanced','quality'),help='Per-run profile; saved preferences remain unchanged until a menu choice is saved')
-    parser.add_argument('--mip-preview',type=Path,help='Registered private mip-renderer build; WIP English only, isolated saves/preferences')
+    parser.add_argument('--mip-preview',type=Path,help='Registered private mip-renderer build for English, with isolated saves/preferences')
     parser.add_argument('--setup-iso', type=Path, help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
     if args.check and args.check_cached:parser.error('Choose full or cached preflight')
@@ -78,7 +78,7 @@ def main(argv=None):
         args.variant = graphics['variant']
     if (args.variant and not (args.check or args.check_cached or args.mip_preview)
             and tester_setup.iso_local_install()):
-        with_hd = (graphics['hd_ui'] and args.renderer == 'vulkan'
+        with_hd = (graphics['hd_ui'] and graphics.get('texture_source')!='custom' and args.renderer == 'vulkan'
                    and args.variant == 'english-text-test' and args.texture_pack is None)
         if args.setup_iso or not tester_setup.ready(with_hd=with_hd):
             tester_setup.prepare(args.setup_iso, with_hd=with_hd)
@@ -90,15 +90,20 @@ def main(argv=None):
         selected = variant_parser.parse_args(graphics_settings.variant_arguments(args.variant))
         args.language, args.image, args.candidate_report = selected.language, selected.image, selected.candidate_report
     if args.language=='english-v16' and not args.candidate_report:
-        parser.error('The standalone v1.6 version is retired. Use --variant english-text-test for WIP English, or --variant japanese.')
-    args.image = args.image or title.disc_image(args.language)
+        parser.error('The standalone v1.6 version is retired. Use --language english or --language japanese.')
+    english = args.language == 'english'
+    if english:
+        args.image = args.image or graphics_settings.WIP_FOLDER/'LordOfApocalypse-English-WIP.iso'
+        args.candidate_report = args.candidate_report or args.image.parent/'result.json'
+    else:
+        args.image = args.image or title.disc_image(args.language)
     revision = title.verify_launch_inputs(args.profile)
     menu_runtime=ui_runtime.verify(ROOT) if args.renderer=='vulkan' else None
     candidate_report_hash = None
     save_namespace = args.language
     if args.candidate_report:
-        if args.language != "english-v16":
-            parser.error("Text candidates require --language english-v16")
+        if args.language not in ("english", "english-v16"):
+            parser.error("English text reports require an English image.")
         from translation_candidate import verify
         digest, candidate_report_hash = verify(args.image, args.candidate_report)
         save_namespace = "english-text-test"
@@ -118,7 +123,11 @@ def main(argv=None):
     selected_pack=texture_pack.selected_folder(graphics,args.renderer,save_namespace,args.texture_pack)
     if selected_pack:
         progress('Checking HD textures (new or changed files take longer)...')
-        pack=texture_pack.verify_sample(selected_pack,cache_path=None if args.check else ROOT/'private/settings/hd-verification-cache.json')
+        if graphics.get('texture_source')=='custom' and args.texture_pack is None:
+            import custom_textures
+            pack=custom_textures.verify(selected_pack,cache_path=None if args.check else custom_textures.CACHE)
+        else:
+            pack=texture_pack.verify_sample(selected_pack,cache_path=None if args.check else ROOT/'private/settings/hd-verification-cache.json')
         texture_pack.enable(graphics_env,selected_pack)
     build = title.build_directory(args.profile)
     executable = build / "lordofapocalypse.exe"
@@ -126,7 +135,7 @@ def main(argv=None):
     memstick=save_storage.memstick_path(ROOT,save_namespace)
     if args.mip_preview:
         if args.renderer!='vulkan' or args.profile!='release' or save_namespace!='english-text-test':
-            parser.error('The mip preview requires release/Vulkan/WIP English')
+            parser.error('The mip preview requires the release build, Vulkan and English')
         mip_experiment=mip_preview.verify(args.mip_preview,revision)
         executable=Path(mip_experiment['executable'])
         memstick=ROOT/'private/memstick/hd-remaster-preview'
@@ -152,7 +161,7 @@ def main(argv=None):
               "build_profile": args.profile,
               "language": args.language,
               "translation_candidate_report_sha256": candidate_report_hash,
-              "translation_status": "draft-requires-in-game-review" if args.candidate_report else "existing-patch" if args.language == "english-v16" else "original",
+              "translation_status": "English with recomp cutscene subtitles" if english else "draft-requires-in-game-review" if args.candidate_report else "original",
               "memstick": str(memstick),
               'mip_experiment':mip_experiment,
               "input_profile": str(input_profile),

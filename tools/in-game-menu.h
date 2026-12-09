@@ -20,8 +20,10 @@ static const char *setting_help[COUNT]={
  "Keep smoother colour gradients where supported.",
  "Render extra detail before reducing the image.",
  "Smooth original 3D textures. Higher levels cost more memory.",
- "Use your optional locally generated environment and character pack.",
- "Movies keep their original timing. In co-op, choose the same rate on every PC before readying."};
+ "Use the selected generated HD or custom pack for environments and models. Original UI is preserved.",
+ "Movies keep their original timing. In co-op, choose the same rate on every PC before readying.",
+ "Blend between automatic 3D mip levels. Original PSP keeps the game's filtering. UI and fixed mip levels are preserved.",
+ "Custom uses private/custom-textures/textures.ini and PNGs. Unmapped textures use original artwork. Restart to switch packs."};
 static int menu_page, menu_dirty, reset_controls;
 static int audio_pending, audio_saved=-1, audio_previous=100;
 static unsigned audio_sequence;
@@ -201,7 +203,8 @@ static void menu_setting(NkUi *ui,int index,const NkOverlayModel *model,float ro
         index==0?"Restart required - game text is loaded into memory":
         index==1?"Restart required - rebuilds GPU render targets":
         index==10||index==11?"Restart required - rebuilds colour/depth targets":
-        index==13?"Restart required - prepare and verify the HD pack":
+        index==13?"Restart required - prepare and verify the texture pack":
+        index==16?"Restart required - open the selected texture pack":
         index==14?"Restart required - gameplay and online timing":"Restart required on this renderer";
     int next=menu_choice(ui,MENU_ID(1000+index*32),labels[index],setting_help[index],values[index],lengths[index],choices[index],badge,pending||!folder[0]||(index==2&&model->fullscreen<=0),room);
     if(next!=choices[index]) {
@@ -210,7 +213,7 @@ static void menu_setting(NkUi *ui,int index,const NkOverlayModel *model,float ro
     }
 }
 static int menu_preset_current(void) {
-    const int indices[]={1,4,7,8,9,10,11,12};
+    const int indices[]={1,4,7,8,9,10,11,12,15};
     for(int p=0;p<3;p++) {
         int temp[COUNT];memcpy(temp,choices,sizeof temp);loa_settings_preset(temp,p);int same=1;
         for(unsigned n=0;n<sizeof indices/sizeof *indices;n++)if(temp[indices[n]]!=choices[indices[n]])same=0;
@@ -224,7 +227,7 @@ static void menu_presets(NkUi *ui,float room) {
     int next=menu_choice(ui,MENU_ID(1600),"Graphics preset","Preserves language, display, HD opt-in and frame-rate choices.",names,4,current,setting_live(1)&&setting_live(10)&&setting_live(11)?"Applies immediately":"Live options apply now; other changes need a restart",pending||!folder[0],room);
     if(next!=current&&next<3) {
         int old[COUNT];memcpy(old,choices,sizeof old);loa_settings_preset(choices,next);
-        const int keep[]={0,2,3,5,6,13,14};
+        const int keep[]={0,2,3,5,6,13,14,16};
         for(unsigned n=0;n<sizeof keep/sizeof *keep;n++)choices[keep[n]]=old[keep[n]];
         if(!loa_live_capabilities||!loa_live_capabilities())live_apply=3;
         submit(0);
@@ -382,7 +385,7 @@ static void menu_status_card(NkUi *ui,NkUiId id,const char *label,const char *va
 }
 static void menu_overview(NkUi *ui,const NkOverlayModel *model,float room,NkOverlayAction *action) {
     network_poll();char display[100],net[100];
-    snprintf(display,sizeof display,"%s / %d FPS",values[1][initial[1]],initial[14]?60:30);
+    snprintf(display,sizeof display,"%s / %d FPS",values[1][active[1]],active[14]?60:30);
     int64_t players=0;nk_json_get_int64(nk_json_obj_get(network_status,"players"),&players);
     snprintf(net,sizeof net,*network_string("lobby")?"Steam lobby / %d of 4":"No Steam lobby",(int)players);
     NkUiLayout row=nk_overlay_layout(NK_UI_LAYOUT_ROW,nk_overlay_grow(),nk_overlay_fit(),10);
@@ -461,9 +464,17 @@ NkOverlayAction __wrap_nk_overlay_frame(NkUi *ui,NkOverlayState *state,const NkO
                 menu_words(ui,MENU_ID(41),intro[menu_page],13,theme->muted);
                 if(menu_page==MENU_OVERVIEW)menu_overview(ui,model,room,&action);
                 if(menu_page==MENU_GRAPHICS) {
-                    menu_presets(ui,room);const int items[]={1,7,8,9,10,11,12,13};
+                    menu_presets(ui,room);const int items[]={1,7,8,9,15,10,11,12,13,16};
                     for(unsigned n=0;n<sizeof items/sizeof *items;n++)menu_setting(ui,items[n],model,room,&action);
                     menu_words(ui,MENU_ID(50),"The optional HD pack is generated locally from your own ISO. Building it can take a long time; original textures remain available.",12,theme->muted);
+                    const wchar_t *custom_dir=_wgetenv(L"LOA_CUSTOM_TEXTURE_DIR");
+                    if(custom_dir&&menu_button(ui,MENU_ID(5050),"Open custom texture folder",0,0,0,0)) {
+                        DWORD attrs=GetFileAttributesW(custom_dir);
+                        if(attrs==INVALID_FILE_ATTRIBUTES&&CreateDirectoryW(custom_dir,NULL))attrs=GetFileAttributesW(custom_dir);
+                        if(attrs!=INVALID_FILE_ATTRIBUTES&&(attrs&FILE_ATTRIBUTE_DIRECTORY)) {
+                            if((INT_PTR)ShellExecuteW(NULL,L"open",custom_dir,NULL,NULL,SW_SHOWNORMAL)<=32)strcpy(notice,"Windows could not open the custom texture folder.");
+                        } else strcpy(notice,"The custom texture folder is unavailable. Use the normal launcher.");
+                    }
                 }
                 if(menu_page==MENU_DISPLAY){const int items[]={2,3,4,5,6,14};for(unsigned n=0;n<sizeof items/sizeof *items;n++)menu_setting(ui,items[n],model,room,&action);}
                 if(menu_page==MENU_AUDIO)menu_audio(ui,room);
@@ -472,7 +483,7 @@ NkOverlayAction __wrap_nk_overlay_frame(NkUi *ui,NkOverlayState *state,const NkO
                 if(menu_page==MENU_NETWORK)networking(ui,model);
                 if(menu_page==MENU_LANGUAGE) {
                     menu_setting(ui,0,model,room,&action);
-                    menu_words(ui,MENU_ID(51),"English WIP is the default. This changes text, not Japanese voice audio. Each language keeps its existing save namespace.",12,theme->muted);
+                    menu_words(ui,MENU_ID(51),"English includes the recomp's text and cutscene subtitles. Both languages use Japanese voices.",12,theme->muted);
                 }
                 if(menu_page==MENU_HELP) {
                     menu_words(ui,MENU_ID(52),"F1 or Escape opens this menu. Use the mouse, keyboard arrows or controller directions to navigate. Left / Right adjusts a selected setting; the on-screen arrows work in both directions.",13,theme->paper);
